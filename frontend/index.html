@@ -1985,7 +1985,7 @@ $("runBtn").onclick = async () => {
   $("status").textContent = "Checking assumptions…";
   $("err").style.display = "none";
 
-  const fileToSend = buildRawGridFile();
+  const fileToSend = buildCSV();
   if (!fileToSend) { $("runBtn").disabled = false; return; }
 
   if (["xy", "survival", "ungrouped", "contingency"].includes(state.type)) {
