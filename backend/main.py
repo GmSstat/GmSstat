@@ -22,7 +22,82 @@ from api.routes_literature import router as literature_router
 
 from charts.temp_store import resolve_chart, ChartStorageError
 
+
+MAX_REQUEST_BYTES = 25 * 1024 * 1024
+
+
+class RequestSizeLimitMiddleware:
+    """Limit incoming HTTP request bodies to 25 MB."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def reject(self, send):
+        body = b"Request too large. Maximum allowed request size is 25 MB."
+        await send({
+            "type": "http.response.start",
+            "status": 413,
+            "headers": [
+                (b"content-type", b"text/plain; charset=utf-8"),
+                (b"content-length", str(len(body)).encode()),
+                (b"cache-control", b"no-store"),
+            ],
+        })
+        await send({
+            "type": "http.response.body",
+            "body": body,
+        })
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        headers = dict(scope.get("headers", []))
+        content_length = headers.get(b"content-length")
+
+        if content_length:
+            try:
+                if int(content_length) > MAX_REQUEST_BYTES:
+                    await self.reject(send)
+                    return
+            except ValueError:
+                await self.reject(send)
+                return
+
+        total_size = 0
+        too_large = False
+
+        async def limited_receive():
+            nonlocal total_size, too_large
+
+            message = await receive()
+
+            if message["type"] == "http.request":
+                total_size += len(message.get("body", b""))
+
+                if total_size > MAX_REQUEST_BYTES:
+                    too_large = True
+                    return {"type": "http.disconnect"}
+
+            return message
+
+        async def limited_send(message):
+            if not too_large:
+                await send(message)
+
+        try:
+            await self.app(scope, limited_receive, limited_send)
+        except Exception:
+            if not too_large:
+                raise
+
+        if too_large:
+            await self.reject(send)
+
+
 app = FastAPI(title="GmS Stat Cloud API", version="1.0.0")
+app.add_middleware(RequestSizeLimitMiddleware)
 
 # Same-origin frontend and API: no permissive cross-origin access is needed.
 app.include_router(analyze_router)
