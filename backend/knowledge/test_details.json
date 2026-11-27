@@ -1,0 +1,163 @@
+{
+  "welch_ttest": {
+    "what_it_does": "Welch's t-test compares the means of two independent groups without assuming they have equal variances. It is an approximate solution to the Behrens-Fisher problem.",
+    "assumptions": [
+      "The two groups are independent (different subjects)",
+      "The outcome is continuous (interval or ratio scale)",
+      "Data in each group is approximately normally distributed (or n is large enough for the CLT)",
+      "Does NOT assume equal variances between groups"
+    ],
+    "why_prefer_it": "Welch's t-test controls Type I error rates better than Student's when variances are unequal, and loses almost no power when variances are actually equal.",
+    "when_to_avoid": "When sample sizes are extremely unequal AND the smaller group has a much larger variance (rare, but can inflate false positives).",
+    "references": [
+      {"citation": "Welch, B. L. (1947). The generalization of 'Student's' problem when several different population variances are involved. Biometrika, 34(1/2), 28-35.", "doi": "10.2307/2332510"},
+      {"citation": "Delacre, M., Lakens, D., & Leys, C. (2017). Why psychologists should by default use Welch's t-test instead of Student's t-test. International Review of Social Psychology, 30(1), 92-101.", "doi": "10.5334/irsp.82"},
+      {"citation": "GraphPad Prism Statistics Guide. 'The unequal variance (Welch) t test.'"}
+    ]
+  },
+  "student_ttest": {
+    "what_it_does": "Student's t-test compares the means of two independent groups assuming they have equal variances. It uses a pooled variance estimate.",
+    "assumptions": [
+      "The two groups are independent",
+      "The outcome is continuous",
+      "Data in each group is approximately normally distributed",
+      "The two groups have equal variances (homogeneity of variance)"
+    ],
+    "why_prefer_it": "When variances are truly equal, Student's t-test has slightly more power than Welch's.",
+    "when_to_avoid": "When group variances differ (common in real data). In that case, Student's t-test can give false positives.",
+    "references": [
+      {"citation": "Student (1908). The probable error of a mean. Biometrika, 6(1), 1-25.", "doi": "10.2307/2331554"},
+      {"citation": "GraphPad Prism Statistics Guide. 'Unpaired t test.'"}
+    ]
+  },
+  "mann_whitney": {
+    "what_it_does": "Mann-Whitney U (Wilcoxon rank-sum) compares two independent groups by ranking all values and testing whether one group's ranks tend to be higher. It is the non-parametric alternative to the t-test.",
+    "assumptions": [
+      "The two groups are independent",
+      "The outcome is at least ordinal (can be ranked)",
+      "Does NOT assume normal distribution",
+      "Does NOT assume equal variances"
+    ],
+    "why_prefer_it": "When data is non-normal or has extreme outliers, Mann-Whitney is more robust. It tests whether one group tends to have higher values, without requiring a specific distribution shape.",
+    "when_to_avoid": "When data is truly normal — Mann-Whitney loses some power compared to t-test. Also, it does NOT compare means, it compares distributions/ranks.",
+    "references": [
+      {"citation": "Mann, H. B., & Whitney, D. R. (1947). On a test of whether one of two random variables is stochastically larger than the other. Annals of Mathematical Statistics, 18(1), 50-60.", "doi": "10.1214/aoms/1177730491"},
+      {"citation": "GraphPad Prism Statistics Guide. 'Mann-Whitney test.'"}
+    ]
+  },
+  "one_way_anova": {
+    "what_it_does": "One-way ANOVA compares the means of 3 or more independent groups by testing whether the between-group variance is larger than the within-group variance.",
+    "assumptions": [
+      "The groups are independent",
+      "The outcome is continuous and normally distributed within each group",
+      "The groups have equal variances (homogeneity of variance)"
+    ],
+    "why_prefer_it": "ANOVA controls the family-wise error rate. Running 3 separate t-tests on the same data inflates your false-positive rate from 5% to ~14%.",
+    "when_to_avoid": "When variances differ across groups (use Welch's ANOVA) or when data is non-normal (use Kruskal-Wallis).",
+    "references": [
+      {"citation": "Fisher, R. A. (1925). Statistical Methods for Research Workers. Oliver and Boyd."},
+      {"citation": "GraphPad Prism Statistics Guide. 'One-way ANOVA.'"}
+    ]
+  },
+  "welch_anova": {
+    "what_it_does": "Welch's ANOVA compares 3+ independent groups without assuming equal variances. It is the ANOVA analogue of Welch's t-test.",
+    "assumptions": [
+      "The groups are independent",
+      "The outcome is continuous",
+      "Data is approximately normal (or n is large)",
+      "Does NOT assume equal variances"
+    ],
+    "why_prefer_it": "When group variances differ, standard ANOVA can give false positives. Welch's ANOVA controls the error rate correctly.",
+    "when_to_avoid": "When variances are truly equal, standard ANOVA has slightly more power.",
+    "references": [
+      {"citation": "Welch, B. L. (1951). On the comparison of several mean values: an alternative approach. Biometrika, 38(3/4), 330-336.", "doi": "10.1093/biomet/38.3-4.330"},
+      {"citation": "GraphPad Prism Statistics Guide. 'Welch's ANOVA.'"}
+    ]
+  },
+  "kruskal_wallis": {
+    "what_it_does": "Kruskal-Wallis is the non-parametric alternative to one-way ANOVA. It ranks all values across all groups and tests whether the rank distributions differ.",
+    "assumptions": [
+      "The groups are independent",
+      "The outcome is at least ordinal",
+      "Does NOT assume normal distribution",
+      "Does NOT assume equal variances"
+    ],
+    "why_prefer_it": "When data is non-normal or ordinal, Kruskal-Wallis is more robust than ANOVA. It does not require a specific distribution shape.",
+    "when_to_avoid": "When data is truly normal — ANOVA is more powerful. Also, Kruskal-Wallis tests distribution differences, not just means.",
+    "references": [
+      {"citation": "Kruskal, W. H., & Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. Journal of the American Statistical Association, 47(260), 583-621.", "doi": "10.1080/01621459.1952.10483441"},
+      {"citation": "GraphPad Prism Statistics Guide. 'Kruskal-Wallis test.'"}
+    ]
+  },
+  "paired_ttest": {
+    "what_it_does": "Paired t-test compares two measurements taken on the same subject (e.g., before and after treatment). It analyzes the differences within each subject.",
+    "assumptions": [
+      "The two measurements are paired (same subject)",
+      "The differences between pairs are approximately normally distributed",
+      "The subjects are independent of each other"
+    ],
+    "why_prefer_it": "By comparing each subject to themselves, paired t-test cancels out between-subject variability, making it much more sensitive to real changes.",
+    "when_to_avoid": "When the differences are non-normal (use Wilcoxon signed-rank) or when the two groups are different subjects (use unpaired t-test).",
+    "references": [
+      {"citation": "Student (1908). The probable error of a mean. Biometrika, 6(1), 1-25.", "doi": "10.2307/2331554"},
+      {"citation": "GraphPad Prism Statistics Guide. 'Paired t test.'"}
+    ]
+  },
+  "wilcoxon": {
+    "what_it_does": "Wilcoxon signed-rank is the non-parametric alternative to the paired t-test. It ranks the absolute differences within each pair and tests whether the median difference is zero.",
+    "assumptions": [
+      "The two measurements are paired (same subject)",
+      "The differences are at least ordinal",
+      "Does NOT assume normal distribution of differences"
+    ],
+    "why_prefer_it": "When differences are non-normal or ordinal, Wilcoxon is more robust than paired t-test.",
+    "when_to_avoid": "When differences are truly normal — paired t-test has more power.",
+    "references": [
+      {"citation": "Wilcoxon, F. (1945). Individual comparisons by ranking methods. Biometrics Bulletin, 1(6), 80-83.", "doi": "10.2307/3001968"},
+      {"citation": "GraphPad Prism Statistics Guide. 'Wilcoxon matched pairs test.'"}
+    ]
+  },
+  "fisher_exact": {
+    "what_it_does": "Fisher's exact test computes the exact probability of observing a 2×2 contingency table (or more extreme) under the null hypothesis of no association. It does not rely on large-sample approximations.",
+    "assumptions": [
+      "The data are counts (categorical outcomes)",
+      "The observations are independent",
+      "The row and column totals are fixed (conditioning on margins)",
+      "Works for any sample size (no minimum expected count requirement)"
+    ],
+    "why_prefer_it": "Chi-square becomes unreliable when any expected count is below 5. Fisher's exact is exact even for tiny samples.",
+    "when_to_avoid": "When the table is larger than 2×2, Fisher's exact becomes computationally intensive and chi-square is usually preferred.",
+    "references": [
+      {"citation": "Fisher, R. A. (1922). On the interpretation of χ² from contingency tables, and the calculation of P. Journal of the Royal Statistical Society, 85(1), 87-94.", "doi": "10.2307/2340521"},
+      {"citation": "GraphPad Prism Statistics Guide. 'Fisher's exact test.'"}
+    ]
+  },
+  "chi_square": {
+    "what_it_does": "Chi-square test compares observed counts in a contingency table to expected counts under the null hypothesis of independence.",
+    "assumptions": [
+      "The data are counts (categorical outcomes)",
+      "The observations are independent",
+      "Every expected count is at least 5 (for the approximation to be valid)"
+    ],
+    "why_prefer_it": "For larger tables (R×C) or large samples, chi-square is computationally efficient and well-understood.",
+    "when_to_avoid": "When any expected count is below 5 (use Fisher's exact) or when observations are paired (use McNemar's test).",
+    "references": [
+      {"citation": "Pearson, K. (1900). On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling. Philosophical Magazine, 50(302), 157-175.", "doi": "10.1080/14786440009463897"},
+      {"citation": "GraphPad Prism Statistics Guide. 'Chi-square test.'"}
+    ]
+  },
+  "logrank": {
+    "what_it_does": "Log-rank test compares the survival distributions of two or more groups. It is a time-to-event analysis that accounts for censoring (subjects who have not yet experienced the event).",
+    "assumptions": [
+      "The event times are independent between subjects",
+      "Censoring is non-informative (censored subjects have the same future risk as those still under observation)",
+      "The survival curves are proportional (for the Cox model, not log-rank)"
+    ],
+    "why_prefer_it": "When you care about WHEN events happen, not just IF they happen. Log-rank uses the full time-to-event information.",
+    "when_to_avoid": "When the proportional hazards assumption is violated (for Cox regression) or when you need to adjust for confounders (use Cox regression).",
+    "references": [
+      {"citation": "Mantel, N. (1966). Evaluation of survival data and two new rank order statistics arising in its consideration. Cancer Chemotherapy Reports, 50(3), 163-170."},
+      {"citation": "GraphPad Prism Statistics Guide. 'Log-rank test.'"}
+    ]
+  }
+}

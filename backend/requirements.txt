@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pandas
+numpy
+scipy
+matplotlib
+pingouin
+statsmodels
+scikit-learn
+lifelines
+openpyxl
+joblib
+httpx
+pydantic
+boto3

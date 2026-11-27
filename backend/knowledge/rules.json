@@ -1,0 +1,53 @@
+{
+  "two_groups_continuous": [
+    {
+      "condition": "normal == true and equal_var == true",
+      "test": "student_ttest",
+      "citation": "Prism Statistics Guide, Chapter 4: Unpaired t-test"
+    },
+    {
+      "condition": "normal == true",
+      "test": "welch_ttest",
+      "citation": "Delacre et al. 2017, 'Why psychologists should by default use Welch's t-test', International Review of Social Psychology"
+    },
+    {
+      "condition": "normal == false",
+      "test": "mann_whitney",
+      "citation": "Prism Statistics Guide, Chapter 5: Mann-Whitney test"
+    },
+    {
+      "condition": "n < 5",
+      "test": "mann_whitney",
+      "citation": "Cochran 1954, 'Some methods for strengthening the common χ² tests'"
+    }
+  ],
+  "multi_groups_continuous": [
+    {
+      "condition": "normal == true and equal_var == true",
+      "test": "one_way_anova",
+      "citation": "Prism Statistics Guide, Chapter 6: One-way ANOVA"
+    },
+    {
+      "condition": "normal == true and equal_var == false",
+      "test": "welch_anova",
+      "citation": "Welch 1951, 'On the comparison of several mean values', Biometrika"
+    },
+    {
+      "condition": "normal == false",
+      "test": "kruskal_wallis",
+      "citation": "Prism Statistics Guide, Chapter 7: Kruskal-Wallis test"
+    }
+  ],
+  "two_groups_categorical": [
+    {
+      "condition": "any_expected_count < 5",
+      "test": "fisher_exact",
+      "citation": "Prism Statistics Guide, Chapter 8: Fisher's exact test"
+    },
+    {
+      "condition": "any_expected_count >= 5",
+      "test": "chi_square",
+      "citation": "Prism Statistics Guide, Chapter 9: Chi-square test"
+    }
+  ]
+}

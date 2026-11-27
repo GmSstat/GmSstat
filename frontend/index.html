@@ -1,0 +1,3328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GmS Stat | Professional Research Statistics</title>
+<script src="vendor/xlsx.full.min.js"></script>
+<style>
+:root{--ink:#131b2a;--muted:#6b7688;--line:#e4e8ef;--bg:#f4f6fa;--card:#fff;--accent:#2f6fed;--accent-2:#10b981;--soft:#eaf0ff;--err:#dc2626;--warn:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+header{padding:18px 28px;background:#0f1a2e;color:#fff;display:flex;align-items:center;gap:16px;border-bottom:3px solid var(--accent-2)}
+header h1{margin:0;font-size:20px}header h1 span{color:var(--accent-2);font-weight:400}
+header .tagline{font-size:12.5px;color:#9fb0c9;margin-left:auto}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);padding:0 28px;gap:4px}
+.tabs button{background:none;border:0;padding:14px 22px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;font-family:inherit}
+.tabs button.active{color:var(--accent);border-bottom-color:var(--accent)}
+main{max-width:1320px;margin:24px auto;padding:0 24px}
+.panel{display:none}.panel.active{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:960px){.two{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(16,24,40,.04)}
+.card h2{margin:0 0 2px;font-size:15px;font-weight:700}
+.card .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.gms-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:700px){.gms-menu{grid-template-columns:1fr}}
+.menu-btn{padding:20px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:center;transition:.15s;font-family:inherit}
+.menu-btn:hover{border-color:var(--accent);box-shadow:0 4px 12px rgba(47,111,237,0.1)}
+.menu-btn b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}
+.menu-btn span{font-size:12px;color:var(--muted)}
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:14px;text-align:center;cursor:pointer;background:#f8fbff;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-weight:600;margin-bottom:14px}
+.drop:hover{border-color:var(--accent);background:var(--soft)}
+button.primary{width:100%;margin-top:14px;padding:11px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+button.primary:disabled{background:#b7c4e6;cursor:not-allowed}
+button.secondary{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted);font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit}
+button.secondary:hover{border-color:var(--accent);color:var(--accent)}
+.hint{color:var(--muted);font-size:12px;margin-top:8px}
+.result-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:11.5px;font-weight:700}
+.p-big{font-size:28px;font-weight:800;margin:4px 0 0}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.kv:last-child{border:0}.kv .k{color:var(--muted)}.kv .v{font-weight:700}
+.chart-wrap{margin-top:14px;text-align:center}
+.chart-wrap img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+.err{margin-top:12px;padding:11px 14px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:var(--err);font-size:12.5px}
+.empty{color:var(--muted);font-size:13.5px;padding:30px 0;text-align:center}
+.grid-wrap{margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:240px;background:#fff}
+table.grid{border-collapse:collapse;width:100%;font-size:12.5px;font-family:ui-monospace,monospace}
+table.grid th,table.grid td{border:1px solid var(--line);padding:0;min-width:84px;height:28px}
+table.grid th{background:#f1f5f9;font-weight:700;font-size:11.5px;padding:3px 6px;position:sticky;top:0}
+table.grid th.rowhdr{width:32px;min-width:32px;background:#e9eef5;color:var(--muted);text-align:center;font-weight:600;position:sticky;left:0}
+table.grid td input{width:100%;height:100%;border:0;padding:4px 6px;font-family:inherit;font-size:12.5px;background:transparent;outline:none}
+table.grid td input:focus{background:#eff6ff;box-shadow:inset 0 0 0 2px var(--accent)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.opts label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.opts select,.opts input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;font-size:12.5px;background:#fff}
+.airow{display:flex;gap:8px}
+.airow input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;outline:none}
+.aimsgs{background:#f8fafc;border-radius:8px;padding:12px;max-height:340px;overflow-y:auto;margin-bottom:10px;font-size:13px}
+.aimsg{padding:9px 12px;border-radius:8px;margin:6px 0;line-height:1.55;white-space:pre-wrap}
+.aimsg.user{background:var(--accent);color:#fff;max-width:85%;margin-left:auto}
+
+.aimsg.assistant{background:#fff;border:1px solid var(--line);max-width:85%}
+.ai-tutor-intro{background:#eff6ff;border:1px solid #bfdbfe;padding:14px;border-radius:10px;margin:12px 0;font-size:13px;line-height:1.7;color:#1e3a8a}
+.ai-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:12px 0}
+.ai-topic{background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);font-size:12px;line-height:1.5}
+.ai-topic:hover{border-color:var(--accent);background:#f0f7ff}
+.ai-topic b{display:block;color:var(--accent);font-size:13px;margin-bottom:3px}
+.ai-tutor-status{display:flex;align-items:center;gap:7px;font-size:12px;margin:8px 0 14px}
+.ai-status-dot{width:9px;height:9px;border-radius:50%;background:#94a3b8;display:inline-block}
+.ai-status-dot.ready{background:#16a34a}
+.ai-status-dot.offline{background:#dc2626}
+.airow input{min-width:0}
+.airow button:disabled{opacity:.55;cursor:wait}
+@media(max-width:700px){.ai-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.aimsg.user,.aimsg.assistant{max-width:95%}}
+
+.step-header{font-size:16px;font-weight:800;margin-bottom:12px;color:var(--accent);display:flex;align-items:center;gap:8px;}
+
+/* GMS_BLUSH_ROSE_EDITION */
+
+:root {
+  --ink: #30263b;
+  --muted: #806d7c;
+  --line: #efd5e0;
+  --bg: #fbeaf0;
+  --card: #fff9fb;
+  --accent: #a94e76;
+  --accent-2: #c87898;
+  --soft: #f8dfe9;
+  --err: #bd3e55;
+  --warn: #b77936;
+
+  --rose-deep: #873b60;
+  --rose-mid: #cf7899;
+  --rose-light: #fbeaf0;
+  --rose-white: #fff9fb;
+  --plum: #30263b;
+  --sage: #668f83;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(232,166,190,.18), transparent 32%),
+    radial-gradient(ellipse at 92% 85%, rgba(215,157,181,.15), transparent 34%),
+    linear-gradient(145deg, #fff4f7 0%, #fbeaf0 48%, #f8e5ed 100%);
+  color: var(--ink);
+}
+
+/* Subtle original GmS watermark */
+body::before {
+  content: "GmS";
+  position: fixed;
+  right: 2.5%;
+  bottom: 2%;
+  z-index: -1;
+  pointer-events: none;
+  font-family: Georgia, serif;
+  font-size: clamp(130px, 24vw, 310px);
+  font-weight: 700;
+  letter-spacing: -16px;
+  color: #a94e76;
+  opacity: .035;
+  line-height: 1;
+}
+
+header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, #74334f 0%, #914563 48%, #bd6d8d 100%);
+  color: #fffafd;
+  border-bottom: 4px solid #e6a9c0;
+  box-shadow: 0 5px 20px rgba(115, 51, 79, .13);
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 180px;
+  right: 4%;
+  top: -120px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+header h1 {
+  letter-spacing: .4px;
+  font-size: 23px;
+}
+
+header h1 span {
+  color: #ffd8e6;
+  font-weight: 600;
+}
+
+header .tagline {
+  color: #f9dce7;
+  letter-spacing: .3px;
+}
+
+.tabs {
+  position: relative;
+  background: rgba(255,249,251,.94);
+  border-bottom: 1px solid #edcbd9;
+  box-shadow: 0 3px 12px rgba(120,65,88,.045);
+}
+
+.tabs button {
+  color: #806579;
+  transition: background .2s ease, color .2s ease;
+}
+
+.tabs button:hover {
+  color: var(--rose-deep);
+  background: #fbedf2;
+}
+
+.tabs button.active {
+  color: #923e65;
+  border-bottom-color: #c76f94;
+  background: linear-gradient(to top, #f8e1ea, transparent);
+}
+
+main {
+  position: relative;
+}
+
+.card {
+  background: rgba(255,249,251,.96);
+  border: 1px solid #efd4df;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(116, 59, 84, .055);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.card h2 {
+  color: var(--plum);
+}
+
+.gms-menu {
+  gap: 14px;
+}
+
+.menu-btn {
+  background: linear-gradient(145deg, #fffafd, #fff3f7);
+  border: 1px solid #edc7d7;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(143,69,101,.045);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.menu-btn:hover {
+  transform: translateY(-2px);
+  border-color: #ce83a1;
+  box-shadow: 0 7px 18px rgba(169,78,118,.12);
+}
+
+.menu-btn b {
+  color: #793d5b;
+}
+
+.menu-btn span {
+  color: #806d7c;
+}
+
+button.primary {
+  background: linear-gradient(110deg, #a94e76, #c87898);
+  border-radius: 9px;
+  box-shadow: 0 4px 10px rgba(169,78,118,.16);
+  transition: filter .2s ease, transform .2s ease;
+}
+
+button.primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+button.primary:disabled {
+  background: #d9a9bd;
+}
+
+button.secondary {
+  background: #fff7fa;
+  border-color: #e9c4d3;
+  color: #87516c;
+}
+
+button.secondary:hover {
+  border-color: #bd7190;
+  color: #873b60;
+  background: #fcecf2;
+}
+
+.drop {
+  background: #fff4f8;
+  border-color: #dfb2c5;
+  color: #994d70;
+}
+
+.drop:hover {
+  background: #fbe7ef;
+  border-color: #bd7190;
+}
+
+.result-badge {
+  background: #f8e1ea;
+  color: #923e65;
+}
+
+.p-big {
+  color: #793d5b;
+}
+
+.kv {
+  border-color: #f0dce4;
+}
+
+.grid-wrap {
+  border-color: #e9d1dc;
+  background: #fffafd;
+}
+
+table.grid th {
+  background: #f7e6ed;
+  color: #70445b;
+}
+
+table.grid th.rowhdr {
+  background: #f2dce6;
+  color: #806579;
+}
+
+table.grid td input:focus {
+  background: #fff0f5;
+  box-shadow: inset 0 0 0 2px #bd7190;
+}
+
+.opts select:focus,
+.opts input:focus,
+.airow input:focus {
+  outline: none;
+  border-color: #bd7190;
+  box-shadow: 0 0 0 3px rgba(189,113,144,.13);
+}
+
+.aimsgs {
+  background: #fff1f6;
+}
+
+.aimsg.user {
+  background: linear-gradient(110deg, #a94e76, #c87898);
+}
+
+.aimsg.assistant {
+  background: #fffafd;
+  border-color: #efd5e0;
+}
+
+.ai-tutor-intro {
+  background: #fbeaf0;
+  border-color: #e8c2d2;
+  color: #69445a;
+}
+
+.ai-topic {
+  background: #fffafd;
+  border-color: #efd5e0;
+}
+
+.ai-topic:hover {
+  border-color: #bd7190;
+  background: #fff0f5;
+}
+
+.ai-topic b,
+.step-header {
+  color: #a34c73;
+}
+
+.step-header {
+  letter-spacing: .15px;
+}
+
+.err {
+  background: #fff0f1;
+  border-color: #f0c3c8;
+  color: #a12f45;
+}
+
+.empty {
+  color: #8c7585;
+}
+
+#resultBlock {
+  color: var(--ink);
+}
+
+#inspectorPanel,
+#suggestionPanel {
+  background: #fff2f6 !important;
+  border-color: #dfb2c5 !important;
+}
+
+#generateGraphBtn {
+  background: linear-gradient(110deg, #668f83, #80a99b) !important;
+}
+
+#generateGraphBtn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+@media(max-width:700px) {
+  header {
+    padding: 15px 16px;
+  }
+
+  header .tagline {
+    font-size: 10px;
+  }
+
+  .tabs {
+    overflow-x: auto;
+    padding: 0 8px;
+  }
+
+  .tabs button {
+    white-space: nowrap;
+    padding: 12px 14px;
+  }
+
+  main {
+    padding: 0 12px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+}
+
+/* Real request indicator; no fabricated progress percentage */
+#gmsWorkingOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(67, 39, 55, .25);
+  backdrop-filter: blur(5px);
+}
+
+#gmsWorkingOverlay.gms-visible {
+  display: flex;
+}
+
+.gms-working-card {
+  width: min(430px, 100%);
+  padding: 30px 28px;
+  border: 1px solid #e8b7ca;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #fffafd, #fbeaf0);
+  box-shadow: 0 20px 65px rgba(82, 39, 60, .22);
+  text-align: center;
+}
+
+.gms-working-symbol {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: #f6dce7;
+  color: #9c456d;
+  font-size: 27px;
+  animation: gmsPulse 1.7s ease-in-out infinite;
+}
+
+.gms-working-card h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #57354a;
+}
+
+.gms-working-card p {
+  margin: 0;
+  color: #806d7c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.gms-loading-track {
+  height: 6px;
+  margin: 21px 0 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f0d5e1;
+}
+
+.gms-loading-bar {
+  width: 35%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a94e76, #e09ab5);
+  animation: gmsIndeterminate 1.5s ease-in-out infinite;
+}
+
+.gms-working-foot {
+  color: #a08092 !important;
+  font-size: 11px !important;
+}
+
+@keyframes gmsIndeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
+}
+
+@keyframes gmsPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.07); opacity: .78; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .gms-loading-bar,
+  .gms-working-symbol {
+    animation: none;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Gm<span>SSTAT</span></h1>
+  <span class="tagline">Statistics that show their work</span>
+</header>
+
+<nav class="tabs">
+  <button data-tab="analyze" class="active">Analyze & Graph</button>
+  <button data-tab="wizard">Design Wizard</button>
+  <button data-tab="power">Sample Size</button>
+  <button data-tab="lab">Lab Calculators</button>
+  
+</nav>
+
+<main>
+
+<section class="panel active" id="panel-analyze">
+  
+  <div id="welcomeScreen" class="card" style="text-align:center; padding: 40px 20px;">
+    <h2 style="font-size: 24px; margin-bottom: 10px;">New Table & Graph</h2>
+    <p class="sub" style="font-size: 15px; margin-bottom: 30px;">What kind of data are you entering?</p>
+    <div class="gms-menu">
+      <button class="menu-btn" onclick="selectTableType('column')"><b>Column</b><span>t-tests, ANOVA, Boxplots</span></button>
+      <button class="menu-btn" onclick="selectTableType('xy')"><b>XY</b><span>Regression, correlation</span></button>
+      <button class="menu-btn" onclick="selectTableType('survival')"><b>Survival</b><span>Kaplan-Meier</span></button>
+      <button class="menu-btn" onclick="selectTableType('contingency')"><b>Contingency</b><span>Fisher's, Chi-square</span></button>
+      <button class="menu-btn" onclick="selectTableType('ungrouped')"><b>Ungrouped</b><span>Histogram, descriptive</span></button>
+    </div>
+  </div>
+
+  <div id="dataScreen" class="two" style="display:none;">
+    <div id="inspectorPanel" class="card" style="display:none; grid-column: 1 / -1; margin-bottom: 20px; background: #f8fbff; border-color: var(--accent);">
+      <h2 style="color:var(--accent);">🔍 GmS Buddy Data Inspector</h2>
+      <div class="sub" id="inspectSummary">Analyzing your data...</div>
+      <div id="columnPreview" style="display:flex; gap:10px; overflow-x:auto; padding:10px 0; margin-bottom:15px;"></div>
+      <h3 style="font-size:14px; margin-bottom:8px;">What graph do you want to make?</h3>
+      <div id="recommendationButtons" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+        <div>
+          <h2 id="gridTitle" style="color:var(--accent);">Column Table</h2>
+          <div class="sub" id="gridSub">Enter numeric data. Each column is a group.</div>
+        </div>
+        <button class="secondary" onclick="resetApp()" style="padding: 6px 12px;">← Change Type</button>
+      </div>
+
+      <label class="drop" id="drop">
+        📁 <span id="dropText">Upload Excel or CSV</span>
+        <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.xlsx,.xls,.xlsm" style="display:none">
+      </label>
+      <div style="font-size:11.5px; color:var(--muted); margin-bottom:12px; text-align:center;">
+        Or copy/paste cells directly from Excel into the grid below (Ctrl+V).
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <div style="font-size: 13px; font-weight: 700;">Data Grid</div>
+        <div style="display: flex; gap: 4px;">
+          <button class="secondary" id="addRowBtn">+ Row</button>
+          <button class="secondary" id="addColBtn">+ Col</button>
+          <button class="secondary" id="removeRowBtn">- Row</button>
+          <button class="secondary" id="removeColBtn">- Col</button>
+          <button class="secondary" id="clearBtn">Clear</button>
+        </div>
+      </div>
+      
+      <div id="scientificSymbolToolbar" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0;padding:9px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;">
+        <strong style="font-size:12px;">Scientific symbols:</strong>
+        <span style="font-size:11px;color:var(--muted);">Units</span>
+        <button type="button" class="secondary scientific-symbol" data-symbol="µ" title="Micro sign">µ</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="μ" title="Greek mu">μ</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="µg" title="Microgram">µg</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="µL" title="Microlitre">µL</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="mL">mL</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="nm">nm</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="°C">°C</button>
+        <span style="font-size:11px;color:var(--muted);">Math</span>
+        <button type="button" class="secondary scientific-symbol" data-symbol="±">±</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="×">×</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="÷">÷</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="Δ">Δ</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="λ">λ</button>
+        <span style="font-size:11px;color:var(--muted);">Statistics</span>
+        <button type="button" class="secondary scientific-symbol" data-symbol="α">α</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="β">β</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="γ">γ</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="≥">≥</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="≤">≤</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="≠">≠</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="√">√</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="∑">∑</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="∞">∞</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="Ω">Ω</button>
+        <button type="button" class="secondary scientific-symbol" data-symbol="%">%</button>
+      </div>
+
+      <div class="grid-wrap">
+        <table class="grid" id="dataGrid">
+          <thead id="gridHead"></thead>
+          <tbody id="gridBody"></tbody>
+        </table>
+      </div>
+      
+      <div class="step-header" style="margin-top:20px;">Step 1: Check your data</div>
+      <button class="primary" id="runBtn" style="margin-top:0;">🤖 Suggest Test (GmS Buddy)</button>
+      <div class="hint" id="status"></div>
+
+      <div id="suggestionPanel" style="display:none; margin-top:16px; padding:15px; border:1px solid var(--accent); border-radius:8px; background:#f8fbff;">
+        <div class="step-header">Step 2: AI Analysis & Rationale</div>
+        
+        <div style="background:#fff; border-left:4px solid var(--accent); padding:15px; margin-bottom:15px; border-radius:4px; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+          <p id="aiReason" style="font-size:14px; color:var(--ink); margin:0 0 10px 0; line-height:1.6;"></p>
+          
+          <label style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">📝 Copy-Paste for your Methods Section:</label>
+          <div style="position:relative; margin-top:5px;">
+            <textarea id="aiMethodsText" readonly style="width:100%; padding:10px; border:1px solid var(--line); border-radius:6px; font-family:monospace; font-size:12px; background:#f9fafb; resize:none; height:80px;"></textarea>
+            <button class="secondary" onclick="navigator.clipboard.writeText(document.getElementById('aiMethodsText').value); alert('Copied!')" style="position:absolute; bottom:8px; right:8px; font-size:10px;">Copy</button>
+          </div>
+        </div>
+        
+        <div id="testChoiceBox" style="margin-bottom:10px;">
+          <label style="font-size:12px; font-weight:700; color:var(--muted);">Want to use a different test?</label>
+          <select id="manualTestChoice" style="width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; margin-top:4px;"></select>
+        </div>
+
+        <div class="opts">
+          <div><label>Chart Type</label>
+            <select id="o_chart" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;">
+              <option value="simple_bar">Bar Chart (Means)</option>
+              <option value="column_scatter">Column Scatter</option>
+              <option value="box">Box & Whisker</option>
+              <option value="violin">Violin Plot</option>
+              <option value="histogram">Histogram</option>
+              <option value="paired_line">Paired before/after</option>
+              <option value="forest">Forest Plot</option>
+            </select>
+          </div>
+          <div><label>Error Bars</label>
+            <select id="o_error" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;">
+              <option value="sd">SD</option>
+              <option value="sem" selected>SEM</option>
+              <option value="95ci">95% CI</option>
+            </select>
+          </div>
+          <div><label>Y-axis Label</label><input type="text" id="o_ylabel" placeholder="Auto" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;"></div>
+          <div><label>X-axis Label</label><input type="text" id="o_xlabel" placeholder="Auto" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;"></div>
+          <div><label>Graph Title</label><input type="text" id="o_title" placeholder="Optional" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;"></div>
+          <div><label>Color Palette</label>
+            <select id="o_palette" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;">
+              <option value="gms">GmS Stat Rose Research Palette</option>
+              <option value="viridis">Viridis</option>
+              <option value="colorblind">Colorblind-safe</option>
+              <option value="gray">Grayscale</option>
+              <option value="dark">Dark Mode</option>
+            </select>
+          </div>
+        </div>
+        
+        <button class="primary" id="generateGraphBtn" style="margin-top:16px; background:var(--accent-2); font-size:15px;">📈 Run & Plot Graph</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Analysis & Graph</h2>
+      <div class="sub">Results will appear here.</div>
+      <div id="emptyState" class="empty">Enter data and click "Suggest Test" to begin.</div>
+
+      <div id="resultBlock" style="display:none">
+        <span class="result-badge" id="badge">—</span>
+        <div id="banner" style="margin-top:10px; font-size:13px; color:var(--muted); line-height:1.5;"></div>
+        <div id="assumptionBox"></div>
+        <div style="display:flex; justify-content:space-between; margin-top:20px; background:#f8fafc; padding:15px; border-radius:8px;">
+          <div>
+            <p style="margin:0; font-size:12px; color:var(--muted);">p-value</p>
+            <p class="p-big" id="pValue" style="margin:4px 0 0;">—</p>
+          </div>
+          <div style="text-align:right;">
+            <div class="kv" style="border:0; padding:2px 0;"><span class="k">Effect size:</span> <span class="v" id="effectSize">—</span></div>
+            <div class="kv" style="border:0; padding:2px 0;"><span class="k">Sample size:</span> <span class="v" id="sampleSize">—</span></div>
+          </div>
+        </div>
+
+        <div class="chart-wrap" id="chartWrap" style="display:none"><img id="chartImg" alt="Chart"></div>
+        <div style="margin-top:14px; display:flex; gap:8px;" id="actions">
+          <button class="secondary" id="downloadChart" style="flex:1; padding:10px;">Download Chart</button>
+        </div>
+      </div>
+      <div id="err" class="err" style="display:none"></div>
+    </div>
+  </div>
+
+</section>
+
+
+<section class="panel" id="panel-power">
+  <div style="max-width:1250px;margin:0 auto;">
+    <div class="card" style="margin-bottom:18px;">
+      <h2 style="font-size:25px;margin-bottom:5px;">GmS Stat Sample Size Calculator</h2>
+      <p class="sub">Plan an appropriate sample size for clinical, animal, cell culture, molecular biology and other research.</p>
+      <div style="padding:13px;background:var(--soft);border-radius:9px;font-size:13px;line-height:1.7;">
+        <b>Before calculating:</b> Select the statistical design that matches your research question. Use previous studies, pilot data or a scientifically meaningful difference to justify your assumptions. The calculator does not automatically determine the correct effect size for your research.
+      </div>
+    </div>
+
+    <div class="two" style="align-items:start;">
+      <div class="card">
+        <h2>1. Choose your calculation</h2>
+        <label for="ss_area">Research area</label>
+        <select id="ss_area" style="width:100%;padding:10px;margin:6px 0 14px;">
+          <option value="clinical">Clinical / human research</option>
+          <option value="animal">Animal research</option>
+          <option value="cell">Cell culture / cell biology</option>
+          <option value="molecular">Molecular biology / gene expression</option>
+          <option value="microbiology">Microbiology</option>
+          <option value="diagnostic">Diagnostic / biomarker research</option>
+          <option value="plant">Plant / agricultural research</option>
+          <option value="other">Other research</option>
+        </select>
+
+        <label for="ss_unit">What is your independent experimental unit?</label>
+        <select id="ss_unit" style="width:100%;padding:10px;margin:6px 0 14px;">
+          <option>Patient / participant</option>
+          <option>Individual animal</option>
+          <option>Independent donor / specimen</option>
+          <option>Independent cell culture</option>
+          <option>Independently treated well</option>
+          <option>Independent flask</option>
+          <option>Plant / plot</option>
+          <option>Independent sample</option>
+          <option>Other / not yet decided</option>
+        </select>
+
+        <label for="ss_method"><b>Statistical calculation</b></label>
+        <select id="ss_method" style="width:100%;padding:11px;margin:6px 0 10px;">
+          <optgroup label="Compare means">
+            <option value="one_effect">One-sample mean — Cohen's d</option>
+            <option value="one_raw">One-sample mean — raw values</option>
+            <option value="ind_effect">Two independent means — Cohen's d</option>
+            <option value="ind_raw">Two independent means — raw values</option>
+            <option value="paired_effect">Paired means — Cohen's dz</option>
+            <option value="paired_raw">Paired means — raw values</option>
+            <option value="anova_effect">One-way ANOVA — Cohen's f</option>
+            <option value="anova_raw">One-way ANOVA — group means and SD</option>
+          </optgroup>
+          <optgroup label="Compare proportions">
+            <option value="two_prop">Two independent proportions — Cohen's h</option>
+          </optgroup>
+          <optgroup label="Estimate precision">
+            <option value="mean_precision">Estimate one mean — t-based precision</option>
+            <option value="mean_precision_normal">Estimate one mean — normal approximation</option>
+            <option value="prop_precision">Estimate one proportion — Cochran formula</option>
+          </optgroup>
+        </select>
+        <div id="ss_method_help" style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:15px;"></div>
+
+        <div id="ss_dynamic_fields"></div>
+
+        <div id="ss_common_settings">
+          <h3 style="margin-top:20px;">2. Study assumptions</h3>
+          <label for="ss_power">Target statistical power</label>
+          <select id="ss_power" style="width:100%;padding:10px;margin:6px 0 12px;">
+            <option value="0.80" selected>80%</option>
+            <option value="0.90">90%</option>
+            <option value="0.95">95%</option>
+          </select>
+
+          <label for="ss_alpha">Significance level (alpha)</label>
+          <select id="ss_alpha" style="width:100%;padding:10px;margin:6px 0 12px;">
+            <option value="0.05" selected>0.05 (5%)</option>
+            <option value="0.01">0.01 (1%)</option>
+            <option value="0.10">0.10 (10%)</option>
+          </select>
+
+          <label for="ss_dropout">Expected dropout / unusable data (%)</label>
+          <input id="ss_dropout" type="number" min="0" max="99" step="0.5" value="10" style="width:100%;padding:10px;margin:6px 0 5px;">
+          <div class="sub">The recruitment target is increased to allow for the expected loss. Enter 0 if no adjustment is needed.</div>
+        </div>
+
+        <div id="ss_precision_settings" style="display:none;">
+          <h3 style="margin-top:20px;">2. Precision assumptions</h3>
+          <label for="ss_confidence">Confidence level</label>
+          <select id="ss_confidence" style="width:100%;padding:10px;margin:6px 0 12px;">
+            <option value="0.95" selected>95%</option>
+            <option value="0.90">90%</option>
+            <option value="0.99">99%</option>
+          </select>
+
+          <label for="ss_precision_dropout">Expected dropout / unusable data (%)</label>
+          <input id="ss_precision_dropout" type="number" min="0" max="99" step="0.5" value="10"
+                 style="width:100%;padding:10px;margin:6px 0 5px;">
+          <div class="sub">The recruitment target is increased to allow for expected loss. Enter 0 if no adjustment is needed.</div>
+        </div>
+
+        <button class="primary" id="ss_calculate" type="button" style="width:100%;margin-top:20px;padding:14px;font-size:15px;">Calculate required sample size</button>
+        <div id="ss_error" class="err" style="display:none;margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>3. Your sample size result</h2>
+        <p class="sub">Your calculation and assumptions will appear here.</p>
+        <div id="ss_empty" class="empty">Choose a calculation and enter your study assumptions.</div>
+        <div id="ss_result" style="display:none;">
+          <div style="padding:17px;background:var(--soft);border-radius:10px;margin-bottom:12px;">
+            <div style="font-size:12px;color:var(--muted);font-weight:700;">SAMPLE REQUIRED FOR ANALYSIS</div>
+            <div id="ss_analysis_n" style="font-size:40px;font-weight:800;line-height:1.3;">—</div>
+            <div id="ss_analysis_label" class="sub"></div>
+          </div>
+          <div style="padding:17px;background:#ecfdf5;border:1px solid #bbf7d0;border-radius:10px;margin-bottom:14px;">
+            <div style="font-size:12px;color:#166534;font-weight:700;">RECRUITMENT TARGET INCLUDING DROPOUT</div>
+            <div id="ss_recruitment_n" style="font-size:40px;font-weight:800;color:#166534;line-height:1.3;">—</div>
+            <div id="ss_recruitment_label" style="font-size:12px;color:#166534;"></div>
+          </div>
+          <div id="ss_result_details"></div>
+          <div id="ss_result_caution" style="margin-top:12px;font-size:12px;line-height:1.6;"></div>
+          <button id="ss_copy" type="button" class="secondary" style="width:100%;margin-top:14px;">Copy calculation report</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <h2>4. Help me choose the correct calculation</h2>
+      <p class="sub">Answer these questions to receive a suggested method. This is guidance, not a substitute for reviewing your research design.</p>
+      <label for="ss_goal">What is your main research objective?</label>
+      <select id="ss_goal" style="width:100%;padding:10px;margin:7px 0 12px;">
+        <option value="compare">Compare group means</option>
+        <option value="paired">Compare the same subjects / matched samples</option>
+        <option value="anova">Compare three or more group means</option>
+        <option value="proportions">Compare two percentages / proportions</option>
+        <option value="mean">Estimate one population mean</option>
+        <option value="proportion">Estimate prevalence / one proportion</option>
+      </select>
+      <label for="ss_relationship">How are your observations related?</label>
+      <select id="ss_relationship" style="width:100%;padding:10px;margin:7px 0 12px;">
+        <option value="independent">Independent groups</option>
+        <option value="paired">Same subjects or matched pairs</option>
+        <option value="unknown">Not sure yet</option>
+      </select>
+      <button id="ss_suggest" type="button" class="secondary">Suggest a calculation</button>
+      <div id="ss_suggestion" style="display:none;margin-top:12px;padding:13px;background:var(--soft);border-radius:9px;line-height:1.7;"></div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <h2>5. Sample Size Learning Centre</h2>
+      <p class="sub">Understand the statistical terms, formulas and examples before finalising your study plan.</p>
+      <input id="ss_glossary_search" type="search" placeholder="Search: Cohen, power, alpha, standard deviation..." style="width:100%;padding:11px;margin:5px 0 14px;">
+      <div id="ss_glossary">
+        <details open data-terms="effect size cohen d standardized mean difference">
+          <summary><b>What is an effect size?</b></summary>
+          <p>Effect size describes the magnitude of the difference, association or relationship that a study aims to detect. It is not the same as statistical significance.</p>
+          <p>Use previous research, pilot observations or a scientifically meaningful difference to justify the assumed effect size.</p>
+        </details>
+        <details data-terms="cohen d means independent one sample">
+          <summary><b>What is Cohen's d?</b></summary>
+          <p>Cohen's d expresses a mean difference in standard deviation units. It is commonly used for one-sample and two independent-means calculations.</p>
+          <p><b>Formula for two groups:</b></p>
+          <p><code>d = (Mean 1 − Mean 2) / Pooled SD</code></p>
+          <p><b>Example:</b> If the expected difference is 5 units and the pooled SD is 10, then d = 0.5.</p>
+          <p>Conventional reference values are approximately 0.2 (small), 0.5 (medium) and 0.8 (large). These are not universal biological or clinical thresholds.</p>
+        </details>
+        <details data-terms="cohen dz paired repeated measures">
+          <summary><b>What is Cohen's dz?</b></summary>
+          <p>Cohen's dz is the standardized mean difference for paired observations. It uses the standard deviation of the within-pair differences.</p>
+          <p><code>dz = Mean paired difference / SD of paired differences</code></p>
+          <p>Example: an expected paired difference of 4 and SD of differences of 8 gives dz = 0.5.</p>
+        </details>
+        <details data-terms="cohen f anova groups">
+          <summary><b>What is Cohen's f?</b></summary>
+          <p>Cohen's f is an effect-size measure used in ANOVA. It describes variation between group means relative to variation within groups.</p>
+          <p><code>f = SD of group means / Common within-group SD</code></p>
+          <p>Common rough reference values are 0.10 (small), 0.25 (medium) and 0.40 (large). The interpretation depends on the research context.</p>
+        </details>
+        <details data-terms="cohen h proportion two percentages">
+          <summary><b>What is Cohen's h?</b></summary>
+          <p>Cohen's h is a standardized effect size for comparing two proportions. It is based on the arcsine square-root transformation.</p>
+          <p><code>h = 2 asin(√p1) − 2 asin(√p2)</code></p>
+          <p>It is used in the two-independent-proportions calculation. Small expected counts and rare outcomes may require alternative methods.</p>
+        </details>
+        <details data-terms="power beta type ii">
+          <summary><b>What are power and beta?</b></summary>
+          <p>Statistical power is the probability of detecting the specified effect when it truly exists, under the assumptions of the model.</p>
+          <p><code>Power = 1 − β</code></p>
+          <p>At 80% power, beta is 20%. This does not mean there is an 80% probability that the research hypothesis is true.</p>
+        </details>
+        <details data-terms="alpha type i significance p value">
+          <summary><b>What is alpha (α)?</b></summary>
+          <p>Alpha is the pre-specified Type I error threshold. At α = 0.05, the procedure is designed to tolerate a 5% false-positive rate under the null model and its assumptions.</p>
+          <p>Alpha is not the probability that a particular result is false.</p>
+        </details>
+        <details data-terms="standard deviation sd variability">
+          <summary><b>What is standard deviation (SD)?</b></summary>
+          <p>SD describes how spread out individual observations are around their mean. Larger SD means greater variability and generally requires more observations to detect the same absolute difference.</p>
+          <p>Use an SD from a comparable study, reliable pilot data or a justified estimate.</p>
+        </details>
+        <details data-terms="standard error se precision">
+          <summary><b>What is standard error (SE)?</b></summary>
+          <p>Standard error describes the sampling variability of an estimated statistic. For a sample mean under simple independent sampling, SE = SD / √n.</p>
+          <p>SD describes variability among observations; SE describes uncertainty in the estimated mean.</p>
+        </details>
+        <details data-terms="confidence interval confidence level">
+          <summary><b>What is a confidence interval?</b></summary>
+          <p>A confidence interval gives a range of values produced by a procedure with a specified long-run coverage level. A 95% confidence procedure has 95% coverage over repeated samples under its assumptions.</p>
+        </details>
+        <details data-terms="margin error precision estimation">
+          <summary><b>What is margin of error?</b></summary>
+          <p>Margin of error is the desired half-width of a confidence interval. A smaller margin requires a larger sample.</p>
+          <p>Example: estimating a mean with a margin of error of ±2 units aims for a confidence interval approximately 4 units wide.</p>
+        </details>
+        <details data-terms="allocation ratio unequal groups">
+          <summary><b>What is allocation ratio?</b></summary>
+          <p>Allocation ratio is the sample size in Group 2 divided by the sample size in Group 1. A ratio of 2 means twice as many observations are planned in Group 2.</p>
+        </details>
+        <details data-terms="dropout attrition recruitment sample">
+          <summary><b>What is dropout adjustment?</b></summary>
+          <p>Some recruited participants or experimental units may be lost, excluded or produce unusable data. The recruitment target is increased to retain the required analysis sample.</p>
+          <p><code>Recruitment target = ceil(Analysis n / (1 − dropout proportion))</code></p>
+          <p>For example, to retain 100 observations with an anticipated 10% loss, recruit approximately 112.</p>
+        </details>
+        <details data-terms="biological technical replicates pseudoreplication cell culture">
+          <summary><b>Biological versus technical replicates</b></summary>
+          <p><b>Biological replicates</b> are independent biological experimental units, such as independent donors, animals or independently prepared cultures.</p>
+          <p><b>Technical replicates</b> are repeated measurements of the same biological material, such as repeated assay wells or repeated instrument readings.</p>
+          <p>Technical replicates do not automatically increase the biological sample size. Treating them as independent biological observations can cause pseudoreplication.</p>
+        </details>
+        <details data-terms="cochran proportion prevalence finite population">
+          <summary><b>What is Cochran's formula?</b></summary>
+          <p>Cochran's formula estimates the sample size needed to estimate one population proportion at a specified confidence level and margin of error.</p>
+          <p><code>n₀ = Z² × p × (1 − p) / e²</code></p>
+          <p>Here, Z is the normal critical value, p is the expected proportion and e is the margin of error. A finite population correction can be applied when appropriate.</p>
+        </details>
+        <details data-terms="one sample mean t test">
+          <summary><b>When should I use a one-sample mean test?</b></summary>
+          <p>Use it when one sample mean is compared with a specified reference or hypothesised value.</p>
+        </details>
+        <details data-terms="independent means unpaired groups">
+          <summary><b>When should I use independent means?</b></summary>
+          <p>Use it when comparing the means of two independent groups, such as two separately recruited treatment groups. The current engine uses a pooled standardized effect and an equal-variance noncentral-t planning approximation.</p>
+        </details>
+        <details data-terms="paired means matched repeated">
+          <summary><b>When should I use paired means?</b></summary>
+          <p>Use it when observations are paired, such as before-and-after measurements on the same participants or appropriately matched units. The sample size represents complete pairs.</p>
+        </details>
+        <details data-terms="anova one way three groups">
+          <summary><b>When should I use one-way ANOVA?</b></summary>
+          <p>Use it to plan a comparison of three or more independent group means with one categorical factor. This calculation is for balanced one-way ANOVA, not factorial, repeated-measures or clustered designs.</p>
+        </details>
+        <details data-terms="limitations cluster repeated survival diagnostic">
+          <summary><b>Important: when is specialist advice needed?</b></summary>
+          <p>Cluster randomisation, repeated measurements, factorial interactions, survival analysis, diagnostic accuracy, rare outcomes, complex missing data and nested experiments may require specialised sample-size methods not covered by these calculators.</p>
+        </details>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px;">
+      <h2>6. Important research guidance</h2>
+      <ul style="font-size:13px;line-height:1.8;padding-left:20px;">
+        <li>The experimental unit, not the number of instrument readings, determines the independent sample size.</li>
+        <li>Do not choose an effect size simply because it produces a convenient sample size.</li>
+        <li>Power calculations depend on the statistical model, assumptions and chosen effect size.</li>
+        <li>These calculations do not automatically account for clustering, batch effects, multiple primary outcomes or complex repeated-measures designs.</li>
+        <li>Confirm the design and assumptions with your supervisor, statistician or ethics committee before starting the study.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<section class="panel" id="panel-wizard">
+  <div class="card" style="max-width:1050px;margin:0 auto;padding:26px;">
+    <h2 style="font-size:22px;margin-bottom:5px;">Experimental Design Assistant</h2>
+    <p class="sub">
+      Plan your research before collecting data. Suitable for students,
+      clinical researchers, animal studies and laboratory experiments.
+    </p>
+
+    <div style="padding:13px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;margin-bottom:20px;font-size:13px;line-height:1.6;">
+      <b>How to use:</b> Describe your research question, choose your
+      experimental unit and explain how your samples are replicated.
+      GmS Stat will suggest a possible design and statistical approach.
+      Always verify the final plan with your supervisor or statistician.
+    </div>
+
+    <h3>1. Research area and objective</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0 20px;">
+      <div>
+        <label for="wiz_area">Research field</label>
+        <select id="wiz_area" style="width:100%;padding:11px;margin-top:5px;">
+          <option value="clinical">Clinical / human research</option>
+          <option value="animal">Animal experiments</option>
+          <option value="cell">Cell culture / cell biology</option>
+          <option value="molecular">Molecular biology / gene expression</option>
+          <option value="microbiology">Microbiology</option>
+          <option value="plant">Plant / agricultural research</option>
+          <option value="ecology">Ecology / environmental research</option>
+          <option value="diagnostic">Diagnostic / biomarker research</option>
+          <option value="observational">Observational / epidemiological research</option>
+          <option value="other">Other experimental research</option>
+        </select>
+      </div>
+      <div>
+        <label for="wiz_objective">Main research objective</label>
+        <select id="wiz_objective" style="width:100%;padding:11px;margin-top:5px;">
+          <option value="difference">Compare groups / treatments</option>
+          <option value="association">Study association / relationship</option>
+          <option value="estimate">Estimate a mean or proportion</option>
+          <option value="dose">Dose-response / concentration-response</option>
+          <option value="survival">Study survival / time to event</option>
+          <option value="diagnostic">Evaluate diagnostic performance</option>
+          <option value="method">Compare two measurement methods</option>
+        </select>
+      </div>
+      <div>
+        <label for="wiz_outcome">Primary outcome type</label>
+        <select id="wiz_outcome" style="width:100%;padding:11px;margin-top:5px;">
+          <option value="continuous">Continuous (weight, concentration, expression)</option>
+          <option value="binary">Binary (positive/negative, alive/dead)</option>
+          <option value="count">Count (colonies, events, cells)</option>
+          <option value="ordinal">Ordinal (mild/moderate/severe)</option>
+          <option value="survival">Time-to-event / survival</option>
+          <option value="proportion">Proportion / percentage</option>
+        </select>
+      </div>
+      <div>
+        <label for="wiz_groups">Number of groups / conditions</label>
+        <input id="wiz_groups" type="number" min="1" max="100" value="2"
+          style="width:100%;padding:11px;margin-top:5px;">
+      </div>
+    </div>
+
+    <h3>2. Experimental design</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0 20px;">
+      <div>
+        <label for="wiz_relation">Relationship between measurements</label>
+        <select id="wiz_relation" style="width:100%;padding:11px;margin-top:5px;">
+          <option value="independent">Independent groups / samples</option>
+          <option value="paired">Paired / matched samples</option>
+          <option value="repeated">Repeated measurements on the same unit</option>
+        </select>
+      </div>
+      <div>
+        <label for="wiz_factor">Number of experimental factors</label>
+        <select id="wiz_factor" style="width:100%;padding:11px;margin-top:5px;">
+          <option value="1">One factor</option>
+          <option value="2">Two factors</option>
+          <option value="3">Three or more factors</option>
+          <option value="unknown">Not sure</option>
+        </select>
+      </div>
+      <div>
+        <label for="wiz_unit">What is the experimental unit?</label>
+        <select id="wiz_unit" style="width:100%;padding:11px;margin-top:5px;">
+          <option value="patient">Individual patient / participant</option>
+          <option value="animal">Individual animal</option>
+          <option value="donor">Independent donor / biological specimen</option>
+          <option value="culture">Independent cell culture / preparation</option>
+          <option value="well">Individual well (only if independently treated)</option>
+          <option value="flask">Independent flask / culture vessel</option>
+          <option value="plant">Individual plant</option>
+          <option value="plot">Independent plot / field unit</option>
+          <option value="sample">Independent environmental / laboratory sample</option>
+          <option value="other">Other / not yet determined</option>
+        </select>
+      </div>
+      <div>
+        <label for="wiz_random">Will treatment allocation be randomized?</label>
+        <select id="wiz_random" style="width:100%;padding:11px;margin-top:5px;">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="notapplicable">Not applicable / observational</option>
+          <option value="unsure">Not decided</option>
+        </select>
+      </div>
+      <div>
+        <label for="wiz_block">Will you use blocking or matching?</label>
+        <select id="wiz_block" style="width:100%;padding:11px;margin-top:5px;">
+          <option value="no">No / not planned</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </div>
+      <div>
+        <label for="wiz_batch">Are there different batches, plates, days or operators?</label>
+        <select id="wiz_batch" style="width:100%;padding:11px;margin-top:5px;">
+          <option value="no">No / one batch</option>
+          <option value="yes">Yes, multiple batches</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </div>
+    </div>
+
+    <h3>3. Biological and technical replicates</h3>
+    <p style="font-size:13px;color:var(--muted);line-height:1.6;">
+      Biological replicates are independently sampled biological units.
+      Technical replicates are repeated measurements of the same biological
+      material or experimental unit.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0;">
+      <div>
+        <label for="wiz_bio">Planned biological replicates per group</label>
+        <input id="wiz_bio" type="number" min="1" value="3"
+          style="width:100%;padding:11px;margin-top:5px;">
+      </div>
+      <div>
+        <label for="wiz_tech">Technical measurements per biological replicate</label>
+        <input id="wiz_tech" type="number" min="1" value="3"
+          style="width:100%;padding:11px;margin-top:5px;">
+      </div>
+    </div>
+
+    <div style="padding:13px;background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;font-size:13px;line-height:1.6;margin:12px 0 20px;">
+      <b>Important: avoid pseudoreplication.</b>
+      Three wells from one cell preparation are not automatically three
+      independent biological replicates. Repeated qPCR wells, microscope
+      fields or technical assay readings usually do not increase the
+      biological sample size. The correct experimental unit depends on
+      how treatment was independently assigned.
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
+      <button class="primary" id="wiz_run" style="width:auto;padding:13px 22px;">
+        Build my experiment plan
+      </button>
+      <button class="secondary" id="wiz_reset" type="button" style="width:auto;padding:13px 18px;">
+        Reset
+      </button>
+    </div>
+
+    <div id="wiz_result" style="display:none;margin-top:25px;">
+      <div style="padding:18px;background:var(--soft);border-left:4px solid var(--accent);border-radius:8px;">
+        <div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;">
+          Suggested statistical approach
+        </div>
+        <div id="wiz_test_label" style="font-size:20px;font-weight:800;margin-top:5px;">—</div>
+        <div id="wiz_test_reason" style="font-size:13px;line-height:1.6;margin-top:8px;">—</div>
+      </div>
+
+      <div style="padding:17px;border:1px solid var(--line);border-radius:9px;margin-top:13px;">
+        <h3>Recommended study design</h3>
+        <div id="wiz_design" style="font-size:13px;line-height:1.7;margin-top:8px;">—</div>
+      </div>
+
+      <div style="padding:17px;border:1px solid var(--line);border-radius:9px;margin-top:13px;">
+        <h3>Replicate and sample interpretation</h3>
+        <div id="wiz_replicates" style="font-size:13px;line-height:1.7;margin-top:8px;">—</div>
+      </div>
+
+      <div style="padding:17px;border:1px solid var(--line);border-radius:9px;margin-top:13px;">
+        <h3>Things to check before starting</h3>
+        <ul id="wiz_warnings" style="font-size:13px;line-height:1.8;padding-left:20px;"></ul>
+      </div>
+
+      <div style="padding:17px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;margin-top:13px;">
+        <h3>Experiment plan summary</h3>
+        <pre id="wiz_plan" style="white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.7;margin-top:8px;">—</pre>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        <button class="primary" id="wiz_copy" style="width:auto;">Copy experiment plan</button>
+        <button class="secondary" id="wiz_sample_btn" style="width:auto;">Open Sample Size Calculator</button>
+      </div>
+
+      <p style="font-size:11px;color:var(--muted);margin-top:13px;line-height:1.6;">
+        These are educational recommendations, not a substitute for a
+        prespecified statistical analysis plan, specialist review, ethics
+        approval or domain-specific experimental protocols.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<section class="panel" id="panel-lab">
+  <div class="card">
+    <h2>🧪 GmS Stat Lab Calculators</h2>
+    <p class="sub">
+      Practical laboratory calculations with formulas, units and clear results.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0;">
+      <div style="padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:9px;">
+        <b>🧫 Chemistry</b>
+        <p class="sub">Molarity, dilution and solution preparation</p>
+      </div>
+      <div style="padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:9px;">
+        <b>🧬 Molecular Biology</b>
+        <p class="sub">DNA/RNA concentration and dilution tools — planned</p>
+      </div>
+      <div style="padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:9px;">
+        <b>🔬 Cell Biology</b>
+        <p class="sub">Cell density and viability tools — planned</p>
+      </div>
+      <div style="padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:9px;">
+        <b>🦠 Microbiology</b>
+        <p class="sub">Serial dilution and CFU/mL tools — planned</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:22px;">Chemistry calculators</h3>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px;">
+
+      <div style="border:1px solid var(--line);border-radius:10px;padding:16px;">
+        <h3>1. Molarity Calculator</h3>
+        <p class="sub">Calculate molar concentration from solute mass and molecular weight.</p>
+
+        <label for="lab_mol_mass">Solute mass (g)</label>
+        <input id="lab_mol_mass" type="number" min="0" step="any" placeholder="e.g. 5.85">
+
+        <label for="lab_mol_mw" style="display:block;margin-top:10px;">Molecular weight (g/mol)</label>
+        <input id="lab_mol_mw" type="number" min="0" step="any" placeholder="e.g. 58.44">
+
+        <label for="lab_mol_volume" style="display:block;margin-top:10px;">Final solution volume (mL)</label>
+        <input id="lab_mol_volume" type="number" min="0" step="any" placeholder="e.g. 100">
+
+        <button class="primary" type="button" id="lab_mol_calc" style="margin-top:12px;">Calculate molarity</button>
+        <div id="lab_mol_result" aria-live="polite" style="margin-top:12px;"></div>
+      </div>
+
+      <div style="border:1px solid var(--line);border-radius:10px;padding:16px;">
+        <h3>2. Dilution Calculator</h3>
+        <p class="sub">Calculate the stock volume using C1V1 = C2V2. Use the same concentration units and the same volume units consistently.</p>
+
+        <label for="lab_dil_c1">Stock concentration (C1)</label>
+        <input id="lab_dil_c1" type="number" min="0" step="any" placeholder="e.g. 100">
+
+        <label for="lab_dil_c2" style="display:block;margin-top:10px;">Desired concentration (C2)</label>
+        <input id="lab_dil_c2" type="number" min="0" step="any" placeholder="e.g. 10">
+
+        <label for="lab_dil_v2" style="display:block;margin-top:10px;">Final volume (V2, mL)</label>
+        <input id="lab_dil_v2" type="number" min="0" step="any" placeholder="e.g. 50">
+
+        <button class="primary" type="button" id="lab_dil_calc" style="margin-top:12px;">Calculate dilution</button>
+        <div id="lab_dil_result" aria-live="polite" style="margin-top:12px;"></div>
+      </div>
+
+      <div style="border:1px solid var(--line);border-radius:10px;padding:16px;">
+        <h3>3. Percentage Solution (% w/v)</h3>
+        <p class="sub">Calculate grams of solute per 100 mL of final solution.</p>
+
+        <label for="lab_pct_mass">Solute mass (g)</label>
+        <input id="lab_pct_mass" type="number" min="0" step="any" placeholder="e.g. 5">
+
+        <label for="lab_pct_volume" style="display:block;margin-top:10px;">Final solution volume (mL)</label>
+        <input id="lab_pct_volume" type="number" min="0" step="any" placeholder="e.g. 100">
+
+        <button class="primary" type="button" id="lab_pct_calc" style="margin-top:12px;">Calculate % w/v</button>
+        <div id="lab_pct_result" aria-live="polite" style="margin-top:12px;"></div>
+      </div>
+
+    </div>
+
+
+    <div id="labPrepWizard" style="margin-top:22px;border:2px solid var(--accent);border-radius:12px;padding:18px;">
+      <h3 style="color:var(--accent);">🧪 Lab Preparation Wizard</h3>
+      <p class="sub">Tell the wizard what you want to prepare. It will calculate the quantities and explain the preparation steps.</p>
+
+      <label for="labWizardTask">What do you want to prepare?</label>
+      <select id="labWizardTask" style="width:100%;padding:11px;margin:7px 0 16px;border:1px solid var(--line);border-radius:7px;">
+        <option value="dilution">Prepare a working solution from stock</option>
+        <option value="molarity">Prepare a molar solution from powder</option>
+        <option value="dosing">Prepare reagent for wells, flasks or samples</option>
+        <option value="serial">Prepare a serial dilution series</option>
+      </select>
+
+      <div id="labWizardDilutionFields" class="lab-wizard-fields">
+        <h4>Stock dilution details</h4>
+        <label>Available stock concentration</label>
+        <input id="labWizardStock" type="number" min="0" step="any" placeholder="e.g. 1000">
+        <label>Required final concentration (same unit)</label>
+        <input id="labWizardTarget" type="number" min="0" step="any" placeholder="e.g. 100">
+        <label>Required final volume (mL)</label>
+        <input id="labWizardFinalVolume" type="number" min="0" step="any" placeholder="e.g. 100">
+      </div>
+
+      <div id="labWizardMolarityFields" class="lab-wizard-fields" style="display:none;">
+        <h4>Powder and molarity details</h4>
+        <label>Molecular weight (g/mol)</label>
+        <input id="labWizardMW" type="number" min="0" step="any" placeholder="e.g. 58.44">
+        <label>Required concentration (mM)</label>
+        <input id="labWizardMolarity" type="number" min="0" step="any" placeholder="e.g. 100">
+        <label>Required final volume (mL)</label>
+        <input id="labWizardMolarityVolume" type="number" min="0" step="any" placeholder="e.g. 100">
+      </div>
+
+      <div id="labWizardDosingFields" class="lab-wizard-fields" style="display:none;">
+        <h4>Experimental reagent details</h4>
+        <label>Stock concentration</label>
+        <input id="labWizardDoseStock" type="number" min="0" step="any" placeholder="e.g. 10">
+        <label>Target concentration (same unit)</label>
+        <input id="labWizardDoseTarget" type="number" min="0" step="any" placeholder="e.g. 1">
+        <label>Final volume per well, flask or sample (mL)</label>
+        <input id="labWizardDoseVolume" type="number" min="0" step="any" placeholder="e.g. 2">
+        <label>Number of experimental units</label>
+        <input id="labWizardDoseUnits" type="number" min="1" step="1" placeholder="e.g. 24">
+        <label>Extra preparation allowance (%)</label>
+        <input id="labWizardDoseExtra" type="number" min="0" max="100" step="any" value="10">
+      </div>
+
+      <div id="labWizardSerialFields" class="lab-wizard-fields" style="display:none;">
+        <h4>Serial dilution details</h4>
+        <label>Starting concentration</label>
+        <input id="labWizardSerialStart" type="number" min="0" step="any" placeholder="e.g. 100">
+        <label>Dilution factor (2 means 1:2)</label>
+        <input id="labWizardSerialFactor" type="number" min="1.000001" step="any" value="2">
+        <label>Number of dilution steps</label>
+        <input id="labWizardSerialSteps" type="number" min="1" max="30" step="1" value="8">
+        <label>Final volume in each tube (mL)</label>
+        <input id="labWizardSerialTubeVolume" type="number" min="0" step="any" placeholder="e.g. 2">
+      </div>
+
+      <button class="primary" type="button" id="labWizardCalculate" style="margin-top:16px;">Calculate and prepare instructions</button>
+      <button class="secondary" type="button" id="labWizardReset" style="margin-top:16px;">Reset wizard</button>
+
+      <div id="labWizardOutput" aria-live="polite" style="display:none;margin-top:18px;padding:15px;background:var(--soft);border:1px solid var(--line);border-radius:9px;">
+        <h4>Preparation plan</h4>
+        <pre id="labWizardResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:13px;line-height:1.75;"></pre>
+        <button type="button" class="secondary" id="labWizardCopy">Copy preparation plan</button>
+      </div>
+
+      <p style="font-size:11px;color:var(--muted);margin-top:13px;line-height:1.6;">
+        The wizard calculates quantities from your inputs. It does not select or recommend biological treatment concentrations, drug doses, or experimental conditions. Verify reagent compatibility, safety, purity and protocols before use.
+      </p>
+    </div>
+
+    <style>
+      #labPrepWizard .lab-wizard-fields label {
+        display:block;
+        margin:10px 0 5px;
+        font-size:13px;
+        font-weight:600;
+      }
+      #labPrepWizard .lab-wizard-fields input {
+        width:100%;
+        padding:10px;
+        border:1px solid var(--line);
+        border-radius:6px;
+        box-sizing:border-box;
+      }
+    </style>
+
+    <div style="margin-top:18px;padding:13px;background:var(--soft);border:1px solid var(--line);border-radius:9px;">
+      <b>Important laboratory note</b>
+      <p class="sub" style="margin-top:6px;">
+        These tools perform mathematical calculations. Always verify reagent identity,
+        purity, hydration state, compatibility, final-volume preparation and laboratory
+        safety requirements before preparing a solution.
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const API = "";
+const $ = id => document.getElementById(id);
+let state = { file: null, type: null };
+
+let gridCols = [];
+let gridRowsCount = 8;
+let gridData = [];
+let gridPage = 0;
+let lastActiveGridCell = null;
+
+function insertScientificSymbol(symbol) {
+  let input = lastActiveGridCell;
+
+  if (!input || !input.isConnected || !input.classList.contains("g-cell")) {
+    input = document.querySelector("#gridBody .g-cell");
+  }
+
+  if (!input) return;
+
+  const row = Number(input.dataset.row);
+  const col = Number(input.dataset.col);
+
+  const start = Number.isInteger(input.selectionStart)
+    ? input.selectionStart : input.value.length;
+  const end = Number.isInteger(input.selectionEnd)
+    ? input.selectionEnd : start;
+
+  input.value =
+    input.value.slice(0, start) +
+    symbol +
+    input.value.slice(end);
+
+  const caret = start + symbol.length;
+
+  input.focus();
+
+  if (typeof input.setSelectionRange === "function") {
+    input.setSelectionRange(caret, caret);
+  }
+
+  if (Number.isInteger(row) && Number.isInteger(col) && gridData[row]) {
+    gridData[row][col] = input.value;
+  }
+
+  lastActiveGridCell = input;
+}
+
+document.querySelectorAll("#scientificSymbolToolbar .scientific-symbol")
+  .forEach(button => {
+    button.addEventListener("mousedown", event => event.preventDefault());
+    button.addEventListener("click", () => {
+      insertScientificSymbol(button.dataset.symbol || button.textContent);
+    });
+  });
+
+const GRID_PAGE_SIZE = 50;
+const GRID_MAX_ROWS = 1000;
+const GRID_MAX_COLS = 1000;
+
+// Main application navigation.
+document.querySelectorAll(".tabs button[data-tab]").forEach(button => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.tab;
+    const targetPanel = document.getElementById("panel-" + target);
+
+    if (!targetPanel) {
+      console.error("GmS Stat: panel not found:", target);
+      return;
+    }
+
+    document.querySelectorAll(".tabs button[data-tab]").forEach(tab => {
+      tab.classList.toggle("active", tab === button);
+      tab.setAttribute("aria-selected", tab === button ? "true" : "false");
+    });
+
+    document.querySelectorAll("main > .panel").forEach(panel => {
+      panel.classList.toggle("active", panel === targetPanel);
+    });
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+  });
+});
+
+
+function makeEmptyRows(count, cols) {
+  return Array.from({length: count}, () => Array(cols).fill(""));
+}
+
+function ensureGridSize() {
+  gridRowsCount = Math.max(1, Math.min(GRID_MAX_ROWS, gridRowsCount));
+  gridCols = gridCols.slice(0, GRID_MAX_COLS);
+  if (!gridCols.length) gridCols = ["Value"];
+
+  while (gridData.length < gridRowsCount)
+    gridData.push(Array(gridCols.length).fill(""));
+
+  gridData.length = gridRowsCount;
+
+  gridData.forEach(row => {
+    while (row.length < gridCols.length) row.push("");
+    row.length = gridCols.length;
+  });
+
+  gridPage = Math.min(
+    gridPage,
+    Math.max(0, Math.ceil(gridRowsCount / GRID_PAGE_SIZE) - 1)
+  );
+}
+
+window.selectTableType = function(type) {
+  state.type = type;
+  state.file = null;
+
+  $("welcomeScreen").style.display = "none";
+  $("dataScreen").style.display = "grid";
+
+  const definitions = {
+    column: ["Column Table", "Enter numeric data. Each column is a group.", ["Group A", "Group B"]],
+    xy: ["XY Table", "Enter X and Y values.", ["X", "Y"]],
+    survival: ["Survival Table", "Enter Time, Event (1/0), Group.", ["Time", "Event", "Group"]],
+    contingency: ["Contingency", "Enter Row, Column, Count.", ["Row", "Column", "Count"]],
+    ungrouped: ["Ungrouped Data", "Enter a single column of numbers.", ["Value"]]
+  };
+
+  const def = definitions[type] || definitions.column;
+  $("gridTitle").textContent = def[0];
+  $("gridSub").textContent = def[1];
+
+  gridCols = [...def[2]];
+  gridRowsCount = 8;
+  gridData = makeEmptyRows(8, gridCols.length);
+  gridPage = 0;
+  buildGrid();
+};
+
+window.resetApp = function() {
+  $("welcomeScreen").style.display = "block";
+  $("dataScreen").style.display = "none";
+  $("suggestionPanel").style.display = "none";
+  $("resultBlock").style.display = "none";
+  $("emptyState").style.display = "block";
+  $("err").style.display = "none";
+  state.file = null;
+  state.type = null;
+};
+
+function createGridPagination() {
+  let nav = $("gridPagination");
+  if (nav) return nav;
+
+  nav = document.createElement("div");
+  nav.id = "gridPagination";
+  nav.style.cssText =
+    "display:flex;align-items:center;justify-content:space-between;" +
+    "gap:10px;flex-wrap:wrap;margin-top:9px;font-size:12px;";
+
+  const wrap = document.querySelector(".grid-wrap");
+  if (!wrap) throw new Error("Grid container .grid-wrap was not found.");
+
+  wrap.insertAdjacentElement("afterend", nav);
+  return nav;
+}
+
+function buildGrid() {
+  ensureGridSize();
+
+  const head = $("gridHead");
+  const body = $("gridBody");
+  head.replaceChildren();
+  body.replaceChildren();
+
+  const headerRow = document.createElement("tr");
+  const corner = document.createElement("th");
+  corner.className = "rowhdr";
+  corner.textContent = "#";
+  headerRow.appendChild(corner);
+
+  gridCols.forEach((column, c) => {
+    const th = document.createElement("th");
+    const input = document.createElement("input");
+    input.type = "text";
+    input.value = column;
+    input.setAttribute("aria-label", `Column ${c + 1} name`);
+    input.style.cssText =
+      "width:100%;min-width:75px;border:0;padding:6px;" +
+      "font-weight:700;background:transparent;outline:none;";
+    input.addEventListener("input", () => gridCols[c] = input.value);
+    th.appendChild(input);
+    headerRow.appendChild(th);
+  });
+
+  head.appendChild(headerRow);
+
+  const first = gridPage * GRID_PAGE_SIZE;
+  const last = Math.min(first + GRID_PAGE_SIZE, gridRowsCount);
+
+  for (let r = first; r < last; r++) {
+    const tr = document.createElement("tr");
+    const rowHeader = document.createElement("td");
+    rowHeader.className = "rowhdr";
+    rowHeader.textContent = String(r + 1);
+    tr.appendChild(rowHeader);
+
+    for (let c = 0; c < gridCols.length; c++) {
+      const td = document.createElement("td");
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "g-cell";
+      input.dataset.row = r;
+      input.dataset.col = c;
+      input.value = gridData[r][c] ?? "";
+      input.addEventListener("focus", () => lastActiveGridCell = input);
+      input.addEventListener("click", () => lastActiveGridCell = input);
+      input.addEventListener("input", () => gridData[r][c] = input.value);
+      td.appendChild(input);
+      tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  }
+
+  const nav = createGridPagination();
+  nav.replaceChildren();
+
+  const info = document.createElement("span");
+  info.textContent =
+    `Rows ${first + 1}–${last} of ${gridRowsCount} · ` +
+    `${gridCols.length} columns · 50 rows per page`;
+
+  const controls = document.createElement("div");
+  controls.style.cssText = "display:flex;align-items:center;gap:8px;";
+
+  const previous = document.createElement("button");
+  previous.type = "button";
+  previous.textContent = "← Previous";
+  previous.disabled = gridPage === 0;
+  previous.onclick = () => {
+    if (gridPage > 0) {
+      gridPage--;
+      buildGrid();
+    }
+  };
+
+  const label = document.createElement("span");
+  label.textContent =
+    `Page ${gridPage + 1} of ${Math.max(1, Math.ceil(gridRowsCount / GRID_PAGE_SIZE))}`;
+
+  const next = document.createElement("button");
+  next.type = "button";
+  next.textContent = "Next →";
+  next.disabled = last >= gridRowsCount;
+  next.onclick = () => {
+    if (last < gridRowsCount) {
+      gridPage++;
+      buildGrid();
+    }
+  };
+
+  controls.append(previous, label, next);
+  nav.append(info, controls);
+}
+
+function parseDelimitedText(text, delimiter) {
+  const rows = [];
+  let row = [];
+  let value = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+
+    if (ch === '"') {
+      if (quoted && text[i + 1] === '"') {
+        value += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (ch === delimiter && !quoted) {
+      row.push(value);
+      value = "";
+    } else if ((ch === "\n" || ch === "\r") && !quoted) {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(value);
+      rows.push(row);
+      row = [];
+      value = "";
+    } else {
+      value += ch;
+    }
+  }
+
+  row.push(value);
+  rows.push(row);
+
+  while (rows.length && rows[rows.length - 1].every(v => v === ""))
+    rows.pop();
+
+  return rows;
+}
+
+function detectDelimiter(text) {
+  const line = text.split(/\r?\n/, 1)[0] || "";
+  return [",", "\t", ";", "|"].sort(
+    (a, b) => line.split(b).length - line.split(a).length
+  )[0];
+}
+
+function loadGridRows(rows, filename) {
+  if (!rows || !rows.length)
+    throw new Error("The selected file is empty.");
+
+  if (rows.length > GRID_MAX_ROWS + 1)
+    throw new Error("Maximum supported size is 1,000 data rows plus a header row.");
+
+  const maxCols = rows.reduce(
+    (max, row) => Math.max(max, Array.isArray(row) ? row.length : 0), 0
+  );
+
+  if (!maxCols || maxCols > GRID_MAX_COLS)
+    throw new Error("The file must contain between 1 and 1,000 columns.");
+
+  gridCols = Array.from({length: maxCols}, (_, c) =>
+    String(rows[0][c] ?? "").trim() || `Column ${c + 1}`
+  );
+
+  gridData = rows.slice(1).map(row =>
+    Array.from({length: maxCols}, (_, c) => String(row[c] ?? ""))
+  );
+
+  gridRowsCount = Math.max(1, gridData.length);
+  if (!gridData.length)
+    gridData = [Array(maxCols).fill("")];
+
+  state.file = null;
+  gridPage = 0;
+  buildGrid();
+
+  $("dropText").textContent = filename;
+  $("status").style.color = "var(--muted)";
+  $("status").textContent =
+    `Loaded ${gridData.length} rows and ${gridCols.length} columns from ${filename}.`;
+}
+
+document.addEventListener("paste", e => {
+  if (!e.target.classList.contains("g-cell")) return;
+
+  const pasted = (e.clipboardData || window.clipboardData).getData("text");
+  if (!pasted) return;
+
+  e.preventDefault();
+
+  const rows = parseDelimitedText(pasted, "\t");
+  const startRow = Number(e.target.dataset.row);
+  const startCol = Number(e.target.dataset.col);
+  const width = rows.reduce((m, row) => Math.max(m, row.length), 0);
+  const neededRows = startRow + rows.length;
+  const neededCols = startCol + width;
+
+  if (neededRows > GRID_MAX_ROWS || neededCols > GRID_MAX_COLS) {
+    alert("Maximum grid size is 1,000 rows × 1,000 columns.");
+    return;
+  }
+
+  while (gridCols.length < neededCols)
+    gridCols.push(`Column ${gridCols.length + 1}`);
+
+  while (gridData.length < neededRows)
+    gridData.push(Array(gridCols.length).fill(""));
+
+  gridRowsCount = Math.max(gridRowsCount, neededRows);
+
+  gridData.forEach(row => {
+    while (row.length < gridCols.length) row.push("");
+  });
+
+  rows.forEach((values, r) => values.forEach((value, c) => {
+    gridData[startRow + r][startCol + c] = value;
+  }));
+
+  gridPage = Math.floor(startRow / GRID_PAGE_SIZE);
+  buildGrid();
+
+  document.querySelector(
+    `.g-cell[data-row="${startRow}"][data-col="${startCol}"]`
+  )?.focus();
+
+  $("status").textContent = `Pasted ${rows.length} rows into the dataset.`;
+});
+
+document.addEventListener("keydown", e => {
+  if (!e.target.classList.contains("g-cell")) return;
+
+  let r = Number(e.target.dataset.row);
+  let c = Number(e.target.dataset.col);
+
+  if (e.key === "ArrowDown" || e.key === "Enter") {
+    e.preventDefault();
+    r++;
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    r--;
+  } else if (e.key === "Tab" ||
+             (e.key === "ArrowRight" && e.target.selectionStart === e.target.value.length)) {
+    e.preventDefault();
+    c++;
+    if (c >= gridCols.length) {
+      c = 0;
+      r++;
+    }
+  } else if (e.key === "ArrowLeft" && e.target.selectionStart === 0) {
+    e.preventDefault();
+    c--;
+    if (c < 0) {
+      c = gridCols.length - 1;
+      r--;
+    }
+  } else {
+    return;
+  }
+
+  if (r < 0 || r >= GRID_MAX_ROWS || c < 0 || c >= gridCols.length) return;
+
+  if (r >= gridRowsCount) {
+    gridData.push(Array(gridCols.length).fill(""));
+    gridRowsCount++;
+  }
+
+  gridPage = Math.floor(r / GRID_PAGE_SIZE);
+  buildGrid();
+
+  const target = document.querySelector(
+    `.g-cell[data-row="${r}"][data-col="${c}"]`
+  );
+  if (target) {
+    target.focus();
+    target.select();
+  }
+});
+
+$("addRowBtn").onclick = () => {
+  if (gridRowsCount >= GRID_MAX_ROWS) {
+    alert("Maximum supported row count is 1,000.");
+    return;
+  }
+  gridData.push(Array(gridCols.length).fill(""));
+  gridRowsCount++;
+  gridPage = Math.floor((gridRowsCount - 1) / GRID_PAGE_SIZE);
+  buildGrid();
+};
+
+$("removeRowBtn").onclick = () => {
+  if (gridRowsCount <= 1) return;
+  gridData.pop();
+  gridRowsCount--;
+  buildGrid();
+};
+
+$("clearBtn").onclick = () => {
+  gridRowsCount = 8;
+  gridData = makeEmptyRows(8, gridCols.length);
+  gridPage = 0;
+  buildGrid();
+};
+
+$("addColBtn").onclick = () => {
+  if (gridCols.length >= GRID_MAX_COLS) {
+    alert("Maximum supported column count is 1,000.");
+    return;
+  }
+  gridCols.push(`Column ${gridCols.length + 1}`);
+  gridData.forEach(row => row.push(""));
+  buildGrid();
+};
+
+$("removeColBtn").onclick = () => {
+  if (gridCols.length <= 1) return;
+  gridCols.pop();
+  gridData.forEach(row => row.pop());
+  buildGrid();
+};
+
+const drop = $("drop");
+const fileInput = $("fileInput");
+
+drop.onclick = () => fileInput.click();
+
+drop.addEventListener("dragover", e => {
+  e.preventDefault();
+  drop.classList.add("drag-over");
+});
+
+drop.addEventListener("dragleave", () => drop.classList.remove("drag-over"));
+
+drop.addEventListener("drop", e => {
+  e.preventDefault();
+  drop.classList.remove("drag-over");
+  if (e.dataTransfer.files.length) {
+    const transfer = new DataTransfer();
+    transfer.items.add(e.dataTransfer.files[0]);
+    fileInput.files = transfer.files;
+    fileInput.dispatchEvent(new Event("change"));
+  }
+});
+
+fileInput.onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  $("status").style.color = "var(--muted)";
+  $("status").textContent = "Reading file…";
+
+  try {
+    let rows;
+    const name = file.name.toLowerCase();
+
+    if (/\.(xlsx|xls|xlsm)$/.test(name)) {
+      if (typeof XLSX === "undefined")
+        throw new Error("Excel reader is unavailable. Refresh the application.");
+
+      const workbook = XLSX.read(await file.arrayBuffer(), {type: "array"});
+      const sheet = workbook.Sheets[workbook.SheetNames[0]];
+      rows = XLSX.utils.sheet_to_json(sheet, {
+        header: 1, defval: "", raw: false
+      });
+    } else {
+      const text = await file.text();
+      rows = parseDelimitedText(text, detectDelimiter(text));
+    }
+
+    loadGridRows(rows, file.name);
+    runInspector(buildRawGridFile());
+  } catch (error) {
+    $("status").style.color = "var(--err)";
+    $("status").textContent = "Could not load file: " + error.message;
+  } finally {
+    fileInput.value = "";
+  }
+};
+
+
+function csvEscape(value) {
+  return '"' + String(value ?? "").replace(/"/g, '""') + '"';
+}
+
+function buildRawGridFile() {
+  ensureGridSize();
+
+  const headers = gridCols.map((value, index) => {
+    const name = String(value ?? "").trim();
+    return name || `Column ${index + 1}`;
+  });
+
+  const output = [headers];
+
+  gridData.forEach(row => {
+    const values = headers.map((_, c) => String(row[c] ?? ""));
+    if (values.some(value => value.trim() !== "")) {
+      output.push(values);
+    }
+  });
+
+  if (output.length <= 1) {
+    alert("Please enter or upload data before continuing.");
+    return null;
+  }
+
+  const csv = output
+    .map(row => row.map(csvEscape).join(","))
+    .join("\r\n") + "\r\n";
+
+  return new File(
+    [csv],
+    "gms_stat_current_grid.csv",
+    {type: "text/csv"}
+  );
+}
+
+function buildCSV() {
+  ensureGridSize();
+
+  const headers = gridCols.map(value => String(value).trim());
+  const output = [];
+
+  if (state.type === "xy") {
+    output.push(["X", "Y"]);
+    gridData.forEach(row => {
+      const values = [row[0] ?? "", row[1] ?? ""];
+      if (values.some(v => v !== "")) output.push(values);
+    });
+  } else if (state.type === "survival") {
+    output.push(["Time", "Event", "Group"]);
+    gridData.forEach(row => {
+      const values = [row[0] ?? "", row[1] ?? "", row[2] ?? ""];
+      if (values.some(v => v !== "")) output.push(values);
+    });
+  } else if (state.type === "ungrouped") {
+    output.push(["Value"]);
+    gridData.forEach(row => {
+      if ((row[0] ?? "") !== "") output.push([row[0]]);
+    });
+  } else if (state.type === "contingency") {
+    output.push(["Row", "Column", "Count"]);
+    gridData.forEach(row => {
+      const values = [row[0] ?? "", row[1] ?? "", row[2] ?? ""];
+      if (values.some(v => v !== "")) output.push(values);
+    });
+  } else {
+    output.push(["group", "value"]);
+    gridData.forEach(row => {
+      headers.forEach((header, c) => {
+        const value = row[c] ?? "";
+        if (value !== "") output.push([header, value]);
+      });
+    });
+  }
+
+  if (output.length <= 1) {
+    alert("Please enter data in the grid first.");
+    return null;
+  }
+
+  const csv = output.map(row => row.map(csvEscape).join(",")).join("\r\n") + "\r\n";
+  return new File(
+    [new Blob([csv], {type: "text/csv;charset=utf-8"})],
+    "grid_data.csv",
+    {type: "text/csv"}
+  );
+}
+
+$("runBtn").onclick = async () => {
+  $("runBtn").disabled = true;
+  $("status").textContent = "Checking assumptions…";
+  $("err").style.display = "none";
+
+  const fileToSend = buildRawGridFile();
+  if (!fileToSend) { $("runBtn").disabled = false; return; }
+
+  if (["xy", "survival", "ungrouped", "contingency"].includes(state.type)) {
+    $("suggestionPanel").style.display = "block";
+    $("testChoiceBox").style.display = "none";
+    $("aiReason").innerHTML = `<b>${state.type.toUpperCase()} Table detected.</b><br><br>Enter your labels and click Run & Plot.`;
+    $("status").textContent = "Ready.";
+    $("runBtn").disabled = false;
+    return;
+  }
+
+  const form = new FormData();
+  form.append("file", fileToSend);
+  form.append("outcome_col", "value");
+  form.append("group_col", "group");
+
+  try {
+    const res = await fetch(API + "/suggest", { method: "POST", body: form });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Suggestion failed");
+
+    $("suggestionPanel").style.display = "block";
+    $("testChoiceBox").style.display = "block";
+    
+    $("aiReason").innerHTML = `<b>I recommend: ${data.recommended.label}</b><br><br>` + data.recommended.reason;
+    $("aiMethodsText").value = data.recommended.methods_text || "No methods text generated for this test.";
+
+    const sel = $("manualTestChoice");
+    sel.innerHTML = "";
+    const aiOpt = document.createElement("option");
+    aiOpt.value = data.recommended.test;
+    aiOpt.textContent = `⭐ AI Suggestion: ${data.recommended.label}`;
+    aiOpt.selected = true;
+    sel.appendChild(aiOpt);
+
+    data.all_tests.forEach(t => {
+      if (t.id !== data.recommended.test) {
+        const opt = document.createElement("option");
+        opt.value = t.id;
+        opt.textContent = `Override: ${t.label}`;
+        sel.appendChild(opt);
+      }
+    });
+    $("status").textContent = "Suggestion ready.";
+  } catch (e) {
+    $("err").style.display = "block";
+    $("err").textContent = e.message;
+    $("status").textContent = "Failed.";
+  } finally {
+    $("runBtn").disabled = false;
+  }
+};
+
+$("generateGraphBtn").onclick = async () => {
+  $("generateGraphBtn").disabled = true;
+  $("status").textContent = "Running test…";
+  $("err").style.display = "none";
+
+  const fileToSend = buildCSV();
+  if (!fileToSend) { $("generateGraphBtn").disabled = false; return; }
+
+  const form = new FormData();
+  form.append("file", fileToSend);
+
+  let endpoint = "/analyze";
+  if (state.type === "xy") {
+    endpoint = "/regression";
+    form.append("y_col", "Y");
+    form.append("x_cols", "X");
+    form.append("method", "linear");
+  } else if (state.type === "survival") {
+    endpoint = "/survival";
+    form.append("time_col", "Time");
+    form.append("event_col", "Event");
+    form.append("group_col", "Group");
+  } else if (state.type === "ungrouped") {
+    endpoint = "/ungrouped";
+    form.append("value_col", "Value");
+  } else if ($("o_chart").value === "forest") {
+    form.append("outcome_col", "Effect");
+    form.append("group_col", "Label");
+    form.append("data_type", "continuous");
+    form.append("n_groups", "2");
+    form.append("paired", "false");
+    form.append("test_override", "none");
+  } else {
+    form.append("outcome_col", "value");
+    form.append("group_col", "group");
+    form.append("data_type", "continuous");
+    form.append("n_groups", "2");
+    form.append("paired", "false");
+    form.append("test_override", $("manualTestChoice").value);
+  }
+
+  form.append("style_json", JSON.stringify({
+    chart_type: $("o_chart").value,
+    error_bar: $("o_error").value,
+    ylabel: $("o_ylabel").value,
+    xlabel: $("o_xlabel").value,
+    title: $("o_title").value,
+    fmt: "png",
+    palette: $("o_palette") ? $("o_palette").value : "gms"
+  }));
+
+  try {
+    const res = await fetch(API + endpoint, { method: "POST", body: form });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Analysis failed");
+
+    $("emptyState").style.display = "none";
+    $("resultBlock").style.display = "block";
+    $("badge").textContent = data.recommendation?.label || data.test_label || "Result";
+    $("banner").textContent = data.recommendation?.reason || "";
+    
+    const assumptionBox = $("assumptionBox");
+    if (assumptionBox) {
+      assumptionBox.innerHTML = data.assumption_report ? renderAssumptionBox(data.assumption_report) : "";
+    }
+    const p = data.result?.p_value ?? data.p_value;
+    const sig = significanceLabel(p);
+    $("pValue").innerHTML = p != null 
+      ? `${p < 0.0001 ? "< 0.0001" : p.toExponential(2)} <span style="font-size:18px;color:${sig.color};margin-left:8px;">${sig.stars}</span>` 
+      : "—";
+    const eff = data.result?.effect_size ?? data.effect_size;
+    $("effectSize").textContent = eff != null ? Number(eff).toFixed(3) : "—";
+    $("sampleSize").textContent = data.n || data.result?.n || "—";
+
+    if (data.chart_url) {
+      $("chartWrap").style.display = "block";
+      $("actions").style.display = "flex";
+      $("chartImg").src = API + data.chart_url + "?t=" + Date.now();
+    } else {
+      $("chartWrap").style.display = "none";
+      $("err").style.display = "block";
+      $("err").textContent = "⚠️ Chart generation failed.";
+    }
+    $("status").textContent = "Done.";
+  } catch (e) {
+    $("err").style.display = "block";
+    $("err").textContent = e.message;
+    $("status").textContent = "Failed.";
+  } finally {
+    $("generateGraphBtn").disabled = false;
+  }
+};
+
+$("downloadChart").onclick = () => {
+  if (!$("chartImg").src) return;
+  const a = document.createElement("a");
+  a.href = $("chartImg").src;
+  a.download = "chart.png";
+  a.click();
+};
+
+function significanceLabel(p) {
+  if (p == null) return { stars: "", label: "—", color: "var(--muted)" };
+  if (p < 0.001) return { stars: "***", label: "p < 0.001", color: "var(--accent-2)" };
+  if (p < 0.01)  return { stars: "**",  label: "p < 0.01",  color: "var(--accent-2)" };
+  if (p < 0.05)  return { stars: "*",   label: "p < 0.05",  color: "var(--accent-2)" };
+  return { stars: "ns", label: "not significant", color: "var(--muted)" };
+}
+
+function renderAssumptionBox(report) {
+  if (!report) return "";
+  let html = "";
+  if (report.status === "not_recommended") {
+    html += `<div style="margin-top:10px;padding:10px 12px;background:#fef2f2;border-left:4px solid #dc2626;border-radius:6px;font-size:12.5px;color:#991b1b;"><b>🚫 Not recommended</b><br>`;
+    report.warnings.forEach(w => { html += `${w}<br>`; }); html += `</div>`;
+  } else if (report.status === "caution") {
+    html += `<div style="margin-top:10px;padding:10px 12px;background:#fffbeb;border-left:4px solid #f59e0b;border-radius:6px;font-size:12.5px;color:#92400e;"><b>⚠️ Caution</b><br>`;
+    report.warnings.forEach(w => { html += `${w}<br>`; }); html += `</div>`;
+  }
+  return html;
+}
+
+(function initPowerCalculator() {
+  const $ss = id => document.getElementById(id);
+  const method = $ss("ss_method");
+  const fields = $ss("ss_dynamic_fields");
+  const help = $ss("ss_method_help");
+  const calc = $ss("ss_calculate");
+  if (!method || !fields || !calc) return;
+
+  const definitions = {
+    one_effect: {
+      endpoint: "/one-sample-mean",
+      title: "One-sample mean — Cohen's d",
+      description: "Compare one population mean with a reference value. Cohen's d is the expected difference divided by the standard deviation.",
+      inputs: [["effect_size","Cohen's d (standardized difference)","0.5","0.01"]],
+      precision: false
+    },
+    one_raw: {
+      endpoint: "/one-sample-mean-raw",
+      title: "One-sample mean — raw values",
+      description: "Enter the expected mean, reference mean and standard deviation. GmS Stat calculates Cohen's d internally.",
+      inputs: [["expected_mean","Expected population mean","12","any"],["null_mean","Reference / null mean","10","any"],["standard_deviation","Standard deviation (SD)","4","0.01"]],
+      precision: false
+    },
+    ind_effect: {
+      endpoint: "/independent-means",
+      title: "Two independent means — Cohen's d",
+      description: "Compare two independent group means using a standardized difference. The calculation uses an equal-variance noncentral-t planning approximation.",
+      inputs: [["effect_size","Cohen's d","0.5","0.01"],["allocation_ratio","Allocation ratio (Group 2 / Group 1)","1","0.01"]],
+      precision: false
+    },
+    ind_raw: {
+      endpoint: "/independent-means-raw",
+      title: "Two independent means — raw values",
+      description: "Enter both expected means and SDs. GmS Stat calculates a pooled-SD Cohen's d for planning.",
+      inputs: [["mean_group_1","Expected mean — Group 1","10","any"],["mean_group_2","Expected mean — Group 2","13","any"],["sd_group_1","SD — Group 1","4","0.01"],["sd_group_2","SD — Group 2","4","0.01"],["allocation_ratio","Allocation ratio (Group 2 / Group 1)","1","0.01"]],
+      precision: false
+    },
+    paired_effect: {
+      endpoint: "/paired-means",
+      title: "Paired means — Cohen's dz",
+      description: "For two paired conditions. Cohen's dz is the mean paired difference divided by the SD of paired differences.",
+      inputs: [["effect_size","Cohen's dz","0.5","0.01"]],
+      precision: false
+    },
+    paired_raw: {
+      endpoint: "/paired-means-raw",
+      title: "Paired means — raw values",
+      description: "Enter the expected mean paired difference and the SD of those differences.",
+      inputs: [["mean_difference","Expected mean paired difference","3","any"],["sd_of_differences","SD of paired differences","4","0.01"]],
+      precision: false
+    },
+    anova_effect: {
+      endpoint: "/one-way-anova",
+      title: "One-way ANOVA — Cohen's f",
+      description: "Compare at least three independent group means. Cohen's f represents between-group variation relative to within-group variation.",
+      inputs: [["effect_size","Cohen's f","0.25","0.01"],["n_groups","Number of groups (3–30)","3","1"]],
+      precision: false
+    },
+    anova_raw: {
+      endpoint: "/one-way-anova-raw",
+      title: "One-way ANOVA — raw values",
+      description: "Enter at least three expected group means and one common within-group SD. Separate group means with commas.",
+      inputs: [["group_means","Expected group means (comma separated)","10,13,16","text"],["common_standard_deviation","Common within-group SD","5","0.01"]],
+      precision: false
+    },
+    two_prop: {
+      endpoint: "/two-proportions",
+      title: "Two independent proportions — Cohen's h",
+      description: "Compare two independent proportions. Enter each expected proportion between 0 and 1, for example 0.30 for 30%.",
+      inputs: [["proportion_group_1","Expected proportion — Group 1","0.30","0.001"],["proportion_group_2","Expected proportion — Group 2","0.50","0.001"],["allocation_ratio","Allocation ratio (Group 2 / Group 1)","1","0.01"]],
+      precision: false
+    },
+    mean_precision: {
+      endpoint: "/mean-precision-t",
+      title: "Mean precision — Student t",
+      description: "Estimate one population mean within a desired margin of error. Uses an iterative t-based confidence interval calculation.",
+      inputs: [["standard_deviation","Expected standard deviation","10","0.01"],["margin_of_error","Desired margin of error (same units as SD)","3","0.01"]],
+      precision: true
+    },
+    mean_precision_normal: {
+      endpoint: "/mean-precision",
+      title: "Mean precision — normal approximation",
+      description: "Approximate sample size for estimating one mean. The t-based option is generally preferable when the population SD is estimated and sample size is small.",
+      inputs: [["standard_deviation","Expected standard deviation","10","0.01"],["margin_of_error","Desired margin of error","3","0.01"]],
+      precision: true
+    },
+    prop_precision: {
+      endpoint: "/proportion-precision",
+      title: "Proportion precision — Cochran",
+      description: "Estimate one population proportion or prevalence. Enter p and margin of error as proportions, not percentages.",
+      inputs: [["proportion","Expected proportion (0–1)","0.50","0.001"],["margin_of_error","Margin of error (0–1)","0.05","0.001"],["population_size","Known finite population size (optional; leave blank if unknown)","","1"]],
+      precision: true
+    }
+  };
+
+  function inputHTML(item) {
+    const [id,label,value,step] = item;
+    const isText = step === "text";
+    const isOptional = id === "population_size";
+    return `<div style="margin:10px 0;">
+      <label for="ss_${id}" style="display:block;font-weight:650;font-size:13px;margin-bottom:5px;">${label}</label>
+      <input id="ss_${id}" ${isText ? 'type="text"' : 'type="number"'} ${isText ? '' : `step="${step}"`} ${isOptional ? 'min="1"' : ''} value="${value}" ${isOptional ? '' : 'required'} style="width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;">
+    </div>`;
+  }
+
+  function renderMethod() {
+    const d = definitions[method.value];
+    if (!d) return;
+    fields.innerHTML = d.inputs.map(inputHTML).join("");
+    help.textContent = d.description;
+    $ss("ss_common_settings").style.display = d.precision ? "none" : "block";
+    $ss("ss_precision_settings").style.display = d.precision ? "block" : "none";
+    $ss("ss_error").style.display = "none";
+    $ss("ss_result").style.display = "none";
+    $ss("ss_empty").style.display = "block";
+    calc.textContent = "Calculate required sample size";
+  }
+
+  method.addEventListener("change", renderMethod);
+  renderMethod();
+
+  function number(id, label, optional=false) {
+    const el = $ss("ss_" + id);
+    if (!el) throw new Error("Missing input: " + label);
+    if (optional && el.value.trim() === "") return null;
+    const v = Number(el.value);
+    if (el.value.trim() === "" || !Number.isFinite(v)) {
+      throw new Error("Please enter a valid value for " + label + ".");
+    }
+    return v;
+  }
+
+  function validateCommon(payload, precision) {
+    const dropoutField = precision ? "precision_dropout" : "dropout";
+    const dropout = number(dropoutField, "dropout percentage") / 100;
+    if (dropout < 0 || dropout >= 1) throw new Error("Dropout must be from 0% up to, but not including, 100%.");
+    payload.dropout_rate = dropout;
+    if (!precision) {
+      payload.power = number("power", "power");
+      payload.alpha = number("alpha", "alpha");
+    } else {
+      payload.confidence = number("confidence", "confidence level");
+    }
+  }
+
+  function buildPayload(key) {
+    const d = definitions[key];
+    const p = {};
+    d.inputs.forEach(([id,label,,step]) => {
+      if (id === "group_means") {
+        const raw = $ss("ss_group_means").value.trim();
+        const vals = raw.split(",").map(x => Number(x.trim()));
+        if (!raw || vals.some(x => !Number.isFinite(x))) {
+          throw new Error("Enter valid group means separated by commas.");
+        }
+        if (vals.length < 3 || vals.length > 30) {
+          throw new Error("Enter between 3 and 30 group means.");
+        }
+        p.group_means = vals;
+      } else if (id === "population_size") {
+        const v = number(id, label, true);
+        if (v !== null) p.population_size = v;
+      } else {
+        p[id] = number(id, label);
+      }
+    });
+    validateCommon(p, d.precision);
+    if (key === "anova_effect" && (!Number.isInteger(p.n_groups) || p.n_groups < 3 || p.n_groups > 30)) {
+      throw new Error("One-way ANOVA requires 3 to 30 groups.");
+    }
+    if (key === "prop_precision" && p.margin_of_error >= 1) {
+      throw new Error("Proportion margin of error must be less than 1.");
+    }
+    return p;
+  }
+
+  function addRow(container, label, value) {
+    const row = document.createElement("div");
+    row.className = "kv";
+    const left = document.createElement("span");
+    left.className = "k";
+    left.textContent = label;
+    const right = document.createElement("span");
+    right.className = "v";
+    right.textContent = value;
+    row.append(left,right);
+    container.appendChild(row);
+  }
+
+  let lastReport = "";
+
+  calc.addEventListener("click", async () => {
+    const key = method.value;
+    const d = definitions[key];
+    const error = $ss("ss_error");
+    error.style.display = "none";
+    calc.disabled = true;
+    calc.textContent = "Calculating…";
+    try {
+      const payload = buildPayload(key);
+      const response = await fetch(API + "/sample-size" + d.endpoint, {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.detail || "The calculation could not be completed.");
+      }
+
+      const analysis = data.analysis_n ?? data.analysis_n_pairs ?? data.analysis_total_n;
+      const recruitment = data.recruitment_n ?? data.recruitment_n_pairs ?? data.recruitment_total_n;
+      if (!Number.isFinite(Number(analysis)) || !Number.isFinite(Number(recruitment))) {
+        throw new Error("The server response did not contain the expected sample-size fields.");
+      }
+
+      $ss("ss_empty").style.display = "none";
+      $ss("ss_result").style.display = "block";
+      $ss("ss_analysis_n").textContent = Number(analysis).toLocaleString();
+      $ss("ss_recruitment_n").textContent = Number(recruitment).toLocaleString();
+
+      let analysisLabel = "Independent experimental units required for analysis";
+      let recruitmentLabel = "Units to recruit or prepare, allowing for dropout";
+      if (key === "ind_effect" || key === "ind_raw" || key === "two_prop") {
+        analysisLabel = `${data.n_group_1} in Group 1 + ${data.n_group_2} in Group 2`;
+        recruitmentLabel = `${data.recruitment_group_1} in Group 1 + ${data.recruitment_group_2} in Group 2`;
+      } else if (key === "anova_effect" || key === "anova_raw") {
+        analysisLabel = `${data.n_per_group} per group × ${data.n_groups} groups`;
+        recruitmentLabel = `${data.recruitment_per_group} per group; total ${data.recruitment_total_n}`;
+      } else if (key === "paired_effect" || key === "paired_raw") {
+        analysisLabel = `${data.analysis_n_pairs} complete pairs (${data.analysis_total_observations} observations)`;
+        recruitmentLabel = `${data.recruitment_n_pairs} pairs to recruit; each pair has two measurements`;
+      }
+      $ss("ss_analysis_label").textContent = analysisLabel;
+      $ss("ss_recruitment_label").textContent = recruitmentLabel;
+
+      const details = $ss("ss_result_details");
+      details.innerHTML = "";
+      addRow(details,"Calculation",d.title);
+      addRow(details,"Experimental unit",$ss("ss_unit").value);
+      if (data.achieved_power !== undefined) {
+        addRow(details,"Target power",(data.target_power*100).toFixed(1)+"%");
+        addRow(details,"Achieved power",(data.achieved_power*100).toFixed(2)+"%");
+        addRow(details,"Significance level (alpha)",data.alpha);
+      } else {
+        addRow(details,"Confidence level",(data.confidence*100).toFixed(1)+"%");
+      }
+      if (data.effect_size !== undefined) {
+        addRow(details,"Effect size",Number(data.effect_size).toFixed(4)+" ("+(data.effect_size_metric || "standardized")+")");
+      }
+      if (data.margin_of_error !== undefined) addRow(details,"Margin of error",data.margin_of_error);
+      if (data.standard_deviation !== undefined) addRow(details,"Standard deviation",data.standard_deviation);
+      if (data.allocation_ratio !== undefined) addRow(details,"Allocation ratio",data.allocation_ratio);
+      addRow(details,"Dropout allowance",(data.dropout_rate*100).toFixed(1)+"%");
+      addRow(details,"Calculation method",data.method || "Statistical sample-size method");
+
+      const cautions = [];
+      if (data.caution) cautions.push(data.caution);
+      if (data.assumption) cautions.push(data.assumption);
+      if (key === "ind_effect" || key === "ind_raw") {
+        cautions.push("Independent-means planning uses an equal-variance noncentral-t approximation; the raw-value method uses pooled-SD planning.");
+      }
+      if (key === "anova_effect" || key === "anova_raw") {
+        cautions.push("This is a balanced one-way ANOVA calculation. It does not automatically account for repeated measures, clustering or factorial interactions.");
+      }
+      if (key === "paired_effect" || key === "paired_raw") {
+        cautions.push("The sample size represents complete pairs, not twice as many independent subjects.");
+      }
+      if (key === "two_prop") {
+        cautions.push("This uses a normal approximation with Cohen's h. Consider specialist methods for rare outcomes or small expected counts.");
+      }
+      if (key === "mean_precision_normal") {
+        cautions.push("This is a normal approximation. Consider the t-based option when the population SD is estimated or sample size is small.");
+      }
+      if ($ss("ss_area").value === "cell") {
+        cautions.push("For cell experiments, count independent biological cultures or independently treated units. Technical wells from the same biological preparation are not automatically independent replicates.");
+      }
+      if ($ss("ss_area").value === "animal") {
+        cautions.push("Use the animal as the experimental unit only when each animal is independently assigned and measured. Account for litter, cage or other clustering where applicable.");
+      }
+      $ss("ss_result_caution").textContent = cautions.join(" ");
+      lastReport = [
+        "GmS Stat — Sample Size Calculation",
+        "Research area: " + $ss("ss_area").selectedOptions[0].textContent,
+        "Experimental unit: " + $ss("ss_unit").value,
+        "Calculation: " + d.title,
+        "Analysis sample size: " + analysis,
+        "Recruitment target: " + recruitment,
+        analysisLabel,
+        recruitmentLabel,
+        ...Array.from(details.children).map(r => r.innerText.replace(/\s+/g," ").trim()),
+        "Notes: " + cautions.join(" ")
+      ].join("\n");
+    } catch (e) {
+      error.textContent = e.message || "Calculation failed.";
+      error.style.display = "block";
+    } finally {
+      calc.disabled = false;
+      calc.textContent = "Calculate required sample size";
+    }
+  });
+
+  $ss("ss_copy").addEventListener("click", async () => {
+    if (!lastReport) return;
+    try {
+      await navigator.clipboard.writeText(lastReport);
+      $ss("ss_copy").textContent = "Report copied";
+      setTimeout(() => {$ss("ss_copy").textContent = "Copy calculation report";},1800);
+    } catch(e) {
+      const ta = document.createElement("textarea");
+      ta.value = lastReport;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      $ss("ss_copy").textContent = "Report copied";
+    }
+  });
+
+  $ss("ss_suggest").addEventListener("click", () => {
+    const goal = $ss("ss_goal").value;
+    const relation = $ss("ss_relationship").value;
+    let key, explanation;
+    if (goal === "compare") {
+      if (relation === "paired") {
+        key = "paired_raw";
+        explanation = "Your observations are paired. Use the paired-means method and provide the expected mean difference and SD of paired differences.";
+      } else {
+        key = "ind_raw";
+        explanation = "For two independent groups, use independent means. You will need expected means and SDs for both groups.";
+        if (relation === "unknown") explanation += " Confirm whether observations are truly independent before calculating.";
+      }
+    } else if (goal === "paired") {
+      key = "paired_raw";
+      explanation = "For the same subjects or matched samples, use a paired-means calculation.";
+    } else if (goal === "anova") {
+      key = "anova_raw";
+      explanation = "For three or more independent group means, one-way ANOVA may be suitable. Enter the expected group means and common within-group SD.";
+    } else if (goal === "proportions") {
+      key = "two_prop";
+      explanation = "For two independent percentages or event rates, use the two-proportions calculation.";
+    } else if (goal === "mean") {
+      key = "mean_precision";
+      explanation = "For estimating one population mean to a desired precision, use the t-based mean precision calculation.";
+    } else {
+      key = "prop_precision";
+      explanation = "For estimating prevalence or one population proportion, use Cochran's proportion precision calculation.";
+    }
+    method.value = key;
+    renderMethod();
+    $ss("ss_suggestion").style.display = "block";
+    $ss("ss_suggestion").textContent = explanation + " The calculator has selected this method; review the inputs and assumptions before proceeding.";
+  });
+
+  $ss("ss_glossary_search").addEventListener("input", event => {
+    const q = event.target.value.toLowerCase().trim();
+    $ss("ss_glossary").querySelectorAll("details").forEach(item => {
+      const text = (item.innerText + " " + (item.dataset.terms || "")).toLowerCase();
+      item.style.display = !q || text.includes(q) ? "" : "none";
+    });
+  });
+})();
+
+// GmS Stat Experimental Design Assistant.
+function buildWizardPlan() {
+  const area = $("wiz_area").value;
+  const objective = $("wiz_objective").value;
+  const outcome = $("wiz_outcome").value;
+  const groups = Math.max(1, Math.min(100, parseInt($("wiz_groups").value, 10) || 1));
+  const relation = $("wiz_relation").value;
+  const factors = $("wiz_factor").value;
+  const unit = $("wiz_unit").value;
+  const random = $("wiz_random").value;
+  const blocking = $("wiz_block").value;
+  const batch = $("wiz_batch").value;
+  const bio = Math.max(1, parseInt($("wiz_bio").value, 10) || 1);
+  const tech = Math.max(1, parseInt($("wiz_tech").value, 10) || 1);
+
+  const areaNames = {
+    clinical: "Clinical / human research",
+    animal: "Animal experiment",
+    cell: "Cell culture / cell biology",
+    molecular: "Molecular biology / gene expression",
+    microbiology: "Microbiology",
+    plant: "Plant / agricultural research",
+    ecology: "Ecology / environmental research",
+    diagnostic: "Diagnostic / biomarker research",
+    observational: "Observational / epidemiological research",
+    other: "Other experimental research"
+  };
+
+  const unitNames = {
+    patient: "Patient / participant",
+    animal: "Individual animal",
+    donor: "Independent donor / biological specimen",
+    culture: "Independent cell culture / preparation",
+    well: "Well, if independently treated",
+    flask: "Independent flask / culture vessel",
+    plant: "Individual plant",
+    plot: "Independent plot / field unit",
+    sample: "Independent sample",
+    other: "To be defined"
+  };
+
+  let test = "";
+  let reason = "";
+  let design = "";
+  const warnings = [];
+
+  if (objective === "diagnostic") {
+    test = "Diagnostic accuracy analysis";
+    reason = "Evaluate sensitivity, specificity, predictive values and ROC/AUC where an appropriate reference standard and prediction scores are available. A simple group-comparison test is not sufficient.";
+  } else if (objective === "method") {
+    test = "Method-comparison analysis";
+    reason = "For two measurement methods, consider a Bland–Altman analysis and assess systematic and proportional bias. Correlation alone does not establish agreement.";
+  } else if (objective === "estimate") {
+    test = outcome === "continuous"
+      ? "Mean estimation with a confidence interval"
+      : "Proportion estimation with a confidence interval";
+    reason = "The primary aim is estimation rather than testing a difference. Choose a clinically or scientifically meaningful precision and calculate sample size accordingly.";
+  } else if (objective === "dose") {
+    test = "Dose-response / concentration-response modelling";
+    reason = "Use regression appropriate to the response and dose pattern. Nonlinear models may be needed for sigmoidal responses, EC50 or IC50 estimation. Plan multiple dose levels and biological replication.";
+  } else if (objective === "survival" || outcome === "survival") {
+    test = groups > 1 ? "Kaplan–Meier curves and log-rank test; consider Cox regression" : "Kaplan–Meier estimation; consider Cox regression for covariates";
+    reason = "Time-to-event analysis must account for censoring and define the event, time origin and follow-up period. Check proportional-hazards assumptions before interpreting a Cox model.";
+  } else if (objective === "association") {
+    test = outcome === "continuous"
+      ? "Correlation or regression, depending on the research question"
+      : "Regression model appropriate to the outcome type";
+    reason = "Choose correlation for association between suitable continuous variables; use regression when adjusting for covariates or modelling a defined outcome. Association does not prove causation.";
+  } else if (outcome === "binary" || outcome === "proportion") {
+    if (relation === "paired") {
+      test = "McNemar test for paired binary outcomes";
+      reason = "For two paired binary measurements, McNemar's test evaluates changes in discordant pairs.";
+    } else if (relation === "repeated") {
+      test = "Repeated binary model, such as mixed-effects logistic regression";
+      reason = "Repeated binary observations from the same unit are correlated and should not be analysed as independent records.";
+    } else {
+      test = groups === 2
+        ? "Chi-square test or Fisher's exact test"
+        : "Chi-square test of independence; consider logistic regression";
+      reason = "Compare category counts across independent groups. Use Fisher's exact test for sparse 2×2 tables where appropriate; inspect expected cell counts.";
+    }
+  } else if (outcome === "count") {
+    test = relation === "independent"
+      ? "Poisson or negative-binomial regression"
+      : "Mixed-effects count regression for repeated or clustered counts";
+    reason = "Count data may show overdispersion or clustering. Check the distribution and model assumptions; a negative-binomial model may be preferable when variance exceeds the mean.";
+  } else if (outcome === "ordinal") {
+    test = groups === 2
+      ? "Mann–Whitney U or ordinal logistic regression"
+      : "Kruskal–Wallis or ordinal regression";
+    reason = "Ordinal outcomes have an ordered scale. Select a method that respects the ordering and account for repeated measurements or covariates where relevant.";
+  } else if (outcome === "continuous") {
+    if (relation === "repeated") {
+      test = "Repeated-measures ANOVA or linear mixed-effects model";
+      reason = "Repeated measurements from the same experimental unit are correlated. Mixed-effects models can handle suitable unbalanced or incomplete repeated data.";
+    } else if (relation === "paired") {
+      test = groups === 2
+        ? "Paired t-test or Wilcoxon signed-rank test"
+        : "Repeated-measures model or an appropriate mixed-effects model";
+      reason = "Measurements are matched or taken from the same units. Analyse within-unit differences rather than treating observations as independent.";
+    } else if (groups === 1) {
+      test = "One-sample t-test or one-sample alternative";
+      reason = "Compare a continuous outcome with a prespecified reference value. Check distributional assumptions and whether the reference is scientifically justified.";
+    } else if (groups === 2) {
+      test = "Welch's independent-samples t-test or Mann–Whitney U test";
+      reason = "For two independent groups, Welch's test compares means without assuming equal variances. Mann–Whitney is a rank-based alternative, but does not generally test equality of medians alone.";
+    } else {
+      test = "One-way ANOVA or Kruskal–Wallis test";
+      reason = "For three or more independent groups, consider ANOVA for suitable continuous outcomes and assumptions. Kruskal–Wallis is a rank-based alternative. Plan post-hoc comparisons and multiplicity control.";
+    }
+  }
+
+  if (factors === "2" || factors === "3") {
+    design += "A factorial design may be appropriate because there are multiple experimental factors. Consider main effects and interactions; a one-factor test alone may miss interactions. ";
+    if (outcome === "continuous") {
+      test += " For multiple factors, consider factorial ANOVA or a linear model.";
+    }
+  }
+
+  if (relation === "independent") {
+    design += "Independent-group design: each experimental unit should belong to the assigned group or condition. ";
+  } else if (relation === "paired") {
+    design += "Paired / matched design: define the matching variable or ensure the same unit contributes measurements to both conditions. ";
+  } else {
+    design += "Repeated-measures design: define measurement times or conditions and retain the identity of each repeated unit in the dataset. ";
+  }
+
+  if (random === "no" && area !== "observational") {
+    warnings.push("Treatment allocation is not randomized. Consider randomization to reduce allocation bias, where feasible and ethical.");
+  } else if (random === "unsure") {
+    warnings.push("Decide whether random allocation is possible and document the allocation procedure before starting.");
+  }
+
+  if (blocking === "yes") {
+    design += "Blocking or matching is planned; record block identifiers and include the blocking structure in the analysis. ";
+  } else if (blocking === "unsure") {
+    warnings.push("Consider blocking for important sources of variation such as baseline severity, litter, donor, plate, operator or experimental day.");
+  }
+
+  if (batch === "yes") {
+    warnings.push("Record batch, plate, day, operator and reagent-lot information. Balance treatment groups across batches where possible and account for batch effects in analysis.");
+  } else if (batch === "unsure") {
+    warnings.push("Check whether samples will be processed across multiple plates, days, operators or reagent batches.");
+  }
+
+  const replicateText =
+    `Planned biological replicates per group: ${bio}. ` +
+    `Technical measurements per biological replicate: ${tech}. ` +
+    `Nominal biological units across ${groups} groups: ${bio * groups}. ` +
+    `Potential technical readings: ${bio * groups * tech}. ` +
+    `The technical readings do NOT automatically increase the independent sample size.`;
+
+  if (area === "cell" || area === "molecular") {
+    warnings.push("For cell and molecular experiments, independent biological preparations, donors or independently derived cultures are generally more informative than repeated wells from one preparation.");
+    warnings.push("For qPCR, technical wells are usually averaged or otherwise combined at the biological-sample level before group-level inference. Define the analysis scale, such as ΔCt, before testing.");
+  }
+
+  if (area === "animal") {
+    warnings.push("Confirm the animal is truly the experimental unit. If treatment is assigned by cage, litter or enclosure, the cage, litter or enclosure may be the experimental unit instead.");
+    warnings.push("Plan humane endpoints, welfare monitoring, randomization, blinding where feasible, and required institutional animal ethics approval.");
+  }
+
+  if (area === "clinical") {
+    warnings.push("Define eligibility criteria, primary endpoint, baseline characteristics, allocation concealment where relevant, missing-data handling and follow-up before recruitment. Obtain required ethics approval and informed consent.");
+  }
+
+  if (area === "microbiology") {
+    warnings.push("Distinguish independent biological cultures from repeated plates, colonies or technical assay readings. Define the independent culture or preparation before counting replicates.");
+  }
+
+  if (area === "plant") {
+    warnings.push("Consider whether the experimental unit is an individual plant, pot, plot or field block. Plants sharing a pot or plot may not be independent.");
+  }
+
+  if (area === "ecology") {
+    warnings.push("Consider spatial and temporal clustering, sampling locations and nested observations. Multiple measurements from one site may not be independent replicates.");
+  }
+
+  if (bio < 3) {
+    warnings.push("The planned biological replicate count is very small. Do not assume this is adequate; calculate sample size using the primary outcome, variability, effect of interest and desired power or precision.");
+  }
+
+  if (unit === "well" && area === "cell") {
+    warnings.push("A well is an experimental unit only when treatment is independently assigned to that well. Multiple wells receiving material from the same preparation may be technical or nested replicates.");
+  }
+
+  if (unit === "other") {
+    warnings.push("Define the experimental unit explicitly before data collection. This is essential for avoiding pseudoreplication.");
+  }
+
+  if (outcome === "continuous" && (test.includes("t-test") || test.includes("ANOVA"))) {
+    warnings.push("Check independence, distribution of residuals and variance assumptions. Choose robust or rank-based alternatives when justified by the design and data.");
+  }
+
+  warnings.push("Determine sample size from the primary outcome and the experimental unit, not from the number of technical measurements. Include expected attrition or sample loss.");
+  warnings.push("Prespecify primary and secondary outcomes, exclusion criteria, missing-data handling and multiple-comparison strategy.");
+
+  const plan =
+    "GmS STAT — EXPERIMENT DESIGN SUMMARY\n\n" +
+    "Research field: " + areaNames[area] + "\n" +
+    "Objective: " + objective + "\n" +
+    "Primary outcome: " + outcome + "\n" +
+    "Number of groups / conditions: " + groups + "\n" +
+    "Measurement relationship: " + relation + "\n" +
+    "Experimental unit: " + unitNames[unit] + "\n" +
+    "Biological replicates per group: " + bio + "\n" +
+    "Technical measurements per biological replicate: " + tech + "\n" +
+    "Suggested statistical approach: " + test + "\n\n" +
+    "DESIGN\n" + design + "\n\n" +
+    "REPLICATE GUIDANCE\n" + replicateText + "\n\n" +
+    "CHECKS\n- " + warnings.join("\n- ") +
+    "\n\nEducational planning guidance. Confirm with a qualified supervisor or statistician.";
+
+  $("wiz_test_label").textContent = test;
+  $("wiz_test_reason").textContent = reason;
+  $("wiz_design").textContent = design;
+  $("wiz_replicates").textContent = replicateText;
+
+  const warningList = $("wiz_warnings");
+  warningList.replaceChildren();
+  warnings.forEach(message => {
+    const item = document.createElement("li");
+    item.textContent = message;
+    warningList.appendChild(item);
+  });
+
+  $("wiz_plan").textContent = plan;
+  $("wiz_result").style.display = "block";
+  $("wiz_result").scrollIntoView({behavior: "smooth", block: "start"});
+  window.gmsWizardPlan = plan;
+}
+
+if ($("wiz_run")) {
+  $("wiz_run").addEventListener("click", buildWizardPlan);
+}
+
+if ($("wiz_reset")) {
+  $("wiz_reset").addEventListener("click", () => {
+    $("wiz_area").value = "clinical";
+    $("wiz_objective").value = "difference";
+    $("wiz_outcome").value = "continuous";
+    $("wiz_groups").value = "2";
+    $("wiz_relation").value = "independent";
+    $("wiz_factor").value = "1";
+    $("wiz_unit").value = "patient";
+    $("wiz_random").value = "yes";
+    $("wiz_block").value = "no";
+    $("wiz_batch").value = "no";
+    $("wiz_bio").value = "3";
+    $("wiz_tech").value = "3";
+    $("wiz_result").style.display = "none";
+  });
+}
+
+if ($("wiz_copy")) {
+  $("wiz_copy").addEventListener("click", async () => {
+    const plan = window.gmsWizardPlan || "";
+    if (!plan) return;
+    try {
+      await navigator.clipboard.writeText(plan);
+      $("wiz_copy").textContent = "Copied!";
+      setTimeout(() => $("wiz_copy").textContent = "Copy experiment plan", 1800);
+    } catch (error) {
+      const area = document.createElement("textarea");
+      area.value = plan;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+      $("wiz_copy").textContent = "Copied!";
+      setTimeout(() => $("wiz_copy").textContent = "Copy experiment plan", 1800);
+    }
+  });
+}
+
+if ($("wiz_sample_btn")) {
+  $("wiz_sample_btn").addEventListener("click", () => {
+    const tab = document.querySelector('.tabs button[data-tab="power"]');
+    if (tab) tab.click();
+  });
+}
+
+
+// GmS Stat Lab Calculators
+(function initGmsLabCalculators() {
+  const getNumber = id => {
+    const element = document.getElementById(id);
+    if (!element || element.value.trim() === "") return NaN;
+    return Number(element.value);
+  };
+
+  const showResult = (id, html) => {
+    const element = document.getElementById(id);
+    if (element) element.innerHTML = html;
+  };
+
+  const errorMessage = message =>
+    `<div style="color:#b42318;font-size:13px;">${message}</div>`;
+
+  const successStyle =
+    "padding:11px;background:var(--soft);border:1px solid var(--line);border-radius:8px;line-height:1.7;";
+
+  // Molarity = (mass / molecular weight) / volume in litres
+  const molButton = document.getElementById("lab_mol_calc");
+  if (molButton) {
+    molButton.addEventListener("click", () => {
+      const mass = getNumber("lab_mol_mass");
+      const mw = getNumber("lab_mol_mw");
+      const volume = getNumber("lab_mol_volume");
+
+      if (![mass, mw, volume].every(Number.isFinite) ||
+          mass < 0 || mw <= 0 || volume <= 0) {
+        showResult("lab_mol_result",
+          errorMessage("Enter a non-negative mass and positive molecular weight and volume."));
+        return;
+      }
+
+      const moles = mass / mw;
+      const molarity = moles / (volume / 1000);
+
+      showResult("lab_mol_result",
+        `<div style="${successStyle}">
+          <b>Result: ${molarity.toPrecision(6)} mol/L (M)</b><br>
+          Moles of solute = ${moles.toPrecision(6)} mol<br>
+          Final volume = ${volume} mL (${(volume / 1000).toPrecision(6)} L)<br>
+          Formula: M = (mass / molecular weight) / volume in litres
+        </div>`);
+    });
+  }
+
+  // C1V1 = C2V2; V1 = C2*V2/C1
+  const dilutionButton = document.getElementById("lab_dil_calc");
+  if (dilutionButton) {
+    dilutionButton.addEventListener("click", () => {
+      const c1 = getNumber("lab_dil_c1");
+      const c2 = getNumber("lab_dil_c2");
+      const v2 = getNumber("lab_dil_v2");
+
+      if (![c1, c2, v2].every(Number.isFinite) ||
+          c1 <= 0 || c2 <= 0 || v2 <= 0) {
+        showResult("lab_dil_result",
+          errorMessage("Enter positive values for stock concentration, desired concentration and final volume."));
+        return;
+      }
+
+      const v1 = (c2 * v2) / c1;
+      const solvent = v2 - v1;
+
+      showResult("lab_dil_result",
+        `<div style="${successStyle}">
+          <b>Stock volume required: ${v1.toPrecision(6)} mL</b><br>
+          Final volume = ${v2} mL<br>
+          Formula: V1 = (C2 × V2) / C1<br>
+          ${solvent >= 0
+            ? `Approximate additional diluent = ${solvent.toPrecision(6)} mL`
+            : `The calculated stock volume exceeds the target final volume. This is not a dilution; check the concentrations.`}
+        </div>`);
+    });
+  }
+
+  // % w/v = grams per 100 mL final solution
+  const percentageButton = document.getElementById("lab_pct_calc");
+  if (percentageButton) {
+    percentageButton.addEventListener("click", () => {
+      const mass = getNumber("lab_pct_mass");
+      const volume = getNumber("lab_pct_volume");
+
+      if (![mass, volume].every(Number.isFinite) ||
+          mass < 0 || volume <= 0) {
+        showResult("lab_pct_result",
+          errorMessage("Enter a non-negative solute mass and a positive final volume."));
+        return;
+      }
+
+      const percentage = (mass / volume) * 100;
+
+      showResult("lab_pct_result",
+        `<div style="${successStyle}">
+          <b>Result: ${percentage.toPrecision(6)}% w/v</b><br>
+          This represents ${percentage.toPrecision(6)} g per 100 mL of final solution.<br>
+          Formula: % w/v = (solute mass in g / final volume in mL) × 100
+        </div>`);
+    });
+  }
+})();
+
+
+// GmS Stat guided laboratory preparation wizard.
+(function initLabPreparationWizard() {
+  const byId = id => document.getElementById(id);
+  const number = id => {
+    const el = byId(id);
+    return el && el.value.trim() !== "" ? Number(el.value) : NaN;
+  };
+  const positive = (value, label) => {
+    if (!Number.isFinite(value) || value <= 0) {
+      throw new Error(label + " must be greater than zero.");
+    }
+    return value;
+  };
+  const fmt = value => Number(value.toPrecision(7)).toString();
+
+  const task = byId("labWizardTask");
+  const output = byId("labWizardOutput");
+  const result = byId("labWizardResult");
+
+  if (!task || !output || !result) return;
+
+  const fieldGroups = {
+    dilution: "labWizardDilutionFields",
+    molarity: "labWizardMolarityFields",
+    dosing: "labWizardDosingFields",
+    serial: "labWizardSerialFields"
+  };
+
+  function updateTaskFields() {
+    Object.entries(fieldGroups).forEach(([key, id]) => {
+      byId(id).style.display = task.value === key ? "block" : "none";
+    });
+    output.style.display = "none";
+  }
+
+  task.addEventListener("change", updateTaskFields);
+  updateTaskFields();
+
+  byId("labWizardCalculate").addEventListener("click", () => {
+    try {
+      const lines = [];
+      const selected = task.value;
+
+      if (selected === "dilution") {
+        const stock = positive(number("labWizardStock"), "Stock concentration");
+        const target = positive(number("labWizardTarget"), "Target concentration");
+        const finalVolume = positive(number("labWizardFinalVolume"), "Final volume");
+
+        if (target > stock) {
+          throw new Error("Target concentration exceeds stock concentration. Simple dilution cannot achieve this.");
+        }
+
+        const stockVolume = target * finalVolume / stock;
+        const diluent = finalVolume - stockVolume;
+
+        lines.push(
+          "WORKING SOLUTION PREPARATION",
+          "",
+          "Formula: C1 × V1 = C2 × V2",
+          "Stock concentration: " + fmt(stock),
+          "Target concentration: " + fmt(target),
+          "Final volume: " + fmt(finalVolume) + " mL",
+          "",
+          "Stock required: " + fmt(stockVolume) + " mL",
+          "Approximate diluent required: " + fmt(diluent) + " mL",
+          "",
+          "PREPARATION STEPS",
+          "1. Select a suitable container and compatible diluent.",
+          "2. Measure " + fmt(stockVolume) + " mL of stock solution.",
+          "3. Add the stock to the container.",
+          "4. Add diluent until the total final volume is " + fmt(finalVolume) + " mL.",
+          "5. Mix thoroughly and label the solution.",
+          "",
+          "Use identical concentration units for stock and target."
+        );
+      }
+
+      else if (selected === "molarity") {
+        const mw = positive(number("labWizardMW"), "Molecular weight");
+        const concentration = positive(number("labWizardMolarity"), "Molarity");
+        const volume = positive(number("labWizardMolarityVolume"), "Final volume");
+
+        const massMg = concentration * volume * mw / 1000;
+        const massG = massMg / 1000;
+
+        lines.push(
+          "MOLAR SOLUTION PREPARATION",
+          "",
+          "Molecular weight: " + fmt(mw) + " g/mol",
+          "Target concentration: " + fmt(concentration) + " mM",
+          "Final volume: " + fmt(volume) + " mL",
+          "",
+          "Required reagent mass: " + fmt(massMg) + " mg",
+          "Equivalent: " + fmt(massG) + " g",
+          "",
+          "PREPARATION STEPS",
+          "1. Confirm the molecular weight of the exact reagent form.",
+          "2. Weigh " + fmt(massMg) + " mg of reagent.",
+          "3. Dissolve it in less than the required final volume.",
+          "4. Bring the solution to the final volume of " + fmt(volume) + " mL.",
+          "5. Mix, label and store according to the validated protocol.",
+          "",
+          "Assumes 100% purity. Correct for purity and hydrate form when needed."
+        );
+      }
+
+      else if (selected === "dosing") {
+        const stock = positive(number("labWizardDoseStock"), "Stock concentration");
+        const target = positive(number("labWizardDoseTarget"), "Target concentration");
+        const perUnit = positive(number("labWizardDoseVolume"), "Volume per unit");
+        const units = positive(number("labWizardDoseUnits"), "Number of units");
+        const extra = number("labWizardDoseExtra");
+
+        if (!Number.isInteger(units)) throw new Error("Number of units must be a whole number.");
+        if (!Number.isFinite(extra) || extra < 0 || extra > 100) {
+          throw new Error("Extra allowance must be between 0 and 100%.");
+        }
+        if (target > stock) {
+          throw new Error("Target concentration exceeds stock concentration. Direct dilution cannot achieve this.");
+        }
+
+        const baseVolume = perUnit * units;
+        const totalVolume = baseVolume * (1 + extra / 100);
+        const stockVolume = target * totalVolume / stock;
+        const diluent = totalVolume - stockVolume;
+
+        lines.push(
+          "EXPERIMENTAL REAGENT PREPARATION",
+          "",
+          "Experimental units: " + units,
+          "Final volume per unit: " + fmt(perUnit) + " mL",
+          "Total volume before allowance: " + fmt(baseVolume) + " mL",
+          "Extra allowance: " + fmt(extra) + "%",
+          "Total preparation volume: " + fmt(totalVolume) + " mL",
+          "",
+          "Stock reagent required: " + fmt(stockVolume) + " mL",
+          "Compatible medium/diluent required: " + fmt(diluent) + " mL",
+          "",
+          "PREPARATION STEPS",
+          "1. Confirm the target concentration is part of your approved protocol.",
+          "2. Calculate the total final preparation volume above.",
+          "3. Measure the calculated stock reagent volume.",
+          "4. Add compatible medium or diluent to the final total volume.",
+          "5. Mix using the validated procedure.",
+          "6. Dispense " + fmt(perUnit) + " mL into each of " + units + " experimental units.",
+          "",
+          "This is a quantity calculation only, not a biological dose recommendation.",
+          "Stock and target concentrations must use the same units."
+        );
+      }
+
+      else if (selected === "serial") {
+        const start = positive(number("labWizardSerialStart"), "Starting concentration");
+        const factor = positive(number("labWizardSerialFactor"), "Dilution factor");
+        const steps = positive(number("labWizardSerialSteps"), "Number of steps");
+        const tubeVolume = positive(number("labWizardSerialTubeVolume"), "Final tube volume");
+
+        if (factor <= 1) throw new Error("Dilution factor must be greater than 1.");
+        if (!Number.isInteger(steps) || steps > 30) {
+          throw new Error("Use a whole number of steps from 1 to 30.");
+        }
+
+        const transfer = tubeVolume / factor;
+        const diluent = tubeVolume - transfer;
+
+        lines.push(
+          "SERIAL DILUTION PREPARATION",
+          "",
+          "Starting concentration: " + fmt(start),
+          "Dilution factor: " + fmt(factor),
+          "Final volume per tube: " + fmt(tubeVolume) + " mL",
+          "Transfer volume per step: " + fmt(transfer) + " mL",
+          "Diluent preloaded in each tube: " + fmt(diluent) + " mL",
+          "",
+          "EXPECTED CONCENTRATIONS"
+        );
+
+        for (let i = 1; i <= steps; i++) {
+          lines.push("Tube " + i + ": " + fmt(start / Math.pow(factor, i)));
+        }
+
+        lines.push(
+          "",
+          "PREPARATION STEPS",
+          "1. Label " + steps + " tubes in order.",
+          "2. Add " + fmt(diluent) + " mL of compatible diluent to each tube.",
+          "3. Add " + fmt(transfer) + " mL of starting solution to Tube 1 and mix.",
+          "4. Transfer " + fmt(transfer) + " mL from Tube 1 to Tube 2 and mix.",
+          "5. Repeat the transfer and mixing process sequentially.",
+          "6. Use a fresh tip for each transfer.",
+          "",
+          "The listed concentrations assume ideal mixing and no volume loss.",
+          "The starting solution is the source for Tube 1."
+        );
+      }
+
+      else {
+        throw new Error("Select a valid preparation task.");
+      }
+
+      result.textContent = lines.join("\n");
+      output.style.display = "block";
+    } catch (error) {
+      result.textContent = "Please check your inputs.\n" + error.message;
+      output.style.display = "block";
+    }
+  });
+
+  byId("labWizardReset").addEventListener("click", () => {
+    byId("labPrepWizard").querySelectorAll("input").forEach(input => {
+      input.value = input.id === "labWizardDoseExtra" ? "10" :
+                    input.id === "labWizardSerialFactor" ? "2" :
+                    input.id === "labWizardSerialSteps" ? "8" : "";
+    });
+    task.value = "dilution";
+    updateTaskFields();
+    result.textContent = "";
+  });
+
+  byId("labWizardCopy").addEventListener("click", async () => {
+    const text = result.textContent;
+    if (!text) return;
+
+    try {
+      await navigator.clipboard.writeText(text);
+      byId("labWizardCopy").textContent = "Copied!";
+      setTimeout(() => byId("labWizardCopy").textContent = "Copy preparation plan", 1600);
+    } catch (error) {
+      result.focus?.();
+      const area = document.createElement("textarea");
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+      byId("labWizardCopy").textContent = "Copied!";
+      setTimeout(() => byId("labWizardCopy").textContent = "Copy preparation plan", 1600);
+    }
+  });
+})();
+
+
+async function runInspector(file) {
+  const form = new FormData();
+  form.append("file", file);
+  
+  $("inspectorPanel").style.display = "block";
+  $("inspectSummary").textContent = "Scanning columns...";
+  $("columnPreview").innerHTML = "";
+  $("recommendationButtons").innerHTML = "";
+
+  try {
+    const res = await fetch(API + "/inspect", { method: "POST", body: form });
+    const data = await res.json();
+    
+    $("inspectSummary").innerHTML = `<b>${data.rows}</b> rows detected. I found <b>${data.columns.length}</b> columns.`;
+    
+    data.columns.forEach(col => {
+      let html = `<div style="min-width:150px; background:#fff; border:1px solid var(--line); padding:10px; border-radius:8px;">`;
+      html += `<b>${col.name}</b><br>`;
+      
+      if (col.type === "numeric") {
+        html += `<span style="font-size:11px; color:var(--muted);">Numeric (${col.min} to ${col.max})</span>`;
+        html += `<div style="height:30px; display:flex; align-items:flex-end; gap:2px; margin-top:5px;">`;
+        col.values.slice(0, 10).forEach(v => {
+          const h = Math.max(5, ((v - col.min) / (col.max - col.min || 1)) * 30);
+          html += `<div style="flex:1; background:var(--accent); height:${h}px; border-radius:2px;"></div>`;
+        });
+        html += `</div>`;
+      } else {
+        html += `<span style="font-size:11px; color:var(--muted);">Categorical (${col.unique.join(", ")})</span>`;
+      }
+      html += `</div>`;
+      $("columnPreview").innerHTML += html;
+    });
+
+    data.recommendations.forEach(rec => {
+      let btn = document.createElement("button");
+      btn.className = "primary";
+      btn.style = "width:auto; margin:0; padding:10px 20px; background:#fff; color:var(--ink); border:1px solid var(--line);";
+      btn.innerHTML = `<b>${rec.label}</b><br><span style="font-size:11px; color:var(--muted);">${rec.reason}</span>`;
+      btn.onclick = () => {
+        document.getElementById("o_chart").value = rec.id;
+        document.getElementById("suggestionPanel").style.display = "block";
+        document.getElementById("aiReason").innerHTML = `<b>You selected: ${rec.label}</b><br>${rec.reason}`;
+        document.getElementById("suggestionPanel").scrollIntoView({ behavior: 'smooth' });
+      };
+      $("recommendationButtons").appendChild(btn);
+    });
+
+  } catch (e) {
+    $("inspectSummary").textContent = "Error analyzing data: " + e.message;
+  }
+}
+</script>
+
+<button id="helpBtn" style="position:fixed; bottom:24px; right:24px; width:52px; height:52px; border-radius:50%; border:0; background:var(--accent); color:#fff; font-size:24px; font-weight:700; cursor:pointer; box-shadow:0 4px 12px rgba(47,111,237,0.3); z-index:1000;" title="Help">?</button>
+
+<div id="helpPanel" style="display:none; position:fixed; bottom:90px; right:24px; width:380px; max-height:70vh; overflow-y:auto; background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; box-shadow:0 8px 24px rgba(0,0,0,0.15); z-index:1001; font-size:13px; line-height:1.6;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <h3 style="margin:0; font-size:16px; color:var(--accent);">📖 How to use GmS Stat</h3>
+    <button id="helpClose" style="background:none; border:0; font-size:22px; cursor:pointer; color:var(--muted);">×</button>
+  </div>
+  <p><b>1. Paste your data:</b> Copy cells from Excel and paste them directly into the grid.</p>
+  <p><b>2. Suggest Test:</b> Click the blue button to let the AI check your data.</p>
+  <p><b>3. Customize:</b> Pick your chart type (Boxplot, Bar, Forest) and colors.</p>
+  <p><b>4. Run & Plot:</b> Click the green button to see your graph!</p>
+</div>
+<script>
+  document.getElementById("helpBtn").onclick = () => {
+    const p = document.getElementById("helpPanel");
+    p.style.display = p.style.display === "none" ? "block" : "none";
+  };
+  document.getElementById("helpClose").onclick = () => document.getElementById("helpPanel").style.display = "none";
+</script>
+
+
+<div id="gmsWorkingOverlay" role="status" aria-live="polite" aria-hidden="true">
+  <div class="gms-working-card">
+    <div class="gms-working-symbol" aria-hidden="true">✿</div>
+    <h2 id="gmsWorkingTitle">Analysing your data</h2>
+    <p id="gmsWorkingMessage">
+      GmS Stat is processing your request. Please wait.
+    </p>
+    <div class="gms-loading-track">
+      <div class="gms-loading-bar"></div>
+    </div>
+    <p class="gms-working-foot">
+      Your results will appear when processing is complete.
+    </p>
+  </div>
+</div>
+
+<script>
+/* GmS Stat request-aware analysis overlay */
+(function () {
+  if (window.__gmsWorkingOverlayInstalled) return;
+  window.__gmsWorkingOverlayInstalled = true;
+
+  const overlay = document.getElementById("gmsWorkingOverlay");
+  const title = document.getElementById("gmsWorkingTitle");
+  const message = document.getElementById("gmsWorkingMessage");
+
+  if (!overlay || !title || !message) return;
+
+  const originalFetch = window.fetch.bind(window);
+  let activeRequests = 0;
+
+  function getPath(input) {
+    try {
+      const raw = input instanceof Request ? input.url : String(input);
+      return new URL(raw, window.location.href).pathname;
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function isAnalysisRequest(path) {
+    return [
+      "/suggest",
+      "/analyze",
+      "/regression",
+      "/survival",
+      "/ungrouped",
+      "/sample-size/"
+    ].some(route => route.endsWith("/") ? path.includes(route) : path.endsWith(route));
+  }
+
+  function show(path) {
+    activeRequests++;
+
+    if (path.endsWith("/suggest")) {
+      title.textContent = "Reviewing your data";
+      message.textContent = "GmS Buddy is checking the data structure and considering suitable statistical tests.";
+    } else if (path.endsWith("/analyze") ||
+               path.endsWith("/regression") ||
+               path.endsWith("/survival") ||
+               path.endsWith("/ungrouped")) {
+      title.textContent = "Analysing your data";
+      message.textContent = "The statistical engine is processing your data and preparing the analysis response.";
+    } else {
+      title.textContent = "Calculating sample size";
+      message.textContent = "GmS Stat is calculating the required sample size using your selected assumptions.";
+    }
+
+    overlay.classList.add("gms-visible");
+    overlay.setAttribute("aria-hidden", "false");
+  }
+
+  function hide() {
+    activeRequests = Math.max(0, activeRequests - 1);
+
+    if (activeRequests === 0) {
+      overlay.classList.remove("gms-visible");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  window.fetch = async function (input, init) {
+    const path = getPath(input);
+    const tracked = isAnalysisRequest(path);
+
+    if (tracked) show(path);
+
+    try {
+      return await originalFetch(input, init);
+    } finally {
+      if (tracked) hide();
+    }
+  };
+})();
+</script>
+
+</body>
+</html>

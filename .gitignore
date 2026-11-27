@@ -1,0 +1,54 @@
+# Python environments and caches
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Databases and customer data
+*.db
+*.sqlite
+*.sqlite3
+*.csv
+*.xlsx
+*.xls
+*.parquet
+uploads/
+customer_data/
+data/private/
+
+# Generated charts and temporary files
+charts_output/
+generated_charts/
+*.png
+*.jpg
+*.jpeg
+*.tiff
+*.tmp
+*.log
+
+# Local backups and old snapshots
+*.bak
+*.before*
+backups/
+*.tar
+*.tar.gz
+
+# Build and deployment artifacts
+dist/
+build/
+*.spec
+.DS_Store
+Thumbs.db
