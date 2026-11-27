@@ -13,4 +13,3 @@ openpyxl
 joblib
 httpx
 pydantic
-boto3

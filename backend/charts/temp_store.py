@@ -1,9 +1,9 @@
 """
 Private temporary chart storage for GmS Stat Cloud.
 
-Charts are stored in a private Cloudflare R2 bucket.
+Charts are stored temporarily on the server filesystem.
 Access is controlled by signed tokens valid for 15 minutes.
-No datasets or analysis tables are uploaded.
+No datasets or analysis tables are stored.
 """
 
 import base64
@@ -13,6 +13,8 @@ import json
 import mimetypes
 import os
 import re
+import secrets
+import shutil
 import time
 import uuid
 from pathlib import Path
@@ -25,41 +27,22 @@ CHART_DIR.mkdir(parents=True, exist_ok=True)
 CHART_TTL_SECONDS = 15 * 60
 
 _ALLOWED_KEY = re.compile(
-    r"^charts/[0-9a-f]{32}\.(png|jpg|jpeg|tif|tiff|svg|pdf)$"
+    r"^[0-9a-f]{32}\.(png|jpg|jpeg|tif|tiff|svg|pdf)$"
 )
+
+_ALLOWED_EXTENSIONS = {
+    "png", "jpg", "jpeg", "tif", "tiff", "svg", "pdf"
+}
+
+# A configured secret is preferred. The fallback is process-local,
+# so links will become invalid if the server process restarts.
+_TOKEN_SECRET = os.environ.get(
+    "CHART_TOKEN_SECRET", ""
+).strip().encode("utf-8") or secrets.token_bytes(32)
 
 
 class ChartStorageError(RuntimeError):
     pass
-
-
-def _required_env(name):
-    value = os.environ.get(name, "").strip()
-    if not value:
-        raise ChartStorageError(
-            f"Required environment variable is missing: {name}"
-        )
-    return value
-
-
-def _get_s3_client():
-    import boto3
-
-    return boto3.client(
-        "s3",
-        endpoint_url=_required_env("R2_ENDPOINT_URL"),
-        aws_access_key_id=_required_env("R2_ACCESS_KEY_ID"),
-        aws_secret_access_key=_required_env("R2_SECRET_ACCESS_KEY"),
-        region_name="auto",
-    )
-
-
-def _bucket():
-    return _required_env("R2_BUCKET_NAME")
-
-
-def _secret():
-    return _required_env("CHART_TOKEN_SECRET").encode("utf-8")
 
 
 def _b64encode(data):
@@ -78,7 +61,7 @@ def _sign_payload(payload):
 
     encoded = _b64encode(raw)
     signature = hmac.new(
-        _secret(), encoded.encode("ascii"), hashlib.sha256
+        _TOKEN_SECRET, encoded.encode("ascii"), hashlib.sha256
     ).digest()
 
     return encoded + "." + _b64encode(signature)
@@ -92,7 +75,7 @@ def _verify_token(token):
         encoded, supplied_signature = token.split(".", 1)
 
         expected_signature = hmac.new(
-            _secret(), encoded.encode("ascii"), hashlib.sha256
+            _TOKEN_SECRET, encoded.encode("ascii"), hashlib.sha256
         ).digest()
 
         actual_signature = _b64decode(supplied_signature)
@@ -117,9 +100,27 @@ def _verify_token(token):
         return None
 
 
+def _cleanup_expired():
+    """Remove chart files older than the configured lifetime."""
+    cutoff = time.time() - CHART_TTL_SECONDS
+
+    try:
+        for path in CHART_DIR.iterdir():
+            if not path.is_file():
+                continue
+
+            try:
+                if path.stat().st_mtime < cutoff:
+                    path.unlink(missing_ok=True)
+            except OSError:
+                pass
+    except OSError:
+        pass
+
+
 def register_chart(path):
     """
-    Upload one generated chart to private R2 and return its signed URL.
+    Store one generated chart temporarily and return its signed URL.
     """
     path = Path(path)
 
@@ -128,36 +129,29 @@ def register_chart(path):
 
     suffix = path.suffix.lower().lstrip(".")
 
-    if suffix not in {"png", "jpg", "jpeg", "tif", "tiff", "svg", "pdf"}:
+    if suffix not in _ALLOWED_EXTENSIONS:
         raise ChartStorageError("Unsupported chart file format.")
 
-    key = f"charts/{uuid.uuid4().hex}.{suffix}"
-    content_type = (
-        mimetypes.guess_type(str(path))[0]
-        or "application/octet-stream"
-    )
+    _cleanup_expired()
+
+    key = f"{uuid.uuid4().hex}.{suffix}"
+    destination = CHART_DIR / key
 
     try:
-        client = _get_s3_client()
+        if path.resolve() != destination.resolve():
+            shutil.copyfile(path, destination)
 
-        with path.open("rb") as chart_file:
-            client.put_object(
-                Bucket=_bucket(),
-                Key=key,
-                Body=chart_file,
-                ContentType=content_type,
-                CacheControl="private, no-store, max-age=0",
-            )
+        os.utime(destination, None)
 
-    except Exception as exc:
+    except OSError as exc:
         raise ChartStorageError(
-            f"Chart could not be uploaded to private R2 storage: {exc}"
+            f"Chart could not be stored temporarily: {exc}"
         ) from exc
 
     finally:
-        # Local chart files are not retained after upload.
         try:
-            path.unlink(missing_ok=True)
+            if path.resolve() != destination.resolve():
+                path.unlink(missing_ok=True)
         except OSError:
             pass
 
@@ -171,7 +165,7 @@ def register_chart(path):
 
 def resolve_chart(token):
     """
-    Verify a signed token and retrieve the chart from private R2.
+    Verify a signed token and retrieve its temporary chart.
     Returns (chart_bytes, media_type), or None for invalid/expired links.
     """
     payload = _verify_token(token)
@@ -179,28 +173,24 @@ def resolve_chart(token):
     if payload is None:
         return None
 
+    _cleanup_expired()
+
+    chart_path = CHART_DIR / payload["key"]
+
     try:
-        response = _get_s3_client().get_object(
-            Bucket=_bucket(),
-            Key=payload["key"],
-        )
+        if not chart_path.is_file():
+            return None
 
-        body = response["Body"]
-
-        try:
-            chart_bytes = body.read()
-        finally:
-            body.close()
+        chart_bytes = chart_path.read_bytes()
 
         media_type = (
-            response.get("ContentType")
-            or mimetypes.guess_type(payload["key"])[0]
+            mimetypes.guess_type(str(chart_path))[0]
             or "application/octet-stream"
         )
 
         return chart_bytes, media_type
 
-    except Exception as exc:
+    except OSError as exc:
         raise ChartStorageError(
-            f"Chart retrieval from private R2 storage failed: {exc}"
+            f"Temporary chart could not be retrieved: {exc}"
         ) from exc
