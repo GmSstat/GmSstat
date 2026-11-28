@@ -10,7 +10,7 @@ from typing import Literal
 class StyleSpec(BaseModel):
     # Chart type — "auto" means trust the rule engine
     chart_type: Literal[
-        "auto", "column_scatter", "box", "paired_line", "grouped_bar", "violin", "simple_bar", "line", "obs_vs_exp", "kaplan_meier", "forest"
+        "auto", "column_scatter", "box", "paired_line", "grouped_bar", "violin", "simple_bar", "line", "obs_vs_exp", "kaplan_meier", "forest", "heatmap", "histogram"
     ] = "auto"
 
     # Error bars

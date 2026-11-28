@@ -508,6 +508,7 @@ table.grid td input:focus {
   <button data-tab="wizard">Design Wizard</button>
   <button data-tab="power">Sample Size</button>
   <button data-tab="lab">Lab Calculators</button>
+  <button data-tab="buddy">GmS Buddy</button>
   
 </nav>
 
@@ -531,7 +532,7 @@ table.grid td input:focus {
     <div id="inspectorPanel" class="card" style="display:none; grid-column: 1 / -1; margin-bottom: 20px; background: #f8fbff; border-color: var(--accent);">
       <h2 style="color:var(--accent);">🔍 GmS Buddy Data Inspector</h2>
       <div class="sub" id="inspectSummary">Analyzing your data...</div>
-      <div id="columnPreview" style="display:flex; gap:10px; overflow-x:auto; padding:10px 0; margin-bottom:15px;"></div>
+            <div id="columnPreview" style="display:flex; gap:10px; overflow-x:auto; padding:10px 0; margin-bottom:15px;"></div>
       <h3 style="font-size:14px; margin-bottom:8px;">What graph do you want to make?</h3>
       <div id="recommendationButtons" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
     </div>
@@ -555,12 +556,13 @@ table.grid td input:focus {
 
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
         <div style="font-size: 13px; font-weight: 700;">Data Grid</div>
-        <div style="display: flex; gap: 4px;">
+        <div style="display: flex; gap: 4px; flex-wrap:wrap;">
           <button class="secondary" id="addRowBtn">+ Row</button>
           <button class="secondary" id="addColBtn">+ Col</button>
           <button class="secondary" id="removeRowBtn">- Row</button>
           <button class="secondary" id="removeColBtn">- Col</button>
           <button class="secondary" id="clearBtn">Clear</button>
+          <button class="secondary" type="button" id="copyGridBtn">Copy Grid</button>
         </div>
       </div>
       
@@ -592,6 +594,9 @@ table.grid td input:focus {
         <button type="button" class="secondary scientific-symbol" data-symbol="∞">∞</button>
         <button type="button" class="secondary scientific-symbol" data-symbol="Ω">Ω</button>
         <button type="button" class="secondary scientific-symbol" data-symbol="%">%</button>
+        <span id="selectedScientificSymbol" style="font-size:12px;color:var(--muted);margin-left:6px;">Selected: none</span>
+        <button type="button" class="primary" id="insertScientificSymbolBtn" style="width:auto;">Insert</button>
+        <button type="button" class="secondary" id="copyScientificSymbolBtn">Copy symbol</button>
       </div>
 
       <div class="grid-wrap">
@@ -633,6 +638,7 @@ table.grid td input:focus {
               <option value="histogram">Histogram</option>
               <option value="paired_line">Paired before/after</option>
               <option value="forest">Forest Plot</option>
+              <option value="heatmap">Heatmap (numeric matrix)</option>
             </select>
           </div>
           <div><label>Error Bars</label>
@@ -656,7 +662,16 @@ table.grid td input:focus {
           </div>
         </div>
         
-        <button class="primary" id="generateGraphBtn" style="margin-top:16px; background:var(--accent-2); font-size:15px;">📈 Run & Plot Graph</button>
+                <div id="heatmapOptions" style="display:none;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;">
+          <div style="font-weight:700;font-size:12px;margin-bottom:8px;">Heatmap data selection</div>
+          <label for="heatmapLabelCol">Feature / row-label column (optional)</label>
+          <select id="heatmapLabelCol" style="width:100%;padding:7px;margin:4px 0 10px;border:1px solid var(--line);border-radius:6px;"></select>
+          <label for="heatmapNumericCols">Numeric sample / measurement columns</label>
+          <select id="heatmapNumericCols" multiple size="5" style="width:100%;padding:7px;margin-top:4px;border:1px solid var(--line);border-radius:6px;"></select>
+          <p style="font-size:11px;color:var(--muted);margin-top:6px;">All detected numeric columns are selected initially. Hold Ctrl (or Cmd) to change multiple selections. Missing values remain missing; categorical-only data cannot produce a numeric heatmap.</p>
+        </div>
+
+<button class="primary" id="generateGraphBtn" style="margin-top:16px; background:var(--accent-2); font-size:15px;">📈 Run & Plot Graph</button>
       </div>
     </div>
 
@@ -1348,6 +1363,79 @@ table.grid td input:focus {
   </div>
 </section>
 
+
+<section class="panel" id="panel-buddy">
+  <div class="card">
+    <h2>GmS Buddy — Dataset understanding</h2>
+    <p class="sub">
+      Upload a research dataset to inspect its structure, identify possible
+      variable types and review an experimental task-family suggestion.
+      This section is separate from Analyze &amp; Graph.
+    </p>
+    <label for="buddyFile"><b>Upload CSV or Excel dataset</b></label>
+    <input id="buddyFile" type="file"
+      accept=".csv,.tsv,.txt,.xlsx,.xls,.xlsm"
+      style="display:block;width:100%;margin:12px 0;">
+    <div id="buddyStatus" class="hint" aria-live="polite">
+      No dataset inspected yet.
+    </div>
+  </div>
+
+  <div id="buddyResults" style="display:none;">
+    <div class="card">
+      <h3>Dataset overview</h3>
+      <div id="buddyOverview"></div>
+      <div id="buddyWarnings"></div>
+      <h3 style="margin-top:18px;">Column profile</h3>
+      <div class="grid-wrap">
+        <table class="grid" id="buddyColumnTable">
+          <thead><tr>
+            <th>Column</th><th>Detected type</th><th>Missing</th>
+            <th>Unique values</th><th>Observed details</th>
+          </tr></thead>
+          <tbody id="buddyColumnRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Experimental task-family suggestion</h3>
+      <div id="buddyTaskSuggestion"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button type="button" class="secondary" id="buddyAccept">This suggestion may fit</button>
+        <button type="button" class="secondary" id="buddyReject">This suggestion does not fit</button>
+      </div>
+      <p id="buddyFeedback" class="hint" aria-live="polite">
+        Feedback is only reflected in this page; it is not saved or used for training.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Confirm your research variables and study design</h3>
+      <p class="sub">
+        These are researcher-provided choices. Detected column types are
+        suggestions, not proof of a variable's scientific meaning.
+      </p>
+      <div id="buddyRoleControls"></div>
+      <button type="button" class="primary" id="buddyConfirmRoles">
+        Confirm my variable roles and design
+      </button>
+      <div id="buddyRoleConfirmation" class="hint" aria-live="polite"></div>
+    </div>
+
+    <div class="card">
+      <h3>Important workflow boundary</h3>
+      <p class="sub">
+        This version profiles the dataset and records your role selections
+        on this page only. It does not select or run a statistical test,
+        modify the uploaded data, or transfer data into Analyze &amp; Graph.
+        A safe transfer needs an explicit, validated mapping of the source
+        columns to the destination table structure.
+      </p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <script>
@@ -1360,51 +1448,111 @@ let gridRowsCount = 8;
 let gridData = [];
 let gridPage = 0;
 let lastActiveGridCell = null;
+let lastActiveGridHeader = null;
+let lastGridFocusTarget = null;
+let selectedScientificSymbol = "";
 
-function insertScientificSymbol(symbol) {
-  let input = lastActiveGridCell;
+async function copyTextToClipboard(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (_) {}
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  let copied = false;
+  try { copied = document.execCommand("copy"); } catch (_) {}
+  area.remove();
+  return copied;
+}
 
-  if (!input || !input.isConnected || !input.classList.contains("g-cell")) {
-    input = document.querySelector("#gridBody .g-cell");
+function insertScientificSymbol() {
+  if (!selectedScientificSymbol) {
+    $("status").textContent = "Select a scientific symbol first.";
+    return;
   }
 
-  if (!input) return;
-
-  const row = Number(input.dataset.row);
-  const col = Number(input.dataset.col);
-
-  const start = Number.isInteger(input.selectionStart)
-    ? input.selectionStart : input.value.length;
-  const end = Number.isInteger(input.selectionEnd)
-    ? input.selectionEnd : start;
-
-  input.value =
-    input.value.slice(0, start) +
-    symbol +
-    input.value.slice(end);
-
-  const caret = start + symbol.length;
-
-  input.focus();
-
-  if (typeof input.setSelectionRange === "function") {
-    input.setSelectionRange(caret, caret);
+  let target = null;
+  if (lastGridFocusTarget === "cell" &&
+      lastActiveGridCell && lastActiveGridCell.isConnected) {
+    target = lastActiveGridCell;
+  } else if (lastGridFocusTarget === "header" &&
+             lastActiveGridHeader && lastActiveGridHeader.isConnected) {
+    target = lastActiveGridHeader;
+  } else {
+    target = document.querySelector("#gridHead input");
+    lastActiveGridHeader = target;
+    lastGridFocusTarget = "header";
   }
 
-  if (Number.isInteger(row) && Number.isInteger(col) && gridData[row]) {
-    gridData[row][col] = input.value;
+  if (!target) return;
+  const start = Number.isInteger(target.selectionStart)
+    ? target.selectionStart : target.value.length;
+  const end = Number.isInteger(target.selectionEnd)
+    ? target.selectionEnd : start;
+  target.value = target.value.slice(0, start) +
+    selectedScientificSymbol + target.value.slice(end);
+  const caret = start + selectedScientificSymbol.length;
+  target.focus();
+  if (typeof target.setSelectionRange === "function") {
+    target.setSelectionRange(caret, caret);
   }
 
-  lastActiveGridCell = input;
+  if (target.classList.contains("g-cell")) {
+    const row = Number(target.dataset.row);
+    const col = Number(target.dataset.col);
+    if (Number.isInteger(row) && Number.isInteger(col) && gridData[row]) {
+      gridData[row][col] = target.value;
+    }
+    lastActiveGridCell = target;
+    lastGridFocusTarget = "cell";
+  } else {
+    const col = Array.from(target.closest("tr").querySelectorAll("th input")).indexOf(target);
+    if (col >= 0) gridCols[col] = target.value;
+    lastActiveGridHeader = target;
+    lastGridFocusTarget = "header";
+  }
 }
 
 document.querySelectorAll("#scientificSymbolToolbar .scientific-symbol")
   .forEach(button => {
     button.addEventListener("mousedown", event => event.preventDefault());
     button.addEventListener("click", () => {
-      insertScientificSymbol(button.dataset.symbol || button.textContent);
+      selectedScientificSymbol = button.dataset.symbol || button.textContent;
+      $("selectedScientificSymbol").textContent =
+        "Selected: " + selectedScientificSymbol;
+      document.querySelectorAll("#scientificSymbolToolbar .scientific-symbol")
+        .forEach(item => item.setAttribute("aria-pressed", item === button ? "true" : "false"));
     });
   });
+
+$("insertScientificSymbolBtn")?.addEventListener("mousedown", e => e.preventDefault());
+$("insertScientificSymbolBtn")?.addEventListener("click", insertScientificSymbol);
+$("copyScientificSymbolBtn")?.addEventListener("mousedown", e => e.preventDefault());
+$("copyScientificSymbolBtn")?.addEventListener("click", async () => {
+  if (!selectedScientificSymbol) {
+    $("status").textContent = "Select a scientific symbol first.";
+    return;
+  }
+  const ok = await copyTextToClipboard(selectedScientificSymbol);
+  $("status").textContent = ok ? "Scientific symbol copied." : "Could not access the clipboard.";
+});
+
+$("copyGridBtn")?.addEventListener("click", async () => {
+  const rows = [gridCols.map(v => String(v ?? ""))];
+  gridData.forEach(row => {
+    const values = gridCols.map((_, c) => String(row[c] ?? ""));
+    if (values.some(v => v !== "")) rows.push(values);
+  });
+  const tsv = rows.map(row => row.join("\\t")).join("\\n");
+  const ok = await copyTextToClipboard(tsv);
+  $("status").textContent = ok ? "Grid copied as tab-delimited data." : "Could not access the clipboard.";
+});
 
 const GRID_PAGE_SIZE = 50;
 const GRID_MAX_ROWS = 1000;
@@ -1463,7 +1611,6 @@ function ensureGridSize() {
 window.selectTableType = function(type) {
   state.type = type;
   state.file = null;
-
   $("welcomeScreen").style.display = "none";
   $("dataScreen").style.display = "grid";
 
@@ -1537,6 +1684,14 @@ function buildGrid() {
     input.style.cssText =
       "width:100%;min-width:75px;border:0;padding:6px;" +
       "font-weight:700;background:transparent;outline:none;";
+    input.addEventListener("focus", () => {
+      lastActiveGridHeader = input;
+      lastGridFocusTarget = "header";
+    });
+    input.addEventListener("click", () => {
+      lastActiveGridHeader = input;
+      lastGridFocusTarget = "header";
+    });
     input.addEventListener("input", () => gridCols[c] = input.value);
     th.appendChild(input);
     headerRow.appendChild(th);
@@ -1562,8 +1717,14 @@ function buildGrid() {
       input.dataset.row = r;
       input.dataset.col = c;
       input.value = gridData[r][c] ?? "";
-      input.addEventListener("focus", () => lastActiveGridCell = input);
-      input.addEventListener("click", () => lastActiveGridCell = input);
+      input.addEventListener("focus", () => {
+        lastActiveGridCell = input;
+        lastGridFocusTarget = "cell";
+      });
+      input.addEventListener("click", () => {
+        lastActiveGridCell = input;
+        lastGridFocusTarget = "cell";
+      });
       input.addEventListener("input", () => gridData[r][c] = input.value);
       td.appendChild(input);
       tr.appendChild(td);
@@ -1928,6 +2089,8 @@ function buildRawGridFile() {
   );
 }
 
+
+
 function buildCSV() {
   ensureGridSize();
 
@@ -2039,19 +2202,88 @@ $("runBtn").onclick = async () => {
   }
 };
 
+function refreshHeatmapControls() {
+  const labelSelect = $("heatmapLabelCol");
+  const numericSelect = $("heatmapNumericCols");
+  if (!labelSelect || !numericSelect) return;
+
+  const numericColumns = [];
+  const labelColumns = [];
+  gridCols.forEach((rawName, col) => {
+    const name = String(rawName ?? "").trim() || `Column ${col + 1}`;
+    const values = gridData.map(row => String(row[col] ?? "").trim()).filter(v => v !== "");
+    const numericCount = values.filter(v => Number.isFinite(Number(v))).length;
+    if (values.length && numericCount / values.length >= 0.8) {
+      numericColumns.push({name, col});
+    } else {
+      labelColumns.push({name, col});
+    }
+  });
+
+  const previousLabel = labelSelect.value;
+  labelSelect.replaceChildren();
+  const rowOption = document.createElement("option");
+  rowOption.value = "";
+  rowOption.textContent = "Use row numbers";
+  labelSelect.appendChild(rowOption);
+  labelColumns.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.name;
+    option.textContent = item.name;
+    labelSelect.appendChild(option);
+  });
+  if (labelColumns.some(item => item.name === previousLabel)) {
+    labelSelect.value = previousLabel;
+  } else if (labelColumns.length) {
+    labelSelect.value = labelColumns[0].name;
+  }
+
+  const previousNumeric = new Set(Array.from(numericSelect.selectedOptions || []).map(o => o.value));
+  numericSelect.replaceChildren();
+  numericColumns.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.name;
+    option.textContent = item.name;
+    option.selected = previousNumeric.size ? previousNumeric.has(item.name) : true;
+    numericSelect.appendChild(option);
+  });
+}
+
+$("o_chart")?.addEventListener("change", () => {
+  const show = $("o_chart").value === "heatmap";
+  $("heatmapOptions").style.display = show ? "block" : "none";
+  if (show) refreshHeatmapControls();
+});
+
 $("generateGraphBtn").onclick = async () => {
   $("generateGraphBtn").disabled = true;
-  $("status").textContent = "Running test…";
+  $("status").textContent = $("o_chart").value === "heatmap"
+    ? "Rendering heatmap without running a statistical test…"
+    : "Running test…";
   $("err").style.display = "none";
 
-  const fileToSend = buildCSV();
+  const chartType = $("o_chart").value;
+  const isHeatmap = chartType === "heatmap";
+  const isForest = chartType === "forest";
+  const isHistogram = chartType === "histogram";
+  if (isHeatmap) refreshHeatmapControls();
+
+  const fileToSend = (isHeatmap || isForest)
+    ? buildRawGridFile()
+    : buildCSV();
   if (!fileToSend) { $("generateGraphBtn").disabled = false; return; }
 
   const form = new FormData();
   form.append("file", fileToSend);
 
   let endpoint = "/analyze";
-  if (state.type === "xy") {
+  if (isHeatmap) {
+    endpoint = "/heatmap";
+    form.append("label_col", $("heatmapLabelCol").value || "");
+    const selectedNumeric = Array.from($("heatmapNumericCols").selectedOptions)
+      .map(option => option.value);
+    form.append("numeric_cols", JSON.stringify(selectedNumeric));
+  } else if (state.type === "xy") {
     endpoint = "/regression";
     form.append("y_col", "Y");
     form.append("x_cols", "X");
@@ -2064,7 +2296,10 @@ $("generateGraphBtn").onclick = async () => {
   } else if (state.type === "ungrouped") {
     endpoint = "/ungrouped";
     form.append("value_col", "Value");
-  } else if ($("o_chart").value === "forest") {
+  } else if (isHistogram) {
+    endpoint = "/ungrouped";
+    form.append("value_col", "value");
+  } else if (isForest) {
     form.append("outcome_col", "Effect");
     form.append("group_col", "Label");
     form.append("data_type", "continuous");
@@ -2106,11 +2341,11 @@ $("generateGraphBtn").onclick = async () => {
     }
     const p = data.result?.p_value ?? data.p_value;
     const sig = significanceLabel(p);
-    $("pValue").innerHTML = p != null 
-      ? `${p < 0.0001 ? "< 0.0001" : p.toExponential(2)} <span style="font-size:18px;color:${sig.color};margin-left:8px;">${sig.stars}</span>` 
-      : "—";
+    $("pValue").innerHTML = isHeatmap ? "Not applicable" : (p != null
+      ? `${p < 0.0001 ? "< 0.0001" : p.toExponential(2)} <span style="font-size:18px;color:${sig.color};margin-left:8px;">${sig.stars}</span>`
+      : "—");
     const eff = data.result?.effect_size ?? data.effect_size;
-    $("effectSize").textContent = eff != null ? Number(eff).toFixed(3) : "—";
+    $("effectSize").textContent = isHeatmap ? "—" : (eff != null ? Number(eff).toFixed(3) : "—");
     $("sampleSize").textContent = data.n || data.result?.n || "—";
 
     if (data.chart_url) {
@@ -3153,6 +3388,7 @@ if ($("wiz_sample_btn")) {
 })();
 
 
+
 async function runInspector(file) {
   const form = new FormData();
   form.append("file", file);
@@ -3206,6 +3442,282 @@ async function runInspector(file) {
   }
 }
 </script>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const fileInput = byId("buddyFile");
+  if (!fileInput) return;
+
+  let latestProfile = null;
+  let latestTask = null;
+  let feedbackChoice = null;
+  let roleSelections = {};
+
+  const setText = (node, value) => {
+    node.textContent = value == null ? "" : String(value);
+  };
+
+  function addOption(select, value, label) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    select.appendChild(option);
+  }
+
+  function makeSelect(role, labelText, columns, allowedTypes, emptyText) {
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "margin:12px 0;max-width:620px;";
+    const label = document.createElement("label");
+    label.textContent = labelText;
+    label.style.cssText = "display:block;font-weight:700;margin-bottom:5px;";
+    const select = document.createElement("select");
+    select.dataset.role = role;
+    select.style.cssText =
+      "width:100%;padding:9px;border:1px solid var(--line);border-radius:7px;";
+    addOption(select, "", emptyText);
+    columns.filter(col => allowedTypes.includes(col.type)).forEach(col => {
+      addOption(select, col.name, `${col.name} (${col.type})`);
+    });
+    select.addEventListener("change", () => {
+      roleSelections[role] = select.value;
+      byId("buddyRoleConfirmation").textContent =
+        "Selections changed. Confirm them again when ready.";
+    });
+    wrap.append(label, select);
+    return wrap;
+  }
+
+  function renderRoles(profile) {
+    const target = byId("buddyRoleControls");
+    target.replaceChildren();
+    roleSelections = {
+      outcome: "", group: "", subject: "", time: "", design: ""
+    };
+    const columns = Array.isArray(profile.columns) ? profile.columns : [];
+
+    target.append(
+      makeSelect("outcome", "Outcome / measurement variable", columns,
+        ["numeric", "binary", "categorical", "ordinal"],
+        "Choose the outcome variable"),
+      makeSelect("group", "Group / treatment variable (if applicable)", columns,
+        ["categorical", "binary", "ordinal"],
+        "No group variable / not applicable"),
+      makeSelect("subject", "Subject / sample identifier (if applicable)", columns,
+        ["identifier"],
+        "No subject identifier selected"),
+      makeSelect("time", "Time / visit variable (if applicable)", columns,
+        ["date", "numeric"],
+        "No time variable selected")
+    );
+
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "margin:12px 0;max-width:620px;";
+    const label = document.createElement("label");
+    label.textContent = "Study design";
+    label.style.cssText = "display:block;font-weight:700;margin-bottom:5px;";
+    const design = document.createElement("select");
+    design.dataset.role = "design";
+    design.style.cssText =
+      "width:100%;padding:9px;border:1px solid var(--line);border-radius:7px;";
+    addOption(design, "", "Please confirm your study design");
+    [
+      ["independent", "Independent groups"],
+      ["paired", "Paired observations"],
+      ["repeated", "Repeated measurements on the same subjects"],
+      ["one_sample", "One-sample study"],
+      ["descriptive", "Descriptive / no group comparison"],
+      ["other", "Other / need guidance"]
+    ].forEach(([value, labelText]) => addOption(design, value, labelText));
+    design.addEventListener("change", () => {
+      roleSelections.design = design.value;
+      byId("buddyRoleConfirmation").textContent =
+        "Selections changed. Confirm them again when ready.";
+    });
+    wrap.append(label, design);
+    target.appendChild(wrap);
+
+    const note = document.createElement("p");
+    note.className = "hint";
+    note.textContent =
+      "For paired or repeated designs, verify that observations are correctly " +
+      "matched to the same subjects. A column name or repeated ID pattern " +
+      "cannot establish the study design by itself.";
+    target.appendChild(note);
+  }
+
+  function renderTask(task) {
+    const target = byId("buddyTaskSuggestion");
+    target.replaceChildren();
+    if (!task) {
+      setText(target, "No task-family suggestion was returned.");
+      return;
+    }
+    const heading = document.createElement("b");
+    heading.textContent = task.available
+      ? `Suggested task family: ${String(task.predicted_task_family || "No clear suggestion").replaceAll("_", " ")}`
+      : "Experimental task suggestion unavailable";
+    const message = document.createElement("p");
+    message.textContent = task.message || "No additional explanation supplied.";
+    const disclaimer = document.createElement("p");
+    disclaimer.className = "hint";
+    disclaimer.textContent =
+      "Experimental research preview only. The model was trained on synthetic " +
+      "scenarios and has not been validated on real research datasets. Its scores " +
+      "are not calibrated confidence estimates. It cannot establish researcher " +
+      "intent or select a statistical test.";
+    target.append(heading, message, disclaimer);
+
+    if (Array.isArray(task.alternatives) && task.alternatives.length) {
+      const title = document.createElement("b");
+      title.textContent = "Other model suggestions";
+      const list = document.createElement("ul");
+      task.alternatives.forEach(item => {
+        const li = document.createElement("li");
+        const score = Number(item.score);
+        li.textContent =
+          `${String(item.task_family || "Alternative").replaceAll("_", " ")} — ` +
+          (Number.isFinite(score) ? score.toFixed(3) : "score unavailable");
+        list.appendChild(li);
+      });
+      target.append(title, list);
+    }
+  }
+
+  function renderProfile(data) {
+    const profile = data.profile;
+    latestProfile = profile;
+    latestTask = data.task_intelligence || null;
+    feedbackChoice = null;
+
+    byId("buddyResults").style.display = "block";
+    byId("buddyOverview").replaceChildren();
+    byId("buddyWarnings").replaceChildren();
+    byId("buddyColumnRows").replaceChildren();
+
+    const groups = profile.column_groups || {};
+    const summary = document.createElement("p");
+    summary.textContent =
+      `${profile.rows} rows · ${profile.column_count} columns · ` +
+      `Numeric: ${(groups.numeric || []).length} · ` +
+      `Categorical: ${(groups.categorical || []).length} · ` +
+      `Binary: ${(groups.binary || []).length} · ` +
+      `Identifiers: ${(groups.identifier || []).length} · ` +
+      `Date/time: ${(groups.date || []).length}`;
+    byId("buddyOverview").appendChild(summary);
+
+    (profile.warnings || []).forEach(warning => {
+      const p = document.createElement("p");
+      p.textContent = "Check: " + warning;
+      p.style.cssText = "color:#9b5a19;font-size:12px;";
+      byId("buddyWarnings").appendChild(p);
+    });
+
+    (profile.columns || []).forEach(col => {
+      const tr = document.createElement("tr");
+      const details = col.type === "numeric"
+        ? `Min ${col.min}; max ${col.max}; mean ${col.mean}`
+        : Array.isArray(col.levels)
+          ? "Levels: " + col.levels.join(", ")
+          : (col.warning || "—");
+      [col.name, col.type, `${col.missing} (${col.missing_percent}%)`,
+       col.unique, details].forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value == null ? "—" : String(value);
+        tr.appendChild(td);
+      });
+      byId("buddyColumnRows").appendChild(tr);
+    });
+
+    if (Array.isArray(profile.repeated_observation_candidates)) {
+      profile.repeated_observation_candidates.forEach(candidate => {
+        const p = document.createElement("p");
+        p.textContent =
+          `Possible repeated observations for ${candidate.identifier}: ` +
+          `${candidate.unique_subjects} unique IDs; ` +
+          `${candidate.repeated_subjects} IDs have repeated rows. Verify manually.`;
+        byId("buddyWarnings").appendChild(p);
+      });
+    }
+
+    renderTask(latestTask);
+    renderRoles(profile);
+    byId("buddyFeedback").textContent =
+      "Feedback is only reflected in this page; it is not saved or used for training.";
+    byId("buddyRoleConfirmation").textContent = "";
+  }
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+
+    byId("buddyStatus").textContent = "Inspecting dataset…";
+    byId("buddyResults").style.display = "none";
+
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const response = await fetch("/buddy/inspect", {
+        method: "POST",
+        body: form
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.detail || "Dataset inspection failed.");
+      }
+      renderProfile(data);
+      byId("buddyStatus").textContent =
+        `Inspected ${data.filename || file.name}. Upload processed in memory; not stored or used for training.`;
+    } catch (error) {
+      byId("buddyStatus").textContent = "Inspection failed: " + error.message;
+    } finally {
+      fileInput.value = "";
+    }
+  });
+
+  byId("buddyAccept").addEventListener("click", () => {
+    feedbackChoice = "accepted";
+    byId("buddyFeedback").textContent =
+      "You marked this suggestion as potentially suitable. This feedback remains in this page only.";
+  });
+  byId("buddyReject").addEventListener("click", () => {
+    feedbackChoice = "rejected";
+    byId("buddyFeedback").textContent =
+      "You marked this suggestion as unsuitable. This feedback remains in this page only.";
+  });
+
+  byId("buddyConfirmRoles").addEventListener("click", () => {
+    const controls = byId("buddyRoleControls").querySelectorAll("select[data-role]");
+    controls.forEach(select => {
+      roleSelections[select.dataset.role] = select.value;
+    });
+
+    if (!roleSelections.outcome) {
+      byId("buddyRoleConfirmation").textContent =
+        "Please select an outcome variable before confirming.";
+      return;
+    }
+    if (!roleSelections.design) {
+      byId("buddyRoleConfirmation").textContent =
+        "Please confirm the study design, or select Other / need guidance.";
+      return;
+    }
+
+    const summary = [
+      `Outcome: ${roleSelections.outcome}`,
+      `Group: ${roleSelections.group || "not specified"}`,
+      `Subject ID: ${roleSelections.subject || "not specified"}`,
+      `Time: ${roleSelections.time || "not specified"}`,
+      `Design: ${roleSelections.design}`
+    ];
+    byId("buddyRoleConfirmation").textContent =
+      "Your selections are confirmed on this page only: " + summary.join(" | ") +
+      ". No test has been selected or run.";
+  });
+})();
+</script>
+
+
 
 <button id="helpBtn" style="position:fixed; bottom:24px; right:24px; width:52px; height:52px; border-radius:50%; border:0; background:var(--accent); color:#fff; font-size:24px; font-weight:700; cursor:pointer; box-shadow:0 4px 12px rgba(47,111,237,0.3); z-index:1000;" title="Help">?</button>
 
@@ -3275,6 +3787,7 @@ async function runInspector(file) {
       "/regression",
       "/survival",
       "/ungrouped",
+      "/heatmap",
       "/sample-size/"
     ].some(route => route.endsWith("/") ? path.includes(route) : path.endsWith(route));
   }
@@ -3288,9 +3801,12 @@ async function runInspector(file) {
     } else if (path.endsWith("/analyze") ||
                path.endsWith("/regression") ||
                path.endsWith("/survival") ||
-               path.endsWith("/ungrouped")) {
+               path.endsWith("/ungrouped") ||
+               path.endsWith("/heatmap")) {
       title.textContent = "Analysing your data";
-      message.textContent = "The statistical engine is processing your data and preparing the analysis response.";
+      message.textContent = path.endsWith("/heatmap")
+        ? "GmS Stat is rendering your selected numeric matrix. No statistical test is being run."
+        : "The statistical engine is processing your data and preparing the analysis response.";
     } else {
       title.textContent = "Calculating sample size";
       message.textContent = "GmS Stat is calculating the required sample size using your selected assumptions.";

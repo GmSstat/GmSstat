@@ -1,56 +1,40 @@
-"""
-Forest plot for odds ratios, hazard ratios, or regression coefficients.
-Each row = one comparison; dot = point estimate; horizontal bar = 95% CI;
-dashed vertical line = null value (OR=1 or β=0).
-"""
-
+"""Forest plot with complete confidence intervals and adaptive export."""
 import numpy as np
 import matplotlib.pyplot as plt
-from charts.style import GMS_COLORS, GMS_GRAY, LINE_WEIGHT
-from charts.palettes import get_color, DEFAULT_PALETTE
+from charts.style import GMS_GRAY, LINE_WEIGHT
+from charts.palettes import get_color
 
 
-def plot_forest(
-    labels,              # list[str] — one per row
-    effects,             # list[float] — point estimates
-    ci_low,              # list[float] — lower CI
-    ci_high,             # list[float] — upper CI
-    null_value=1.0,      # 1 for OR/HR, 0 for β
-    log_scale=True,      # True for OR/HR, False for coefficients
-    xlabel="Odds ratio",
-    title="",
-    save_path="forest.png", palette: str = "gms",
-):
-    n = len(labels)
-    y_pos = np.arange(n)[::-1]  # top row first
-
-    fig, ax = plt.subplots(figsize=(5.5, max(2.5, 0.45 * n + 1)))
-
-    for i, (lab, eff, lo, hi) in enumerate(zip(labels, effects, ci_low, ci_high)):
-        y = y_pos[i]
-        ax.plot([lo, hi], [y, y], color="black", linewidth=LINE_WEIGHT, zorder=2)
-        ax.plot([lo, lo], [y - 0.1, y + 0.1], color="black", linewidth=LINE_WEIGHT)
-        ax.plot([hi, hi], [y - 0.1, y + 0.1], color="black", linewidth=LINE_WEIGHT)
-        marker_size = 60
-        color=get_color(palette, 0) if (lo > null_value or hi < null_value) else get_color("gray", i) if palette != "gray" else "#94a3b8"
-        ax.scatter([eff], [y], s=marker_size, color=color,
-                   edgecolor="black", linewidth=0.8, zorder=3)
-
-    ax.axvline(null_value, color=GMS_GRAY, linestyle="--", linewidth=1)
-
-    ax.set_yticks(y_pos)
-    ax.set_yticklabels(labels)
-    ax.set_xlabel(xlabel)
-    if title:
-        ax.set_title(title, fontsize=11)
-
-    if log_scale:
-        ax.set_xscale("log")
-
-    ax.set_ylim(-0.5, n - 0.5)
-    ax.grid(axis="x", linestyle=":", color="#e2e8f0", linewidth=0.6)
-
-    plt.tight_layout()
-    plt.savefig(save_path)
+def plot_forest(labels,effects,ci_low,ci_high,null_value=1.0,
+                log_scale=True,xlabel="Effect size",title="",
+                save_path="forest.png",palette="gms",dpi=300,fmt="png"):
+    arrays=[np.asarray(v,dtype=float) for v in (effects,ci_low,ci_high)]
+    if not labels or any(len(a)!=len(labels) for a in arrays):
+        raise ValueError("Forest plot labels and estimate/CI arrays must have equal non-zero lengths.")
+    effects,ci_low,ci_high=arrays
+    if not np.isfinite(np.column_stack(arrays)).all():
+        raise ValueError("Forest plot estimates and confidence intervals must be finite.")
+    if np.any(ci_low>ci_high):
+        raise ValueError("Every lower confidence limit must be <= its upper limit.")
+    if log_scale and (np.any(ci_low<=0) or np.any(effects<=0)):
+        raise ValueError("Log-scale forest plots require positive estimates and confidence limits.")
+    n=len(labels); y=np.arange(n)[::-1]
+    fig,ax=plt.subplots(figsize=(8,max(3,.42*n+1.5)))
+    for i,(effect,lo,hi) in enumerate(zip(effects,ci_low,ci_high)):
+        yy=y[i]
+        ax.plot([lo,hi],[yy,yy],color="black",linewidth=LINE_WEIGHT,zorder=2)
+        ax.plot([lo,lo],[yy-.11,yy+.11],color="black",linewidth=LINE_WEIGHT)
+        ax.plot([hi,hi],[yy-.11,yy+.11],color="black",linewidth=LINE_WEIGHT)
+        ax.scatter([effect],[yy],s=55,color=get_color(palette,i),
+                   edgecolor="black",linewidth=.7,zorder=3)
+    ax.axvline(null_value,color=GMS_GRAY,linestyle="--",linewidth=1)
+    ax.set_yticks(y); ax.set_yticklabels([str(v) for v in labels],fontsize=8)
+    ax.set_xlabel(xlabel or "Effect size")
+    if title: ax.set_title(title,fontsize=11,pad=12)
+    if log_scale: ax.set_xscale("log")
+    ax.set_ylim(-.6,n-.4)
+    ax.grid(axis="x",linestyle=":",color="#e2e8f0",linewidth=.6)
+    fig.tight_layout()
+    fig.savefig(save_path,dpi=dpi,format=fmt,bbox_inches="tight",pad_inches=.2)
     plt.close(fig)
     return save_path

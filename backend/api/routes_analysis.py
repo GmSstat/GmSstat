@@ -179,6 +179,7 @@ async def inspect_data(file: UploadFile = File(...)):
         raise HTTPException(400, str(e))
 
 
+
 # ══════════════════════════════════════════════════════════════
 # /suggest — GmS Buddy
 # ══════════════════════════════════════════════════════════════

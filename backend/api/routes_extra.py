@@ -246,3 +246,85 @@ async def ungrouped(
 
     except Exception as e:
         raise HTTPException(400, f"Ungrouped analysis failed: {e}")
+
+
+@router.post("/heatmap")
+async def heatmap(
+    file: UploadFile = File(...),
+    label_col: str = Form(""),
+    numeric_cols: str = Form(""),
+    style_json: str = Form("")
+):
+    """Render a numeric matrix only; this endpoint does not run a statistical test."""
+    df = read_uploaded(file)
+    style = load_style(style_json)
+
+    try:
+        selected = json.loads(numeric_cols) if numeric_cols else []
+    except Exception:
+        raise HTTPException(400, "numeric_cols must be a JSON array of column names.")
+    if not isinstance(selected, list) or any(not isinstance(c, str) for c in selected):
+        raise HTTPException(400, "numeric_cols must be a JSON array of column names.")
+
+    if label_col and label_col not in df.columns:
+        raise HTTPException(400, f"Label column '{label_col}' was not found.")
+    missing = [c for c in selected if c not in df.columns]
+    if missing:
+        raise HTTPException(400, f"Selected numeric columns were not found: {missing}")
+
+    if numeric_cols and not selected:
+        raise HTTPException(400, "Select at least one numeric sample / measurement column.")
+    if not numeric_cols:
+        candidates = [c for c in df.columns if c != label_col]
+        selected = [
+            c for c in candidates
+            if pd.to_numeric(df[c], errors="coerce").notna().any()
+        ]
+    if label_col in selected:
+        selected.remove(label_col)
+    if not selected:
+        raise HTTPException(400, "Heatmap requires at least one numeric data column. Categorical-only data cannot be plotted as a numeric heatmap.")
+
+    numeric = df[selected].apply(pd.to_numeric, errors="coerce")
+    numeric = numeric.dropna(axis=1, how="all").dropna(axis=0, how="all")
+    if numeric.empty or not numeric.notna().any().any():
+        raise HTTPException(400, "No valid numeric matrix values were found in the selected columns.")
+
+    if label_col:
+        labels = df.loc[numeric.index, label_col].fillna("").astype(str).tolist()
+        labels = [v if v.strip() else f"Row {i+1}" for i, v in enumerate(labels)]
+    else:
+        labels = [f"Row {i+1}" for i in range(len(numeric))]
+
+    path = save_name(style)
+    try:
+        from charts.plot_heatmap import plot_heatmap
+        plot_heatmap(
+            matrix=numeric.to_numpy(dtype=float),
+            row_labels=labels,
+            col_labels=[str(c) for c in numeric.columns],
+            xlabel=style.xlabel or "Samples / measurements",
+            ylabel=style.ylabel or (label_col or "Features"),
+            title=style.title or "Numeric Heatmap",
+            save_path=str(path),
+            palette=style.palette,
+            dpi=style.dpi,
+            file_format=style.fmt
+        )
+        return {
+            "test_label": "Heatmap visualization",
+            "recommendation": {
+                "label": "Heatmap visualization",
+                "reason": "A heatmap was generated from the selected numeric columns. Missing values were left unfilled."
+            },
+            "result": {"p_value": None, "effect_size": None,
+                       "rows": int(numeric.shape[0]), "columns": int(numeric.shape[1])},
+            "p_value": None,
+            "effect_size": None,
+            "n": int(numeric.shape[0]),
+            "chart_url": chart_url(path)
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(400, f"Heatmap generation failed: {e}")

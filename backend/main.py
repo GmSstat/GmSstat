@@ -19,6 +19,7 @@ from api.routes_sample_size import router as sample_size_router
 from api.routes_interpret import router as interpret_router
 from api.routes_extra import router as extra_router
 from api.routes_literature import router as literature_router
+from api.routes_buddy import router as buddy_router
 
 from charts.temp_store import resolve_chart, ChartStorageError
 
@@ -106,6 +107,7 @@ app.include_router(sample_size_router)
 app.include_router(interpret_router)
 app.include_router(extra_router)
 app.include_router(literature_router)
+app.include_router(buddy_router)
 
 FRONTEND_DIR = BACKEND_DIR.parent / "frontend"
 
