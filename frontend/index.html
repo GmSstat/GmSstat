@@ -495,6 +495,236 @@ table.grid td input:focus {
 }
 
 </style>
+
+<style id="gms-sample-size-redesign">
+/* GmS Stat Sample Size redesign: scoped to Sample Size only */
+#panel-power {
+  padding: 22px 14px 45px !important;
+  background: var(--bg);
+}
+
+#panel-power > div {
+  max-width: 1280px !important;
+}
+
+#panel-power .card {
+  border: 1px solid var(--line) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 5px 22px rgba(15, 23, 42, .045) !important;
+  padding: 22px !important;
+  background: var(--card) !important;
+}
+
+#panel-power h2 {
+  font-size: 21px !important;
+  line-height: 1.35 !important;
+  letter-spacing: -.35px;
+  margin-bottom: 8px !important;
+}
+
+#panel-power h3 {
+  font-size: 16px !important;
+  line-height: 1.4;
+}
+
+#panel-power p.sub,
+#panel-power .sub {
+  line-height: 1.7 !important;
+  font-size: 13px !important;
+}
+
+#panel-power label {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+#panel-power input,
+#panel-power select,
+#panel-power textarea {
+  box-sizing: border-box !important;
+  max-width: 100%;
+  min-height: 43px;
+  border: 1px solid var(--line) !important;
+  border-radius: 9px !important;
+  background: var(--card) !important;
+  color: var(--text) !important;
+  font: inherit;
+  font-size: 13px !important;
+  outline-offset: 2px;
+}
+
+#panel-power textarea {
+  line-height: 1.65 !important;
+}
+
+#panel-power input:focus,
+#panel-power select:focus,
+#panel-power textarea:focus {
+  border-color: var(--accent) !important;
+  outline: 2px solid color-mix(in srgb, var(--accent) 17%, transparent);
+}
+
+#panel-power button {
+  min-height: 43px;
+  border-radius: 10px !important;
+  font-weight: 650;
+  transition: filter .15s ease, transform .15s ease;
+}
+
+#panel-power button:hover {
+  filter: brightness(.97);
+}
+
+#panel-power #ss_beginner_guide {
+  border-left: 4px solid var(--accent-2) !important;
+}
+
+#panel-power #ss_beginner_guide > div:first-of-type > div {
+  background: var(--card);
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  padding: 17px !important;
+}
+
+#panel-power #ss_buddy_guide {
+  border-top: 4px solid var(--accent) !important;
+  scroll-margin-top: 20px;
+}
+
+#panel-power #ss_buddy_guide > h2 {
+  font-size: 23px !important;
+}
+
+#panel-power #ss_buddy_description {
+  min-height: 112px;
+  padding: 13px !important;
+}
+
+#panel-power #ss_buddy_recommend {
+  min-height: 50px;
+  font-size: 14px;
+}
+
+#panel-power #ss_buddy_recommendation {
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+
+#panel-power details {
+  border-radius: 10px;
+}
+
+#panel-power details > summary {
+  padding: 4px 0;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+#panel-power #ss_evidence_pathway {
+  background: var(--soft);
+}
+
+#panel-power #ss_evidence_pathway[open] {
+  padding: 16px !important;
+}
+
+#panel-power .two {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: start;
+  gap: 18px !important;
+}
+
+#panel-power .two > .card {
+  min-width: 0;
+  height: 100%;
+}
+
+#panel-power #ss_advanced_method {
+  background: var(--soft);
+  padding: 13px !important;
+  border: 1px solid var(--line);
+}
+
+#panel-power #ss_result {
+  margin-top: 15px;
+}
+
+#panel-power #ss_result > div:first-child {
+  border: 1px solid var(--line);
+}
+
+#panel-power #ss_analysis_n,
+#panel-power #ss_recruitment_n {
+  font-size: clamp(30px, 4vw, 42px) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+#panel-power #ss_sensitivity_panel {
+  background: var(--soft);
+}
+
+#panel-power #ss_glossary details {
+  border: 1px solid var(--line);
+  padding: 13px 15px;
+  margin: 8px 0;
+  background: var(--card);
+}
+
+#panel-power #ss_glossary details[open] {
+  background: var(--soft);
+}
+
+#panel-power #ss_glossary details p {
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+#panel-power #ss_glossary summary {
+  font-size: 13px;
+}
+
+#panel-power #ss_glossary_search {
+  margin-bottom: 12px !important;
+}
+
+#panel-power ul {
+  padding-left: 22px;
+}
+
+#panel-power li {
+  margin: 7px 0;
+}
+
+@media (max-width: 850px) {
+  #panel-power .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  #panel-power {
+    padding: 12px 8px 30px !important;
+  }
+
+  #panel-power .card {
+    padding: 16px !important;
+    border-radius: 12px !important;
+  }
+
+  #panel-power h2 {
+    font-size: 19px !important;
+  }
+
+  #panel-power #ss_buddy_guide > h2 {
+    font-size: 21px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -509,13 +739,13 @@ table.grid td input:focus {
   <button data-tab="power">Sample Size</button>
   <button data-tab="lab">Lab Calculators</button>
   <button data-tab="buddy">GmS Buddy</button>
-  
+
 </nav>
 
 <main>
 
 <section class="panel active" id="panel-analyze">
-  
+
   <div id="welcomeScreen" class="card" style="text-align:center; padding: 40px 20px;">
     <h2 style="font-size: 24px; margin-bottom: 10px;">New Table & Graph</h2>
     <p class="sub" style="font-size: 15px; margin-bottom: 30px;">What kind of data are you entering?</p>
@@ -554,6 +784,26 @@ table.grid td input:focus {
         Or copy/paste cells directly from Excel into the grid below (Ctrl+V).
       </div>
 
+      <div id="contingencyHelp" style="display:none; margin:12px 0; padding:14px; border:1px solid var(--accent); border-radius:8px; background:#f8fbff;">
+        <h3 style="margin:0 0 8px; color:var(--accent);">Chi-square &amp; Fisher's exact: data format help</h3>
+        <p style="margin:5px 0 8px; font-size:13px;"><b>Format 1 — Raw observations:</b> two categorical columns. Each row is one observation.</p>
+        <pre style="white-space:pre-wrap; overflow-x:auto; background:white; padding:9px; border-radius:6px; font-size:12px;">Treatment,Response
+Control,Positive
+Control,Negative
+Control,Positive
+LPS,Positive
+LPS,Positive
+LPS,Negative</pre>
+        <p style="margin:10px 0 8px; font-size:13px;"><b>Format 2 — Summarized counts:</b> three columns named Row, Column, Count. Repeated category combinations are added together.</p>
+        <pre style="white-space:pre-wrap; overflow-x:auto; background:white; padding:9px; border-radius:6px; font-size:12px;">Row,Column,Count
+Control,Positive,12
+Control,Negative,8
+LPS,Positive,18
+LPS,Negative,2</pre>
+        <p style="margin:7px 0 0; font-size:12px; color:var(--muted);">Counts must be non-negative whole numbers. Do not enter percentages. Automatic mode uses Fisher's exact test for sparse 2×2 tables and Chi-square for other suitable tables. Fisher's exact test requires a 2×2 table.</p>
+      </div>
+
+
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
         <div style="font-size: 13px; font-weight: 700;">Data Grid</div>
         <div style="display: flex; gap: 4px; flex-wrap:wrap;">
@@ -565,7 +815,7 @@ table.grid td input:focus {
           <button class="secondary" type="button" id="copyGridBtn">Copy Grid</button>
         </div>
       </div>
-      
+
       <div id="scientificSymbolToolbar" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0;padding:9px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;">
         <strong style="font-size:12px;">Scientific symbols:</strong>
         <span style="font-size:11px;color:var(--muted);">Units</span>
@@ -605,34 +855,70 @@ table.grid td input:focus {
           <tbody id="gridBody"></tbody>
         </table>
       </div>
-      
+
       <div class="step-header" style="margin-top:20px;">Step 1: Check your data</div>
       <button class="primary" id="runBtn" style="margin-top:0;">🤖 Suggest Test (GmS Buddy)</button>
       <div class="hint" id="status"></div>
 
       <div id="suggestionPanel" style="display:none; margin-top:16px; padding:15px; border:1px solid var(--accent); border-radius:8px; background:#f8fbff;">
         <div class="step-header">Step 2: AI Analysis & Rationale</div>
-        
+
         <div style="background:#fff; border-left:4px solid var(--accent); padding:15px; margin-bottom:15px; border-radius:4px; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
           <p id="aiReason" style="font-size:14px; color:var(--ink); margin:0 0 10px 0; line-height:1.6;"></p>
-          
+
           <label style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">📝 Copy-Paste for your Methods Section:</label>
           <div style="position:relative; margin-top:5px;">
             <textarea id="aiMethodsText" readonly style="width:100%; padding:10px; border:1px solid var(--line); border-radius:6px; font-family:monospace; font-size:12px; background:#f9fafb; resize:none; height:80px;"></textarea>
             <button class="secondary" onclick="navigator.clipboard.writeText(document.getElementById('aiMethodsText').value); alert('Copied!')" style="position:absolute; bottom:8px; right:8px; font-size:10px;">Copy</button>
           </div>
         </div>
-        
+
         <div id="testChoiceBox" style="margin-bottom:10px;">
           <label style="font-size:12px; font-weight:700; color:var(--muted);">Want to use a different test?</label>
           <select id="manualTestChoice" style="width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; margin-top:4px;"></select>
+        </div>
+
+
+        <div id="subjectAnalysisPanel" style="display:none;margin:14px 0;padding:14px;border:1px solid var(--accent);border-radius:8px;background:#fff;">
+          <div style="font-weight:700;font-size:15px;margin-bottom:6px;">Patient-level measurement analysis</div>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 12px;">
+            Each row represents one subject. Select measurement columns for descriptive, correlation, or regression analysis. Identifier columns are excluded.
+          </p>
+
+          <div style="border-top:1px solid var(--line);padding-top:12px;margin-top:8px;">
+            <b>1. Descriptive statistics</b>
+            <button type="button" class="secondary" id="subjectDescriptiveBtn" style="width:100%;margin-top:8px;">Calculate descriptive statistics</button>
+            <div id="subjectDescriptiveResults" style="overflow-x:auto;margin-top:8px;"></div>
+          </div>
+
+          <div style="border-top:1px solid var(--line);padding-top:12px;margin-top:12px;">
+            <b>2. Correlation analysis</b>
+            <label for="subjectCorrelationMethod" style="display:block;margin-top:8px;font-size:12px;">Correlation method</label>
+            <select id="subjectCorrelationMethod" style="width:100%;padding:8px;margin:4px 0 8px;">
+              <option value="pearson">Pearson correlation</option>
+              <option value="spearman">Spearman rank correlation</option>
+            </select>
+            <label for="subjectCorrelationColumns" style="display:block;font-size:12px;">Measurement columns (select at least two)</label>
+            <select id="subjectCorrelationColumns" multiple size="4" style="width:100%;padding:8px;margin-top:4px;"></select>
+            <button type="button" class="primary" id="subjectCorrelationBtn" style="width:100%;margin-top:8px;">Run correlation analysis</button>
+          </div>
+
+          <div style="border-top:1px solid var(--line);padding-top:12px;margin-top:12px;">
+            <b>3. Multiple linear regression</b>
+            <label for="subjectRegressionOutcome" style="display:block;margin-top:8px;font-size:12px;">Continuous outcome</label>
+            <select id="subjectRegressionOutcome" style="width:100%;padding:8px;margin:4px 0 8px;"></select>
+            <label for="subjectRegressionPredictors" style="display:block;font-size:12px;">Predictor measurements (select one or more)</label>
+            <select id="subjectRegressionPredictors" multiple size="4" style="width:100%;padding:8px;margin-top:4px;"></select>
+            <button type="button" class="primary" id="subjectRegressionBtn" style="width:100%;margin-top:8px;">Run multiple linear regression</button>
+          </div>
+          <div id="subjectAnalysisStatus" role="status" style="font-size:12px;margin-top:10px;"></div>
         </div>
 
         <div class="opts">
           <div><label>Chart Type</label>
             <select id="o_chart" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;">
               <option value="simple_bar">Bar Chart (Means)</option>
-              <option value="column_scatter">Column Scatter</option>
+              <option value="grouped_bar_scatter">Grouped Mean + Individual Points</option>
               <option value="box">Box & Whisker</option>
               <option value="violin">Violin Plot</option>
               <option value="histogram">Histogram</option>
@@ -661,7 +947,7 @@ table.grid td input:focus {
             </select>
           </div>
         </div>
-        
+
                 <div id="heatmapOptions" style="display:none;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;">
           <div style="font-weight:700;font-size:12px;margin-bottom:8px;">Heatmap data selection</div>
           <label for="heatmapLabelCol">Feature / row-label column (optional)</label>
@@ -684,13 +970,45 @@ table.grid td input:focus {
         <span class="result-badge" id="badge">—</span>
         <div id="banner" style="margin-top:10px; font-size:13px; color:var(--muted); line-height:1.5;"></div>
         <div id="assumptionBox"></div>
+
+        <div id="subjectAnalysisResults" style="display:none;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow-x:auto;"></div>
+        <div id="contingencyResults" style="display:none;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow-x:auto;"></div>
+
+        <div id="posthocPanel" style="display:none;margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fbfcfe;">
+          <div style="font-weight:700;margin-bottom:6px;">Post-hoc pairwise comparisons</div>
+          <p id="posthocRecommendation" style="font-size:12px;color:var(--muted);margin:0 0 10px;">
+            A suitable post-hoc procedure is available for this main test.
+          </p>
+          <label for="posthocMethod" style="font-size:12px;font-weight:700;">Recommended method</label>
+          <select id="posthocMethod" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;margin:4px 0 9px;">
+            <option value="auto">Automatic recommendation</option>
+            <option value="tukey">Tukey HSD</option>
+            <option value="games_howell">Games–Howell</option>
+            <option value="dunn">Dunn's test</option>
+          </select>
+          <label id="posthocCorrectionLabel" for="posthocCorrection" style="font-size:12px;font-weight:700;">Multiple-comparison correction</label>
+          <select id="posthocCorrection" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;margin:4px 0 10px;">
+            <option value="holm">Holm</option>
+            <option value="bonferroni">Bonferroni</option>
+            <option value="fdr_bh">Benjamini–Hochberg (FDR)</option>
+          </select>
+          <button class="primary" id="runPosthocBtn" type="button" style="width:100%;">Run Post-hoc Test</button>
+          <div id="posthocStatus" style="font-size:12px;margin-top:8px;"></div>
+          <div id="posthocSummary" style="display:none;margin-top:12px;padding:12px;background:var(--soft);border-radius:8px;font-size:13px;line-height:1.65;"></div>
+          <div id="posthocResults" style="overflow-x:auto;margin-top:10px;"></div>
+          <div id="posthocActions" style="display:none;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button type="button" class="secondary" id="copyPosthocReport">Copy statistical report</button>
+            <button type="button" class="secondary" id="downloadPosthocCsv">Download results CSV</button>
+          </div>
+        </div>
+
         <div style="display:flex; justify-content:space-between; margin-top:20px; background:#f8fafc; padding:15px; border-radius:8px;">
           <div>
             <p style="margin:0; font-size:12px; color:var(--muted);">p-value</p>
             <p class="p-big" id="pValue" style="margin:4px 0 0;">—</p>
           </div>
           <div style="text-align:right;">
-            <div class="kv" style="border:0; padding:2px 0;"><span class="k">Effect size:</span> <span class="v" id="effectSize">—</span></div>
+            <div class="kv" style="border:0; padding:2px 0;"><span class="k" id="effectSizeLabel">Effect size:</span> <span class="v" id="effectSize">—</span></div>
             <div class="kv" style="border:0; padding:2px 0;"><span class="k">Sample size:</span> <span class="v" id="sampleSize">—</span></div>
           </div>
         </div>
@@ -710,16 +1028,189 @@ table.grid td input:focus {
 <section class="panel" id="panel-power">
   <div style="max-width:1250px;margin:0 auto;">
     <div class="card" style="margin-bottom:18px;">
-      <h2 style="font-size:25px;margin-bottom:5px;">GmS Stat Sample Size Calculator</h2>
-      <p class="sub">Plan an appropriate sample size for clinical, animal, cell culture, molecular biology and other research.</p>
+      <h2 style="font-size:25px;margin-bottom:5px;">Plan your sample size</h2>
+      <p class="sub">Describe your research. GmS Buddy will suggest a suitable calculation and help you estimate the number of samples needed.</p>
       <div style="padding:13px;background:var(--soft);border-radius:9px;font-size:13px;line-height:1.7;">
-        <b>Before calculating:</b> Select the statistical design that matches your research question. Use previous studies, pilot data or a scientifically meaningful difference to justify your assumptions. The calculator does not automatically determine the correct effect size for your research.
+        <b>Start here:</b> Tell GmS Buddy what you are studying. Review its suggestions, change anything necessary, and calculate your sample size. No statistical knowledge is required to begin.
       </div>
+    </div>
+
+    <div class="card" id="ss_beginner_guide" style="display:none;">
+      <h2>Start here: understand your sample size</h2>
+      <p class="sub">You do not need to know statistics before using this guide. GmS Stat will explain the decisions involved before you calculate.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;">
+        <div style="padding:13px;border:1px solid var(--line);border-radius:9px;">
+          <b>1. What are you trying to achieve?</b>
+          <p style="font-size:13px;line-height:1.65;margin-bottom:0;">
+            <b>Detect a difference:</b> plan a hypothesis test using statistical power, a meaningful effect, variability and a significance level.
+            <br><br>
+            <b>Estimate accurately:</b> plan a confidence interval using a confidence level and a desired margin of error.
+          </p>
+        </div>
+        <div style="padding:13px;border:1px solid var(--line);border-radius:9px;">
+          <b>2. Who or what counts as one sample?</b>
+          <p style="font-size:13px;line-height:1.65;margin-bottom:0;">
+            The independent experimental unit is the unit independently sampled, assigned or treated. Several readings from the same biological sample do not automatically become several independent samples.
+          </p>
+        </div>
+        <div style="padding:13px;border:1px solid var(--line);border-radius:9px;">
+          <b>3. Where will the assumptions come from?</b>
+          <p style="font-size:13px;line-height:1.65;margin-bottom:0;">
+            Use suitable pilot data, comparable published research, a scientifically justified target or specialist advice. If an essential value is unknown, do not invent it to obtain a sample-size answer.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;padding:13px;background:var(--soft);border-radius:9px;">
+        <b>What does your study design mean?</b>
+        <div id="ss_beginner_explanation" role="status" aria-live="polite"
+             style="font-size:13px;line-height:1.75;white-space:pre-line;margin-top:7px;">
+          Describe your research question to GmS Buddy. The optional study-design settings can be used to refine its recommendation. Always check the working assumptions before calculating.
+        </div>
+      </div>
+
+      <p style="font-size:12px;line-height:1.6;color:var(--muted);margin:12px 0 0;">
+        Important: a sample-size result is only as defensible as its study design and assumptions. GmS Stat provides calculations for supported methods; it does not replace research judgement or specialist review.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;" id="ss_buddy_guide">
+      <h2>1. Describe your research</h2>
+      <p class="sub">Explain your research in your own words. Buddy will suggest the study design and calculation. You can change its suggestions whenever needed.</p>
+
+      <label for="ss_buddy_description"><b>What are you investigating?</b></label>
+      <textarea id="ss_buddy_description" rows="4"
+        placeholder="Example: I want to compare a treatment with a control group in mice and measure tumour growth."
+        style="width:100%;padding:11px;margin:7px 0 14px;resize:vertical;"></textarea>
+
+      <details id="ss_buddy_design_options" style="margin:8px 0 12px;border:1px solid var(--line);border-radius:9px;padding:12px;">
+        <summary style="cursor:pointer;font-weight:700;">Change study settings (optional)</summary>
+        <p class="sub" style="margin:8px 0 12px;">Buddy suggests starting settings. Open this section only if you want to change them.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
+        <div>
+          <label for="ss_buddy_goal"><b>Main objective</b></label>
+          <select id="ss_buddy_goal" style="width:100%;padding:10px;margin-top:6px;">
+            <option value="compare">Compare groups or treatments</option>
+            <option value="estimate">Estimate an average or percentage</option>
+            <option value="association">Study a relationship or association</option>
+            <option value="dose">Study a dose or concentration response</option>
+            <option value="survival">Study time until an event</option>
+            <option value="diagnostic">Evaluate a diagnostic test</option>
+            <option value="agreement">Compare agreement between methods</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="ss_buddy_outcome"><b>What type of result will you measure?</b></label>
+          <select id="ss_buddy_outcome" style="width:100%;padding:10px;margin-top:6px;">
+            <option value="continuous">A numerical measurement (e.g. weight, concentration)</option>
+            <option value="binary">Two categories (e.g. positive/negative)</option>
+            <option value="count">A count (e.g. colonies or events)</option>
+            <option value="ordinal">An ordered score or category</option>
+            <option value="survival">Time until an event</option>
+            <option value="diagnostic">Diagnostic accuracy result</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="ss_buddy_groups"><b>How many groups or conditions?</b></label>
+          <select id="ss_buddy_groups" style="width:100%;padding:10px;margin-top:6px;">
+            <option value="1">One group or population</option>
+            <option value="2" selected>Two groups or conditions</option>
+            <option value="3plus">Three or more groups</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="ss_buddy_relationship"><b>How are the groups related?</b></label>
+          <select id="ss_buddy_relationship" style="width:100%;padding:10px;margin-top:6px;">
+            <option value="independent">Separate, independent groups</option>
+            <option value="paired">Same subjects or matched pairs</option>
+            <option value="repeated">Same subjects measured repeatedly</option>
+            <option value="clustered">Groups organised in clusters</option>
+            <option value="unknown">I am not sure</option>
+          </select>
+        </div>
+      </div>
+      </details>
+
+      <button class="primary" id="ss_buddy_recommend" type="button"
+        style="width:100%;margin-top:10px;padding:13px;">
+        Ask GmS Buddy
+      </button>
+
+      <div id="ss_buddy_recommendation" role="status" aria-live="polite"
+        style="display:none;margin-top:15px;padding:15px;background:var(--soft);border-radius:9px;line-height:1.7;white-space:pre-wrap;"></div>
+
+      <details id="ss_buddy_explain_panel" style="margin-top:12px;border:1px solid var(--line);border-radius:9px;padding:12px;">
+        <summary style="cursor:pointer;font-weight:700;">Ask GmS Buddy a question</summary>
+        <p class="sub">Ask about a statistical term, a calculation assumption, or why a method fits your study.</p>
+        <textarea id="ss_buddy_explain_question" rows="2" maxlength="1000"
+          placeholder="Example: Why do I need standard deviation for this study?"
+          style="width:100%;padding:11px;margin:5px 0 10px;"></textarea>
+        <button id="ss_buddy_explain_button" type="button" class="secondary" style="width:100%;">
+          Ask Buddy
+        </button>
+        <div id="ss_buddy_explain_answer" role="status" aria-live="polite"
+          style="display:none;margin-top:12px;padding:12px;background:var(--soft);border-radius:8px;white-space:pre-wrap;line-height:1.7;"></div>
+      </details>
+
+      <details id="ss_evidence_pathway" style="margin-top:16px;border:1px solid var(--line);border-radius:9px;padding:13px;">
+        <summary style="cursor:pointer;font-weight:700;">Evidence and assumptions (optional)</summary>
+        <p class="sub">Add supporting research or pilot information if available. Buddy will not invent scientific evidence or results.</p>
+
+        <label for="ss_pilot_status"><b>Do you have pilot or preliminary data?</b></label>
+        <select id="ss_pilot_status" style="width:100%;padding:10px;margin:6px 0 12px;">
+          <option value="unknown">I am not sure yet</option>
+          <option value="yes">Yes, I have pilot or preliminary data</option>
+          <option value="no">No pilot data</option>
+        </select>
+
+        <div id="ss_evidence_questions">
+          <label for="ss_evidence_basis"><b>What evidence will support your assumptions?</b></label>
+          <select id="ss_evidence_basis" style="width:100%;padding:10px;margin:6px 0 12px;">
+            <option value="pilot">My own pilot or preliminary data</option>
+            <option value="published">Comparable published research</option>
+            <option value="dataset">Existing or public research dataset</option>
+            <option value="meaningful">Scientifically meaningful difference or target</option>
+            <option value="specialist">Advice from a statistician or subject specialist</option>
+            <option value="unknown" selected>Not established yet</option>
+          </select>
+
+          <label for="ss_evidence_source"><b>Source, study citation, dataset identifier or adviser</b></label>
+          <textarea id="ss_evidence_source" rows="2"
+            placeholder="Enter the article citation, DOI, dataset accession/URL, pilot record or specialist advice."
+            style="width:100%;padding:10px;margin:6px 0 12px;resize:vertical;"></textarea>
+
+          <label for="ss_evidence_url"><b>Source URL or DOI (if available)</b></label>
+          <input id="ss_evidence_url" type="text"
+            placeholder="https://... or DOI"
+            style="width:100%;padding:10px;margin:6px 0 12px;">
+
+          <label for="ss_meaningful_difference"><b>Scientifically meaningful difference or target (optional)</b></label>
+          <input id="ss_meaningful_difference" type="number" step="any"
+            placeholder="Enter a justified value in the outcome's measurement units"
+            style="width:100%;padding:10px;margin:6px 0 12px;">
+
+          <label for="ss_variability_estimate"><b>Expected variability / SD (optional)</b></label>
+          <input id="ss_variability_estimate" type="number" min="0.000001" step="any"
+            placeholder="Enter an evidence-supported SD in the outcome's units"
+            style="width:100%;padding:10px;margin:6px 0 12px;">
+
+          <p class="sub" style="margin-bottom:0;">
+            If you have no pilot data, use comparable studies, public datasets or a defensible scientific target.
+            Check that the population, outcome, measurement method, experimental unit and study conditions are comparable.
+            If no defensible estimate is available, do not calculate a definitive sample size yet.
+          </p>
+        </div>
+      </details>
     </div>
 
     <div class="two" style="align-items:start;">
       <div class="card">
-        <h2>1. Choose your calculation</h2>
+        <h2>2. Review Buddy’s calculation</h2>
+        <p class="sub">Check the suggested calculation and settings. You can change them or choose a method manually under Advanced.</p>
         <label for="ss_area">Research area</label>
         <select id="ss_area" style="width:100%;padding:10px;margin:6px 0 14px;">
           <option value="clinical">Clinical / human research</option>
@@ -736,6 +1227,10 @@ table.grid td input:focus {
         <select id="ss_unit" style="width:100%;padding:10px;margin:6px 0 14px;">
           <option>Patient / participant</option>
           <option>Individual animal</option>
+          <option>Cage (cluster of animals)</option>
+          <option>Tank / aquarium (cluster)</option>
+          <option>Pen / enclosure (cluster)</option>
+          <option>Litter / nest (cluster)</option>
           <option>Independent donor / specimen</option>
           <option>Independent cell culture</option>
           <option>Independently treated well</option>
@@ -745,7 +1240,10 @@ table.grid td input:focus {
           <option>Other / not yet decided</option>
         </select>
 
-        <label for="ss_method"><b>Statistical calculation</b></label>
+        <details id="ss_advanced_method" style="margin:14px 0;">
+          <summary style="cursor:pointer;font-weight:650;">Advanced: choose a calculation manually</summary>
+          <p class="sub">Most students should use GmS Buddy's recommendation above. This option is available for researchers who already know which calculation they need.</p>
+          <label for="ss_method"><b>Statistical calculation</b></label>
         <select id="ss_method" style="width:100%;padding:11px;margin:6px 0 10px;">
           <optgroup label="Compare means">
             <option value="one_effect">One-sample mean — Cohen's d</option>
@@ -766,7 +1264,8 @@ table.grid td input:focus {
             <option value="prop_precision">Estimate one proportion — Cochran formula</option>
           </optgroup>
         </select>
-        <div id="ss_method_help" style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:15px;"></div>
+          <div id="ss_method_help" style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:15px;"></div>
+        </details>
 
         <div id="ss_dynamic_fields"></div>
 
@@ -811,9 +1310,9 @@ table.grid td input:focus {
       </div>
 
       <div class="card">
-        <h2>3. Your sample size result</h2>
-        <p class="sub">Your calculation and assumptions will appear here.</p>
-        <div id="ss_empty" class="empty">Choose a calculation and enter your study assumptions.</div>
+        <h2>3. Your sample size</h2>
+        <p class="sub">Your required sample size and recruitment target will appear here.</p>
+        <div id="ss_empty" class="empty">Ask Buddy for a recommendation, review the settings, and calculate your sample size.</div>
         <div id="ss_result" style="display:none;">
           <div style="padding:17px;background:var(--soft);border-radius:10px;margin-bottom:12px;">
             <div style="font-size:12px;color:var(--muted);font-weight:700;">SAMPLE REQUIRED FOR ANALYSIS</div>
@@ -827,36 +1326,32 @@ table.grid td input:focus {
           </div>
           <div id="ss_result_details"></div>
           <div id="ss_result_caution" style="margin-top:12px;font-size:12px;line-height:1.6;"></div>
+
+          <details id="ss_sensitivity_panel" style="margin-top:16px;border:1px solid var(--line);border-radius:9px;padding:13px;">
+            <summary style="cursor:pointer;font-weight:700;">Sensitivity analysis</summary>
+            <p class="sub">Test how the calculated sample size changes under alternative assumptions. For hypothesis tests, the multipliers change the assumed effect or difference. For mean-precision calculations, they change the assumed SD. These scenarios are selected by you and are not estimates supplied by GmS Stat.</p>
+            <label for="ss_sensitivity_low">Lower scenario multiplier</label>
+            <input id="ss_sensitivity_low" type="number" min="0.01" max="5" step="0.05"
+              placeholder="For example, enter a value below 1"
+              style="width:100%;padding:10px;margin:6px 0 12px;">
+            <label for="ss_sensitivity_high">Higher scenario multiplier</label>
+            <input id="ss_sensitivity_high" type="number" min="0.01" max="5" step="0.05"
+              placeholder="For example, enter a value above 1"
+              style="width:100%;padding:10px;margin:6px 0 12px;">
+            <button id="ss_run_sensitivity" type="button" class="secondary" style="width:100%;">Run sensitivity scenarios</button>
+            <div id="ss_sensitivity_results" role="status" aria-live="polite" style="margin-top:12px;white-space:pre-wrap;"></div>
+          </details>
+
           <button id="ss_copy" type="button" class="secondary" style="width:100%;margin-top:14px;">Copy calculation report</button>
         </div>
       </div>
     </div>
 
-    <div class="card" style="margin-top:18px;">
-      <h2>4. Help me choose the correct calculation</h2>
-      <p class="sub">Answer these questions to receive a suggested method. This is guidance, not a substitute for reviewing your research design.</p>
-      <label for="ss_goal">What is your main research objective?</label>
-      <select id="ss_goal" style="width:100%;padding:10px;margin:7px 0 12px;">
-        <option value="compare">Compare group means</option>
-        <option value="paired">Compare the same subjects / matched samples</option>
-        <option value="anova">Compare three or more group means</option>
-        <option value="proportions">Compare two percentages / proportions</option>
-        <option value="mean">Estimate one population mean</option>
-        <option value="proportion">Estimate prevalence / one proportion</option>
-      </select>
-      <label for="ss_relationship">How are your observations related?</label>
-      <select id="ss_relationship" style="width:100%;padding:10px;margin:7px 0 12px;">
-        <option value="independent">Independent groups</option>
-        <option value="paired">Same subjects or matched pairs</option>
-        <option value="unknown">Not sure yet</option>
-      </select>
-      <button id="ss_suggest" type="button" class="secondary">Suggest a calculation</button>
-      <div id="ss_suggestion" style="display:none;margin-top:12px;padding:13px;background:var(--soft);border-radius:9px;line-height:1.7;"></div>
-    </div>
 
-    <div class="card" style="margin-top:18px;">
-      <h2>5. Sample Size Learning Centre</h2>
-      <p class="sub">Understand the statistical terms, formulas and examples before finalising your study plan.</p>
+
+    <div class="card" style="display:none;margin-top:18px;">
+      <h2>Learn more (optional)</h2>
+      <p class="sub">Explore statistical terms and formulas whenever you need them.</p>
       <input id="ss_glossary_search" type="search" placeholder="Search: Cohen, power, alpha, standard deviation..." style="width:100%;padding:11px;margin:5px 0 14px;">
       <div id="ss_glossary">
         <details open data-terms="effect size cohen d standardized mean difference">
@@ -930,12 +1425,6 @@ table.grid td input:focus {
           <p><code>Recruitment target = ceil(Analysis n / (1 − dropout proportion))</code></p>
           <p>For example, to retain 100 observations with an anticipated 10% loss, recruit approximately 112.</p>
         </details>
-        <details data-terms="biological technical replicates pseudoreplication cell culture">
-          <summary><b>Biological versus technical replicates</b></summary>
-          <p><b>Biological replicates</b> are independent biological experimental units, such as independent donors, animals or independently prepared cultures.</p>
-          <p><b>Technical replicates</b> are repeated measurements of the same biological material, such as repeated assay wells or repeated instrument readings.</p>
-          <p>Technical replicates do not automatically increase the biological sample size. Treating them as independent biological observations can cause pseudoreplication.</p>
-        </details>
         <details data-terms="cochran proportion prevalence finite population">
           <summary><b>What is Cochran's formula?</b></summary>
           <p>Cochran's formula estimates the sample size needed to estimate one population proportion at a specified confidence level and margin of error.</p>
@@ -964,8 +1453,8 @@ table.grid td input:focus {
         </details>
       </div>
     </div>
-    <div class="card" style="margin-top:18px;">
-      <h2>6. Important research guidance</h2>
+    <div class="card" style="display:none;margin-top:18px;">
+      <h2>Important notes</h2>
       <ul style="font-size:13px;line-height:1.8;padding-left:20px;">
         <li>The experimental unit, not the number of instrument readings, determines the independent sample size.</li>
         <li>Do not choose an effect size simply because it produces a convenient sample size.</li>
@@ -978,209 +1467,80 @@ table.grid td input:focus {
 </section>
 
 
+
 <section class="panel" id="panel-wizard">
-  <div class="card" style="max-width:1050px;margin:0 auto;padding:26px;">
-    <h2 style="font-size:22px;margin-bottom:5px;">Experimental Design Assistant</h2>
+  <div class="card" id="buddyResearchDesign" style="margin-top:20px;">
+    <h2>GmS Buddy — Research Design Assistant</h2>
     <p class="sub">
-      Plan your research before collecting data. Suitable for students,
-      clinical researchers, animal studies and laboratory experiments.
+      Describe your research in ordinary language. GmS Buddy will identify a
+      possible research area, suggest a study framework, relevant measurements,
+      additional experiments, sampling and statistical planning.
     </p>
 
-    <div style="padding:13px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;margin-bottom:20px;font-size:13px;line-height:1.6;">
-      <b>How to use:</b> Describe your research question, choose your
-      experimental unit and explain how your samples are replicated.
-      GmS Stat will suggest a possible design and statistical approach.
-      Always verify the final plan with your supervisor or statistician.
-    </div>
+    <label for="buddyDesignScenario"><b>What do you want to investigate?</b></label>
+    <textarea id="buddyDesignScenario" rows="4"
+      placeholder="Example: I want to investigate the effect of a nanoparticle on breast cancer cells, including cell viability and apoptosis."
+      style="width:100%;margin:8px 0 14px;padding:10px;"></textarea>
 
-    <h3>1. Research area and objective</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0 20px;">
-      <div>
-        <label for="wiz_area">Research field</label>
-        <select id="wiz_area" style="width:100%;padding:11px;margin-top:5px;">
-          <option value="clinical">Clinical / human research</option>
-          <option value="animal">Animal experiments</option>
-          <option value="cell">Cell culture / cell biology</option>
-          <option value="molecular">Molecular biology / gene expression</option>
-          <option value="microbiology">Microbiology</option>
-          <option value="plant">Plant / agricultural research</option>
-          <option value="ecology">Ecology / environmental research</option>
-          <option value="diagnostic">Diagnostic / biomarker research</option>
-          <option value="observational">Observational / epidemiological research</option>
-          <option value="other">Other experimental research</option>
-        </select>
-      </div>
-      <div>
-        <label for="wiz_objective">Main research objective</label>
-        <select id="wiz_objective" style="width:100%;padding:11px;margin-top:5px;">
-          <option value="difference">Compare groups / treatments</option>
-          <option value="association">Study association / relationship</option>
-          <option value="estimate">Estimate a mean or proportion</option>
-          <option value="dose">Dose-response / concentration-response</option>
-          <option value="survival">Study survival / time to event</option>
-          <option value="diagnostic">Evaluate diagnostic performance</option>
-          <option value="method">Compare two measurement methods</option>
-        </select>
-      </div>
-      <div>
-        <label for="wiz_outcome">Primary outcome type</label>
-        <select id="wiz_outcome" style="width:100%;padding:11px;margin-top:5px;">
-          <option value="continuous">Continuous (weight, concentration, expression)</option>
-          <option value="binary">Binary (positive/negative, alive/dead)</option>
-          <option value="count">Count (colonies, events, cells)</option>
-          <option value="ordinal">Ordinal (mild/moderate/severe)</option>
-          <option value="survival">Time-to-event / survival</option>
-          <option value="proportion">Proportion / percentage</option>
-        </select>
-      </div>
-      <div>
-        <label for="wiz_groups">Number of groups / conditions</label>
-        <input id="wiz_groups" type="number" min="1" max="100" value="2"
-          style="width:100%;padding:11px;margin-top:5px;">
-      </div>
-    </div>
+    <label for="buddyDesignDomain"><b>Research area</b></label>
+    <select id="buddyDesignDomain" style="width:100%;padding:10px;margin:8px 0 14px;">
+      <option value="auto">Let GmS Buddy identify it</option>
+      <option value="clinical_trial">Clinical trials and human research</option>
+      <option value="mouse">Mouse experiments and preclinical research</option>
+      <option value="animal">Animal experiments and zoology</option>
+      <option value="cell_cancer">Cell culture, cancer and molecular biology</option>
+      <option value="microbiology">Microbiology and bacterial research</option>
+      <option value="genetics">Genetics, SNPs and genomics</option>
+      <option value="evolution">Evolution and phylogenetics</option>
+      <option value="ecology">Ecology and biodiversity</option>
+      <option value="soil">Soil ecology and soil biodiversity</option>
+      <option value="fish_toxicology">Fish toxicology and aquatic research</option>
+      <option value="environment">Environmental science and pollution</option>
+      <option value="plant">Plant biology and plant ecology</option>
+    </select>
 
-    <h3>2. Experimental design</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0 20px;">
-      <div>
-        <label for="wiz_relation">Relationship between measurements</label>
-        <select id="wiz_relation" style="width:100%;padding:11px;margin-top:5px;">
-          <option value="independent">Independent groups / samples</option>
-          <option value="paired">Paired / matched samples</option>
-          <option value="repeated">Repeated measurements on the same unit</option>
-        </select>
-      </div>
-      <div>
-        <label for="wiz_factor">Number of experimental factors</label>
-        <select id="wiz_factor" style="width:100%;padding:11px;margin-top:5px;">
-          <option value="1">One factor</option>
-          <option value="2">Two factors</option>
-          <option value="3">Three or more factors</option>
-          <option value="unknown">Not sure</option>
-        </select>
-      </div>
-      <div>
-        <label for="wiz_unit">What is the experimental unit?</label>
-        <select id="wiz_unit" style="width:100%;padding:11px;margin-top:5px;">
-          <option value="patient">Individual patient / participant</option>
-          <option value="animal">Individual animal</option>
-          <option value="donor">Independent donor / biological specimen</option>
-          <option value="culture">Independent cell culture / preparation</option>
-          <option value="well">Individual well (only if independently treated)</option>
-          <option value="flask">Independent flask / culture vessel</option>
-          <option value="plant">Individual plant</option>
-          <option value="plot">Independent plot / field unit</option>
-          <option value="sample">Independent environmental / laboratory sample</option>
-          <option value="other">Other / not yet determined</option>
-        </select>
-      </div>
-      <div>
-        <label for="wiz_random">Will treatment allocation be randomized?</label>
-        <select id="wiz_random" style="width:100%;padding:11px;margin-top:5px;">
-          <option value="yes">Yes</option>
-          <option value="no">No</option>
-          <option value="notapplicable">Not applicable / observational</option>
-          <option value="unsure">Not decided</option>
-        </select>
-      </div>
-      <div>
-        <label for="wiz_block">Will you use blocking or matching?</label>
-        <select id="wiz_block" style="width:100%;padding:11px;margin-top:5px;">
-          <option value="no">No / not planned</option>
-          <option value="yes">Yes</option>
-          <option value="unsure">Not sure</option>
-        </select>
-      </div>
-      <div>
-        <label for="wiz_batch">Are there different batches, plates, days or operators?</label>
-        <select id="wiz_batch" style="width:100%;padding:11px;margin-top:5px;">
-          <option value="no">No / one batch</option>
-          <option value="yes">Yes, multiple batches</option>
-          <option value="unsure">Not sure</option>
-        </select>
-      </div>
-    </div>
+    <label for="buddyDesignModel"><b>Which organism, population, cell line or model?</b></label>
+    <input id="buddyDesignModel" type="text"
+      placeholder="Example: zebrafish, BALB/c mice, MCF-7 cells, soil samples"
+      style="width:100%;padding:10px;margin:8px 0 14px;">
 
-    <h3>3. Biological and technical replicates</h3>
-    <p style="font-size:13px;color:var(--muted);line-height:1.6;">
-      Biological replicates are independently sampled biological units.
-      Technical replicates are repeated measurements of the same biological
-      material or experimental unit.
-    </p>
+    <label for="buddyDesignIntervention"><b>Which treatment, exposure or factor?</b></label>
+    <input id="buddyDesignIntervention" type="text"
+      placeholder="Example: nanoparticle, drug, heavy metal, habitat disturbance"
+      style="width:100%;padding:10px;margin:8px 0 14px;">
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0;">
-      <div>
-        <label for="wiz_bio">Planned biological replicates per group</label>
-        <input id="wiz_bio" type="number" min="1" value="3"
-          style="width:100%;padding:11px;margin-top:5px;">
-      </div>
-      <div>
-        <label for="wiz_tech">Technical measurements per biological replicate</label>
-        <input id="wiz_tech" type="number" min="1" value="3"
-          style="width:100%;padding:11px;margin-top:5px;">
-      </div>
-    </div>
+    <label for="buddyDesignOutcome"><b>What is your main outcome?</b></label>
+    <input id="buddyDesignOutcome" type="text"
+      placeholder="Example: cell viability, survival, species richness, gene expression"
+      style="width:100%;padding:10px;margin:8px 0 14px;">
 
-    <div style="padding:13px;background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;font-size:13px;line-height:1.6;margin:12px 0 20px;">
-      <b>Important: avoid pseudoreplication.</b>
-      Three wells from one cell preparation are not automatically three
-      independent biological replicates. Repeated qPCR wells, microscope
-      fields or technical assay readings usually do not increase the
-      biological sample size. The correct experimental unit depends on
-      how treatment was independently assigned.
-    </div>
+    <label for="buddyDesignSetting"><b>Where or how will the study be conducted?</b></label>
+    <input id="buddyDesignSetting" type="text"
+      placeholder="Example: laboratory, field survey, hospital, greenhouse"
+      style="width:100%;padding:10px;margin:8px 0 14px;">
 
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
-      <button class="primary" id="wiz_run" style="width:auto;padding:13px 22px;">
-        Build my experiment plan
+    <label for="buddyDesignContext"><b>Other useful details (optional)</b></label>
+    <textarea id="buddyDesignContext" rows="2"
+      placeholder="Mention available methods, study location, time points or other relevant information."
+      style="width:100%;padding:10px;margin:8px 0 14px;"></textarea>
+
+    <button type="button" class="primary" id="buddyGenerateDesign">
+      Generate my research design
+    </button>
+    <p id="buddyDesignStatus" class="hint" aria-live="polite"></p>
+    <div id="buddyDesignResults" style="display:none;margin-top:18px;">
+      <div id="buddyDesignPlan"></div>
+      <button type="button" class="secondary" id="buddyCopyDesign" style="margin-top:12px;">
+        Copy complete research plan
       </button>
-      <button class="secondary" id="wiz_reset" type="button" style="width:auto;padding:13px 18px;">
-        Reset
+      <button type="button" class="primary" id="buddyUseInSampleSize"
+        style="margin-top:12px;margin-left:8px;">
+        Use this study in Sample Size
       </button>
-    </div>
-
-    <div id="wiz_result" style="display:none;margin-top:25px;">
-      <div style="padding:18px;background:var(--soft);border-left:4px solid var(--accent);border-radius:8px;">
-        <div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;">
-          Suggested statistical approach
-        </div>
-        <div id="wiz_test_label" style="font-size:20px;font-weight:800;margin-top:5px;">—</div>
-        <div id="wiz_test_reason" style="font-size:13px;line-height:1.6;margin-top:8px;">—</div>
-      </div>
-
-      <div style="padding:17px;border:1px solid var(--line);border-radius:9px;margin-top:13px;">
-        <h3>Recommended study design</h3>
-        <div id="wiz_design" style="font-size:13px;line-height:1.7;margin-top:8px;">—</div>
-      </div>
-
-      <div style="padding:17px;border:1px solid var(--line);border-radius:9px;margin-top:13px;">
-        <h3>Replicate and sample interpretation</h3>
-        <div id="wiz_replicates" style="font-size:13px;line-height:1.7;margin-top:8px;">—</div>
-      </div>
-
-      <div style="padding:17px;border:1px solid var(--line);border-radius:9px;margin-top:13px;">
-        <h3>Things to check before starting</h3>
-        <ul id="wiz_warnings" style="font-size:13px;line-height:1.8;padding-left:20px;"></ul>
-      </div>
-
-      <div style="padding:17px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;margin-top:13px;">
-        <h3>Experiment plan summary</h3>
-        <pre id="wiz_plan" style="white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.7;margin-top:8px;">—</pre>
-      </div>
-
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
-        <button class="primary" id="wiz_copy" style="width:auto;">Copy experiment plan</button>
-        <button class="secondary" id="wiz_sample_btn" style="width:auto;">Open Sample Size Calculator</button>
-      </div>
-
-      <p style="font-size:11px;color:var(--muted);margin-top:13px;line-height:1.6;">
-        These are educational recommendations, not a substitute for a
-        prespecified statistical analysis plan, specialist review, ethics
-        approval or domain-specific experimental protocols.
-      </p>
     </div>
   </div>
 </section>
+
 
 
 <section class="panel" id="panel-lab">
@@ -1434,7 +1794,13 @@ table.grid td input:focus {
       </p>
     </div>
   </div>
+
+
+
 </section>
+
+
+
 
 </main>
 
@@ -1623,6 +1989,7 @@ window.selectTableType = function(type) {
   };
 
   const def = definitions[type] || definitions.column;
+  $("contingencyHelp").style.display = type === "contingency" ? "block" : "none";
   $("gridTitle").textContent = def[0];
   $("gridSub").textContent = def[1];
 
@@ -1638,6 +2005,12 @@ window.resetApp = function() {
   $("dataScreen").style.display = "none";
   $("suggestionPanel").style.display = "none";
   $("resultBlock").style.display = "none";
+  if ($("subjectAnalysisPanel")) $("subjectAnalysisPanel").style.display = "none";
+  if ($("subjectAnalysisResults")) {
+    $("subjectAnalysisResults").style.display = "none";
+    $("subjectAnalysisResults").replaceChildren();
+  }
+
   $("emptyState").style.display = "block";
   $("err").style.display = "none";
   state.file = null;
@@ -2091,6 +2464,44 @@ function buildRawGridFile() {
 
 
 
+function isSubjectLevelWideGrid() {
+  const names = gridCols.map(value => String(value ?? "").trim());
+  const idPattern =
+    /(^id$|(^|[_\s-])id($|[_\s-])|^(patient|subject|sample|record|case|participant|accession)([_\s-]?(id|no|number))?$|barcode)/i;
+
+  const idIndexes = names
+    .map((name, index) => idPattern.test(name) ? index : -1)
+    .filter(index => index >= 0);
+
+  if (!idIndexes.length) return false;
+
+  let numericMeasurements = 0;
+  let categoricalColumns = 0;
+
+  names.forEach((name, col) => {
+    if (idIndexes.includes(col)) return;
+
+    const values = gridData
+      .map(row => String(row[col] ?? "").trim())
+      .filter(value => value !== "");
+
+    if (!values.length) return;
+
+    const numericCount = values.filter(value =>
+      Number.isFinite(Number(value))
+    ).length;
+
+    if (numericCount / values.length >= 0.80) {
+      numericMeasurements++;
+    } else if (new Set(values).size >= 2) {
+      categoricalColumns++;
+    }
+  });
+
+  return numericMeasurements >= 2 && categoricalColumns === 0;
+}
+
+
 function buildCSV() {
   ensureGridSize();
 
@@ -2115,9 +2526,12 @@ function buildCSV() {
       if ((row[0] ?? "") !== "") output.push([row[0]]);
     });
   } else if (state.type === "contingency") {
-    output.push(["Row", "Column", "Count"]);
+    const rawFormat = gridCols.length === 2;
+    output.push(rawFormat ? headers.slice(0, 2) : ["Row", "Column", "Count"]);
     gridData.forEach(row => {
-      const values = [row[0] ?? "", row[1] ?? "", row[2] ?? ""];
+      const values = rawFormat
+        ? [row[0] ?? "", row[1] ?? ""]
+        : [row[0] ?? "", row[1] ?? "", row[2] ?? ""];
       if (values.some(v => v !== "")) output.push(values);
     });
   } else {
@@ -2143,15 +2557,382 @@ function buildCSV() {
   );
 }
 
+
+function subjectMeasurementColumns() {
+  const idPattern =
+    /(^id$|(^|[_\s-])id($|[_\s-])|^(patient|subject|sample|record|case|participant|accession)([_\s-]?(id|no|number))?$|barcode)/i;
+
+  return gridCols.map((rawName, col) => {
+    const name = String(rawName ?? "").trim();
+    if (!name || idPattern.test(name)) return null;
+
+    const values = gridData
+      .map(row => String(row[col] ?? "").trim())
+      .filter(value => value !== "");
+
+    if (!values.length) return null;
+
+    const numeric = values.filter(value => {
+      const n = Number(value);
+      return value !== "" && Number.isFinite(n);
+    });
+
+    if (numeric.length / values.length < 0.8) return null;
+
+    return {
+      name,
+      col,
+      values: gridData.map(row => {
+        const raw = String(row[col] ?? "").trim();
+        return raw === "" ? null : Number(raw);
+      })
+    };
+  }).filter(Boolean);
+}
+
+function setupSubjectLevelAnalysis() {
+  const panel = $("subjectAnalysisPanel");
+  if (!panel) return;
+
+  const measurements = subjectMeasurementColumns();
+  panel.style.display = "block";
+  $("subjectAnalysisStatus").textContent = "";
+
+  const correlation = $("subjectCorrelationColumns");
+  const outcome = $("subjectRegressionOutcome");
+  const predictors = $("subjectRegressionPredictors");
+
+  [correlation, outcome, predictors].forEach(select => select.replaceChildren());
+
+  measurements.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.name;
+    option.textContent = item.name;
+    correlation.appendChild(option);
+  });
+
+  measurements.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.name;
+    option.textContent = item.name;
+    outcome.appendChild(option);
+  });
+
+  measurements.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.name;
+    option.textContent = item.name;
+    predictors.appendChild(option);
+  });
+
+  if (measurements.length >= 2) {
+    Array.from(correlation.options).forEach(option => option.selected = true);
+    outcome.selectedIndex = 0;
+    Array.from(predictors.options).forEach((option, index) => {
+      option.selected = index > 0;
+    });
+  }
+
+  outcome.onchange = () => {
+    Array.from(predictors.options).forEach(option => {
+      option.selected = option.value !== outcome.value;
+      option.disabled = option.value === outcome.value;
+    });
+  };
+  outcome.onchange();
+
+  $("subjectDescriptiveResults").replaceChildren();
+  $("subjectAnalysisResults").style.display = "none";
+}
+
+function subjectTable(headers, rows) {
+  const table = document.createElement("table");
+  table.style.cssText = "width:100%;border-collapse:collapse;font-size:12px;";
+
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  headers.forEach(label => {
+    const th = document.createElement("th");
+    th.textContent = label;
+    th.style.cssText = "text-align:left;padding:7px;border-bottom:1px solid var(--line);";
+    headRow.appendChild(th);
+  });
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  rows.forEach(row => {
+    const tr = document.createElement("tr");
+    row.forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = String(value ?? "—");
+      td.style.cssText = "padding:7px;border-bottom:1px solid var(--line);";
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  return table;
+}
+
+function subjectFormat(value, digits = 3) {
+  return value == null || !Number.isFinite(Number(value))
+    ? "—" : Number(value).toFixed(digits);
+}
+
+function showSubjectAnalysisResult(data, title, details) {
+  $("emptyState").style.display = "none";
+  $("resultBlock").style.display = "block";
+  $("subjectAnalysisResults").style.display = "block";
+  $("subjectAnalysisResults").replaceChildren();
+
+  $("badge").textContent = title;
+  $("banner").textContent = details || "";
+  $("posthocPanel").style.display = "none";
+  $("assumptionBox").replaceChildren();
+
+  const result = data.result || {};
+  const p = result.f_p_value ?? result.p_value ?? data.p_value;
+  $("pValue").textContent = p == null ? "—" : Number(p).toPrecision(4);
+  $("effectSize").textContent =
+    result.r_squared == null
+      ? "—" : Number(result.r_squared).toFixed(4);
+  $("sampleSize").textContent = data.n ?? result.n ?? "—";
+
+  if (data.chart_url) {
+    $("chartWrap").style.display = "block";
+    $("actions").style.display = "flex";
+    $("chartImg").src = API + data.chart_url + "?t=" + Date.now();
+  } else {
+    $("chartWrap").style.display = "none";
+    $("actions").style.display = "none";
+  }
+}
+
+$("subjectDescriptiveBtn").onclick = () => {
+  const output = $("subjectDescriptiveResults");
+  output.replaceChildren();
+
+  const measurements = subjectMeasurementColumns();
+  if (!measurements.length) {
+    $("subjectAnalysisStatus").textContent = "No eligible numeric measurement columns were detected.";
+    return;
+  }
+
+  const rows = measurements.map(item => {
+    const values = item.values.filter(value => value != null && Number.isFinite(value));
+    const n = values.length;
+    const mean = values.reduce((a, b) => a + b, 0) / (n || 1);
+    const variance = n > 1
+      ? values.reduce((sum, value) => sum + Math.pow(value - mean, 2), 0) / (n - 1)
+      : NaN;
+    const sorted = [...values].sort((a, b) => a - b);
+    const median = n
+      ? (n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2)
+      : NaN;
+
+    return [
+      item.name, n, subjectFormat(mean), subjectFormat(Math.sqrt(variance)),
+      subjectFormat(median), subjectFormat(Math.min(...values)),
+      subjectFormat(Math.max(...values))
+    ];
+  });
+
+  output.appendChild(subjectTable(
+    ["Measurement", "n", "Mean", "SD", "Median", "Minimum", "Maximum"],
+    rows
+  ));
+  $("subjectAnalysisStatus").textContent =
+    "Descriptive statistics calculated from available observations in each measurement.";
+};
+
+$("subjectCorrelationBtn").onclick = async () => {
+  const selected = Array.from($("subjectCorrelationColumns").selectedOptions)
+    .map(option => option.value);
+
+  if (selected.length < 2) {
+    $("subjectAnalysisStatus").textContent = "Select at least two measurement columns.";
+    return;
+  }
+
+  const file = buildRawGridFile();
+  if (!file) return;
+
+  const button = $("subjectCorrelationBtn");
+  button.disabled = true;
+  $("subjectAnalysisStatus").textContent = "Calculating correlations…";
+
+  const form = new FormData();
+  form.append("file", file);
+  form.append("columns_json", JSON.stringify(selected));
+  form.append("method", $("subjectCorrelationMethod").value);
+
+  try {
+    const response = await fetch(API + "/correlation", {
+      method: "POST", body: form
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || "Correlation analysis failed.");
+
+    const result = data.result;
+    const rows = result.columns.map((name, i) => [
+      name,
+      ...result.columns.map((_, j) => {
+        const r = result.matrix[i][j];
+        const p = result.p_values[i][j];
+        const n = result.pairwise_n?.[i]?.[j];
+        return `${subjectFormat(r, 3)} (p=${subjectFormat(p, 4)}, n=${n ?? "—"})`;
+      })
+    ]);
+
+    showSubjectAnalysisResult(
+      data,
+      data.test_label,
+      `${result.method} correlation matrix. Each cell shows the correlation coefficient, p-value, and pairwise complete sample size.`
+    );
+
+    $("subjectAnalysisResults").appendChild(subjectTable(
+      ["Measurement", ...result.columns],
+      rows
+    ));
+
+    const note = document.createElement("p");
+    note.style.cssText = "font-size:11px;color:var(--muted);margin:8px 0 0;";
+    note.textContent =
+      "Correlation describes association, not causation. Pairwise sample sizes may differ because of missing measurements.";
+    $("subjectAnalysisResults").appendChild(note);
+
+    $("subjectAnalysisStatus").textContent = "Correlation analysis completed.";
+  } catch (error) {
+    $("subjectAnalysisStatus").textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
+
+$("subjectRegressionBtn").onclick = async () => {
+  const y = $("subjectRegressionOutcome").value;
+  const xs = Array.from($("subjectRegressionPredictors").selectedOptions)
+    .map(option => option.value)
+    .filter(value => value !== y);
+
+  if (!y || !xs.length) {
+    $("subjectAnalysisStatus").textContent =
+      "Choose one outcome and at least one different predictor.";
+    return;
+  }
+
+  const file = buildRawGridFile();
+  if (!file) return;
+
+  const button = $("subjectRegressionBtn");
+  button.disabled = true;
+  $("subjectAnalysisStatus").textContent = "Fitting multiple linear regression…";
+
+  const form = new FormData();
+  form.append("file", file);
+  form.append("y_col", y);
+  form.append("x_cols", xs.join(","));
+  form.append("method", "linear");
+
+  try {
+    const response = await fetch(API + "/regression", {
+      method: "POST", body: form
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || "Regression failed.");
+
+    const result = data.result;
+    showSubjectAnalysisResult(
+      data,
+      "Multiple linear regression",
+      `Outcome: ${y}. Predictors: ${xs.join(", ")}. Ordinary least-squares regression using complete observations.`
+    );
+
+    const model = document.createElement("p");
+    model.style.cssText = "font-size:13px;line-height:1.6;";
+    model.textContent =
+      `R² = ${subjectFormat(result.r_squared, 4)}; ` +
+      `Adjusted R² = ${subjectFormat(result.adj_r_squared, 4)}; ` +
+      `F = ${subjectFormat(result.f_statistic, 4)}; ` +
+      `overall model p = ${subjectFormat(result.f_p_value, 5)}; ` +
+      `n = ${result.n}; AIC = ${subjectFormat(result.aic, 3)}.`;
+    $("subjectAnalysisResults").appendChild(model);
+
+    $("subjectAnalysisResults").appendChild(subjectTable(
+      ["Term", "Coefficient", "SE", "95% CI lower", "95% CI upper", "p-value"],
+      (result.coefficients || []).map(item => [
+        item.name,
+        subjectFormat(item.coef, 5),
+        subjectFormat(item.se, 5),
+        subjectFormat(item.ci_low, 5),
+        subjectFormat(item.ci_high, 5),
+        subjectFormat(item.p_value, 5)
+      ])
+    ));
+
+    const note = document.createElement("p");
+    note.style.cssText = "font-size:11px;color:var(--muted);margin:8px 0 0;";
+    note.textContent =
+      "Coefficients are adjusted for the other predictors in the model. " +
+      "Interpret estimates in their measurement units. Association does not establish causation. " +
+      "Check model assumptions and possible influential observations before drawing conclusions.";
+    $("subjectAnalysisResults").appendChild(note);
+
+    $("subjectAnalysisStatus").textContent = "Regression completed.";
+  } catch (error) {
+    $("subjectAnalysisStatus").textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
+
+
 $("runBtn").onclick = async () => {
   $("runBtn").disabled = true;
   $("status").textContent = "Checking assumptions…";
   $("err").style.display = "none";
 
-  const fileToSend = buildCSV();
-  if (!fileToSend) { $("runBtn").disabled = false; return; }
+  const subjectLevelWide = isSubjectLevelWideGrid();
+  const fileToSend = subjectLevelWide
+    ? buildRawGridFile()
+    : buildCSV();
 
-  if (["xy", "survival", "ungrouped", "contingency"].includes(state.type)) {
+  if (!fileToSend) {
+    $("runBtn").disabled = false;
+    return;
+  }
+
+  if (state.type === "contingency") {
+    $("suggestionPanel").style.display = "block";
+    $("testChoiceBox").style.display = "block";
+    $("aiReason").innerHTML =
+      "<b>Contingency table detected.</b><br><br>" +
+      "Choose Automatic to let GmS Stat select a suitable test. " +
+      "Use Chi-square for association between categorical variables, " +
+      "or Fisher's exact test for a 2×2 table when appropriate.";
+    $("aiMethodsText").value =
+      "Association between categorical variables was assessed using " +
+      "the Chi-square test of independence or Fisher's exact test, " +
+      "as appropriate for the contingency-table dimensions and expected counts.";
+    const sel = $("manualTestChoice");
+    sel.replaceChildren();
+    [
+      ["auto", "⭐ Automatic recommendation"],
+      ["chi_square", "Chi-square test"],
+      ["fisher_exact", "Fisher's exact test (2×2 only)"]
+    ].forEach(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      sel.appendChild(option);
+    });
+    $("status").textContent = "Contingency data ready.";
+    $("runBtn").disabled = false;
+    return;
+  }
+
+  if (["xy", "survival", "ungrouped"].includes(state.type)) {
     $("suggestionPanel").style.display = "block";
     $("testChoiceBox").style.display = "none";
     $("aiReason").innerHTML = `<b>${state.type.toUpperCase()} Table detected.</b><br><br>Enter your labels and click Run & Plot.`;
@@ -2171,10 +2952,38 @@ $("runBtn").onclick = async () => {
     if (!res.ok) throw new Error(data.detail || "Suggestion failed");
 
     $("suggestionPanel").style.display = "block";
-    $("testChoiceBox").style.display = "block";
-    
-    $("aiReason").innerHTML = `<b>I recommend: ${data.recommended.label}</b><br><br>` + data.recommended.reason;
-    $("aiMethodsText").value = data.recommended.methods_text || "No methods text generated for this test.";
+
+    const noGroupComparison =
+      data.dataset_structure === "subject_level_wide" &&
+      data.recommended?.test === "none";
+
+    $("testChoiceBox").style.display =
+      noGroupComparison ? "none" : "block";
+
+    $("aiReason").innerHTML =
+      `<b>${noGroupComparison ? "Dataset structure recognized: " : "I recommend: "}` +
+      `${data.recommended.label}</b><br><br>` +
+      data.recommended.reason;
+
+    if (noGroupComparison && Array.isArray(data.analysis_suggestions)) {
+      const items = data.analysis_suggestions.map(item =>
+        `<li><b>${item.label}:</b> ${item.detail}</li>`
+      ).join("");
+
+      $("aiReason").innerHTML +=
+        "<br><br><b>Possible next analyses</b><ul>" + items + "</ul>";
+    }
+
+    if (noGroupComparison) {
+      setupSubjectLevelAnalysis();
+      $("status").textContent = "Patient-level measurements ready for descriptive, correlation, and regression analysis.";
+      $("runBtn").disabled = false;
+      return;
+    }
+
+    $("aiMethodsText").value =
+      data.recommended.methods_text ||
+      "No methods text generated for this test.";
 
     const sel = $("manualTestChoice");
     sel.innerHTML = "";
@@ -2213,7 +3022,11 @@ function refreshHeatmapControls() {
     const name = String(rawName ?? "").trim() || `Column ${col + 1}`;
     const values = gridData.map(row => String(row[col] ?? "").trim()).filter(v => v !== "");
     const numericCount = values.filter(v => Number.isFinite(Number(v))).length;
-    if (values.length && numericCount / values.length >= 0.8) {
+    const isIdentifier =
+      /(^id$|(^|[_\s-])id($|[_\s-])|^(patient|subject|sample|record|case|participant|accession)([_\s-]?(id|no|number))?$|barcode)/i
+        .test(name);
+
+    if (values.length && numericCount / values.length >= 0.8 && !isIdentifier) {
       numericColumns.push({name, col});
     } else {
       labelColumns.push({name, col});
@@ -2268,6 +3081,20 @@ $("generateGraphBtn").onclick = async () => {
   const isHistogram = chartType === "histogram";
   if (isHeatmap) refreshHeatmapControls();
 
+  if (isSubjectLevelWideGrid() && !isHeatmap) {
+    $("status").textContent =
+      "No group-comparison test available for this table.";
+
+    alert(
+      "This is a subject-level table with separate measurements and no " +
+      "categorical grouping variable. ANOVA and post-hoc comparisons are " +
+      "not appropriate. Use a suitable correlation or regression analysis."
+    );
+
+    $("generateGraphBtn").disabled = false;
+    return;
+  }
+
   const fileToSend = (isHeatmap || isForest)
     ? buildRawGridFile()
     : buildCSV();
@@ -2296,6 +3123,9 @@ $("generateGraphBtn").onclick = async () => {
   } else if (state.type === "ungrouped") {
     endpoint = "/ungrouped";
     form.append("value_col", "Value");
+  } else if (state.type === "contingency") {
+    endpoint = "/contingency";
+    form.append("test_override", $("manualTestChoice").value || "auto");
   } else if (isHistogram) {
     endpoint = "/ungrouped";
     form.append("value_col", "value");
@@ -2334,17 +3164,167 @@ $("generateGraphBtn").onclick = async () => {
     $("resultBlock").style.display = "block";
     $("badge").textContent = data.recommendation?.label || data.test_label || "Result";
     $("banner").textContent = data.recommendation?.reason || "";
-    
+
+    window.gmsLastPosthocTest = data.recommendation?.test || "";
+    const posthocEligible = [
+      "one_way_anova", "welch_anova", "kruskal_wallis"
+    ].includes(window.gmsLastPosthocTest);
+    $("posthocPanel").style.display = posthocEligible ? "block" : "none";
+    $("posthocResults").replaceChildren();
+    $("posthocStatus").textContent = "";
+    if (posthocEligible) {
+      const methodLabels = {
+        one_way_anova: "Tukey HSD",
+        welch_anova: "Games–Howell",
+        kruskal_wallis: "Dunn's test with multiple-comparison correction"
+      };
+      $("posthocRecommendation").textContent =
+        "Recommended after " + (data.recommendation?.label || window.gmsLastPosthocTest) +
+        ": " + methodLabels[window.gmsLastPosthocTest] +
+        ". Run this follow-up to compare individual groups.";
+      $("posthocMethod").value = "auto";
+      updatePosthocOptions();
+    }
+
     const assumptionBox = $("assumptionBox");
     if (assumptionBox) {
       assumptionBox.innerHTML = data.assumption_report ? renderAssumptionBox(data.assumption_report) : "";
     }
+    const contingencyBox = $("contingencyResults");
+    if (contingencyBox) {
+      contingencyBox.replaceChildren();
+      const isContingency = state.type === "contingency";
+      contingencyBox.style.display = isContingency ? "block" : "none";
+
+      if (isContingency) {
+        const result = data.result || {};
+        const heading = document.createElement("h3");
+        heading.textContent = "Contingency-table results";
+        heading.style.margin = "0 0 8px";
+        contingencyBox.appendChild(heading);
+
+        const method = document.createElement("p");
+        method.textContent =
+          `Test: ${result.test_label || data.test_label || "—"}. ` +
+          `Input: ${result.input_format === "raw_observations" ? "Raw categorical observations" : "Summarized frequency counts"}. ` +
+          `Total observations/counts: ${result.n ?? data.n ?? "—"}.`;
+        contingencyBox.appendChild(method);
+
+        const statistic = document.createElement("p");
+        statistic.style.margin = "5px 0";
+        if (result.test_used === "fisher_exact") {
+          statistic.textContent =
+            `Odds ratio: ${result.odds_ratio == null ? "Not estimable" : Number(result.odds_ratio).toPrecision(4)}. ` +
+            "Fisher's exact test does not report a Chi-square statistic or Chi-square degrees of freedom.";
+        } else {
+          statistic.textContent =
+            `Chi-square statistic: ${result.test_statistic == null ? "—" : Number(result.test_statistic).toFixed(4)}; ` +
+            `degrees of freedom: ${result.degrees_freedom ?? "—"}.`;
+        }
+        contingencyBox.appendChild(statistic);
+
+        const effect = document.createElement("p");
+        effect.style.margin = "5px 0 12px";
+        effect.textContent =
+          `Cramér's V: ${result.cramers_v == null ? "—" : Number(result.cramers_v).toFixed(4)}. ` +
+          (result.test_used === "fisher_exact"
+            ? "The odds ratio is the effect measure reported for Fisher's test; Cramér's V is provided separately as a descriptive association measure."
+            : "Cramér's V describes the strength of association.");
+        contingencyBox.appendChild(effect);
+
+        const makeCountTable = (title, values, rowLabels, colLabels, decimals) => {
+          const section = document.createElement("section");
+          section.style.marginTop = "12px";
+          const titleNode = document.createElement("h4");
+          titleNode.textContent = title;
+          titleNode.style.margin = "0 0 6px";
+          section.appendChild(titleNode);
+
+          const table = document.createElement("table");
+          table.style.cssText = "border-collapse:collapse;width:100%;font-size:12px;";
+          const head = document.createElement("tr");
+          ["Row category", ...colLabels].forEach(label => {
+            const cell = document.createElement("th");
+            cell.textContent = String(label);
+            cell.style.cssText = "padding:7px;text-align:left;border-bottom:1px solid var(--line);";
+            head.appendChild(cell);
+          });
+          const thead = document.createElement("thead");
+          thead.appendChild(head);
+          table.appendChild(thead);
+
+          const tbody = document.createElement("tbody");
+          values.forEach((valuesRow, index) => {
+            const tr = document.createElement("tr");
+            const rowName = document.createElement("td");
+            rowName.textContent = String(rowLabels[index] ?? "");
+            rowName.style.cssText = "padding:7px;border-bottom:1px solid var(--line);";
+            tr.appendChild(rowName);
+            valuesRow.forEach(value => {
+              const td = document.createElement("td");
+              td.textContent = value == null
+                ? "—"
+                : (decimals ? Number(value).toFixed(3) : String(value));
+              td.style.cssText = "padding:7px;border-bottom:1px solid var(--line);";
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+          section.appendChild(table);
+          return section;
+        };
+
+        const rowLabels = result.row_labels || [];
+        const colLabels = result.col_labels || [];
+        if (Array.isArray(result.table)) {
+          contingencyBox.appendChild(
+            makeCountTable("Observed counts", result.table, rowLabels, colLabels, false)
+          );
+        }
+        if (Array.isArray(result.expected_counts)) {
+          contingencyBox.appendChild(
+            makeCountTable("Expected counts under independence", result.expected_counts, rowLabels, colLabels, true)
+          );
+        }
+
+        if (Array.isArray(result.warnings) && result.warnings.length) {
+          const warningTitle = document.createElement("h4");
+          warningTitle.textContent = "Assumption checks";
+          warningTitle.style.margin = "12px 0 5px";
+          contingencyBox.appendChild(warningTitle);
+          const warningList = document.createElement("ul");
+          warningList.style.cssText = "margin:4px 0;padding-left:20px;";
+          result.warnings.forEach(message => {
+            const li = document.createElement("li");
+            li.textContent = message;
+            warningList.appendChild(li);
+          });
+          contingencyBox.appendChild(warningList);
+        }
+
+        const interpretation = document.createElement("p");
+        interpretation.style.marginTop = "12px";
+        interpretation.textContent =
+          Number(result.p_value) < 0.05
+            ? "At the 0.05 significance level, the result provides evidence of an association between the two categorical variables. This does not establish causation."
+            : "At the 0.05 significance level, the result does not provide sufficient evidence of an association between the two categorical variables.";
+        contingencyBox.appendChild(interpretation);
+      }
+    }
+
     const p = data.result?.p_value ?? data.p_value;
     const sig = significanceLabel(p);
     $("pValue").innerHTML = isHeatmap ? "Not applicable" : (p != null
       ? `${p < 0.0001 ? "< 0.0001" : p.toExponential(2)} <span style="font-size:18px;color:${sig.color};margin-left:8px;">${sig.stars}</span>`
       : "—");
     const eff = data.result?.effect_size ?? data.effect_size;
+    const effectLabel = $("effectSizeLabel");
+    if (effectLabel) {
+      effectLabel.textContent = state.type === "contingency"
+        ? (data.result?.effect_type === "odds_ratio" ? "Odds ratio:" : "Cramér's V:")
+        : "Effect size:";
+    }
     $("effectSize").textContent = isHeatmap ? "—" : (eff != null ? Number(eff).toFixed(3) : "—");
     $("sampleSize").textContent = data.n || data.result?.n || "—";
 
@@ -2364,6 +3344,480 @@ $("generateGraphBtn").onclick = async () => {
     $("status").textContent = "Failed.";
   } finally {
     $("generateGraphBtn").disabled = false;
+  }
+};
+
+function updatePosthocOptions() {
+  const recommended = {
+    one_way_anova: "tukey",
+    welch_anova: "games_howell",
+    kruskal_wallis: "dunn"
+  };
+  const selected = $("posthocMethod").value;
+  const effectiveMethod = selected === "auto"
+    ? recommended[window.gmsLastPosthocTest]
+    : selected;
+
+  const label = $("posthocCorrectionLabel");
+  const correction = $("posthocCorrection");
+
+  if (effectiveMethod === "dunn") {
+    label.textContent = "Multiple-comparison correction (Dunn's test)";
+    correction.disabled = false;
+  } else if (effectiveMethod === "games_howell") {
+    label.textContent = "Correction: handled by Games–Howell";
+    correction.disabled = true;
+  } else {
+    label.textContent = "Correction: handled by Tukey HSD";
+    correction.disabled = true;
+  }
+}
+
+$("posthocMethod").onchange = updatePosthocOptions;
+
+$("runPosthocBtn").onclick = async () => {
+  const button = $("runPosthocBtn");
+  const status = $("posthocStatus");
+  const output = $("posthocResults");
+  const mainTest = window.gmsLastPosthocTest;
+
+  if (!mainTest) {
+    status.textContent = "Run the main statistical test first.";
+    return;
+  }
+
+  const file = buildCSV();
+  if (!file) {
+    status.textContent = "Please check the data table and try again.";
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = "Running pairwise comparisons...";
+  output.replaceChildren();
+
+  const form = new FormData();
+  form.append("file", file);
+  form.append("outcome_col", "value");
+  form.append("group_col", "group");
+  form.append("main_test", mainTest);
+  form.append("method", $("posthocMethod").value || "auto");
+  form.append("correction", $("posthocCorrection").value || "holm");
+
+  try {
+    const response = await fetch(API + "/posthoc", {
+      method: "POST",
+      body: form
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || "Post-hoc analysis failed.");
+
+    const result = data.result;
+    const summary = $("posthocSummary");
+    const actions = $("posthocActions");
+    const methodName = result.method || "Post-hoc test";
+    const comparisons = result.comparisons || [];
+    const significant = Number(
+      result.significant_count ??
+      comparisons.filter(item => item.significant).length
+    );
+    const notSignificant = Number(
+      result.not_significant_count ??
+      (comparisons.length - significant)
+    );
+
+    const isDunn = /dunn/i.test(methodName);
+    const hasRawP = isDunn;
+    const hasDifference = !isDunn;
+    const hasCI = comparisons.some(
+      item => item.ci_lower != null && item.ci_upper != null
+    );
+
+    summary.replaceChildren();
+    summary.style.display = "block";
+
+    const summaryTitle = document.createElement("div");
+    summaryTitle.style.fontWeight = "700";
+    summaryTitle.textContent = "Post-hoc results summary";
+    summary.appendChild(summaryTitle);
+
+    const summaryText = document.createElement("div");
+    summaryText.textContent =
+      `${significant} of ${comparisons.length} pairwise comparisons were significant; ` +
+      `${notSignificant} were not significant. ` +
+      `The analysis included ${result.n_groups} groups and ${result.n} observations.`;
+    summary.appendChild(summaryText);
+
+    const methodText = document.createElement("div");
+    methodText.textContent =
+      `Method: ${methodName}. Adjustment: ${result.correction}. ` +
+      `Significance threshold: α = ${result.alpha}.`;
+    summary.appendChild(methodText);
+
+    // Explain the selected procedure and show descriptive group summaries.
+    const explanation = document.createElement("section");
+    explanation.style.cssText =
+      "margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:7px;";
+
+    const explanationTitle = document.createElement("div");
+    explanationTitle.style.fontWeight = "700";
+    explanationTitle.textContent = "Why this post-hoc test?";
+    explanation.appendChild(explanationTitle);
+
+    const rationale = document.createElement("p");
+    rationale.style.cssText = "margin:5px 0 10px;";
+    rationale.textContent = result.method_rationale ||
+      "This post-hoc procedure performs pairwise follow-up comparisons after the selected main test.";
+    explanation.appendChild(rationale);
+
+    const descriptiveTitle = document.createElement("div");
+    descriptiveTitle.style.fontWeight = "700";
+    descriptiveTitle.textContent = "Group descriptive statistics";
+    explanation.appendChild(descriptiveTitle);
+
+    const descriptiveIntro = document.createElement("p");
+    descriptiveIntro.style.cssText = "margin:4px 0 7px;";
+    descriptiveIntro.textContent =
+      "These summaries describe the observed values in each group. They are descriptive statistics, not additional hypothesis tests.";
+    explanation.appendChild(descriptiveIntro);
+
+    const groupSummaries = result.group_summaries || [];
+    const descriptiveTable = document.createElement("table");
+    descriptiveTable.style.cssText =
+      "width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px;";
+
+    const descriptiveHeaders = ["Group", "n", "Mean", "SD", "Median"];
+    const descriptiveHead = document.createElement("tr");
+    descriptiveHeaders.forEach(label => {
+      const th = document.createElement("th");
+      th.textContent = label;
+      th.style.cssText =
+        "text-align:left;padding:6px;border-bottom:1px solid var(--line);";
+      descriptiveHead.appendChild(th);
+    });
+    const descriptiveThead = document.createElement("thead");
+    descriptiveThead.appendChild(descriptiveHead);
+    descriptiveTable.appendChild(descriptiveThead);
+
+    const descriptiveTbody = document.createElement("tbody");
+    const descriptiveNumber = value =>
+      value == null || !Number.isFinite(Number(value))
+        ? "—" : Number(value).toFixed(4);
+
+    groupSummaries.forEach(group => {
+      const tr = document.createElement("tr");
+      [
+        group.group,
+        group.n,
+        descriptiveNumber(group.mean),
+        descriptiveNumber(group.sd),
+        descriptiveNumber(group.median)
+      ].forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = String(value ?? "—");
+        td.style.cssText =
+          "padding:6px;border-bottom:1px solid var(--line);";
+        tr.appendChild(td);
+      });
+      descriptiveTbody.appendChild(tr);
+    });
+    descriptiveTable.appendChild(descriptiveTbody);
+    explanation.appendChild(descriptiveTable);
+
+    if (groupSummaries.length) {
+      const highestNames = (result.highest_mean_groups || []).join(", ");
+      const lowestNames = (result.lowest_mean_groups || []).join(", ");
+      const ranking = document.createElement("p");
+      ranking.style.cssText = "margin:5px 0;";
+      ranking.textContent =
+        `Highest observed mean: ${highestNames} (${descriptiveNumber(result.highest_mean)}). ` +
+        `Lowest observed mean: ${lowestNames} (${descriptiveNumber(result.lowest_mean)}).`;
+      explanation.appendChild(ranking);
+    }
+
+    const intervalTitle = document.createElement("div");
+    intervalTitle.style.fontWeight = "700";
+    intervalTitle.style.marginTop = "9px";
+    intervalTitle.textContent = "How to interpret the 95% confidence interval";
+    explanation.appendChild(intervalTitle);
+
+    const intervalExplanation = document.createElement("p");
+    intervalExplanation.style.cssText = "margin:4px 0;";
+    intervalExplanation.textContent = isDunn
+      ? "This Dunn implementation does not calculate confidence intervals. Its pairwise results are based on group mean ranks."
+      : hasCI
+        ? "Each interval estimates a plausible range for the pairwise mean difference (Group 1 minus Group 2). An interval entirely above zero indicates a higher mean in Group 1; an interval entirely below zero indicates a higher mean in Group 2. An interval containing zero does not establish a difference at the corresponding confidence level."
+        : "Confidence intervals are not available from this procedure's current implementation, so no interval-based conclusion is displayed.";
+    explanation.appendChild(intervalExplanation);
+
+    if (hasCI) {
+      const intervalDetails = document.createElement("ul");
+      intervalDetails.style.cssText = "margin:4px 0;padding-left:20px;";
+      comparisons.forEach(item => {
+        if (item.ci_lower == null || item.ci_upper == null) return;
+        const li = document.createElement("li");
+        const includesZero =
+          Number(item.ci_lower) <= 0 && Number(item.ci_upper) >= 0;
+        li.textContent =
+          `${item.group1} vs ${item.group2}: ` +
+          `${descriptiveNumber(item.ci_lower)} to ${descriptiveNumber(item.ci_upper)}; ` +
+          (includesZero
+            ? "the interval includes zero."
+            : "the interval excludes zero.");
+        intervalDetails.appendChild(li);
+      });
+      explanation.appendChild(intervalDetails);
+    }
+
+    const scientificTitle = document.createElement("div");
+    scientificTitle.style.fontWeight = "700";
+    scientificTitle.style.marginTop = "9px";
+    scientificTitle.textContent = "Scientific interpretation";
+    explanation.appendChild(scientificTitle);
+
+    const scientificText = document.createElement("p");
+    scientificText.style.cssText = "margin:4px 0 0;";
+    scientificText.textContent =
+      "Statistical significance indicates evidence against the relevant null hypothesis under the assumptions of the test. It does not by itself establish biological or clinical importance. Consider the size of the observed differences, measurement units, study design, uncertainty, prior evidence and domain-specific thresholds when interpreting practical relevance.";
+    explanation.appendChild(scientificText);
+
+    summary.appendChild(explanation);
+
+
+    const interpretation = document.createElement("div");
+    interpretation.style.marginTop = "8px";
+
+    const interpretationTitle = document.createElement("div");
+    interpretationTitle.style.fontWeight = "700";
+    interpretationTitle.textContent = "Pairwise interpretation";
+    interpretation.appendChild(interpretationTitle);
+
+    const interpretationIntro = document.createElement("p");
+    interpretationIntro.style.margin = "4px 0 8px";
+    interpretationIntro.textContent = isDunn
+      ? "Dunn's test compares group mean ranks. The direction below refers to higher mean rank, not a difference in raw means."
+      : "Mean differences are calculated as Group 1 minus Group 2. A positive value means Group 1 has the higher mean; a negative value means Group 2 has the higher mean.";
+    interpretation.appendChild(interpretationIntro);
+
+    const interpretationList = document.createElement("ul");
+    interpretationList.style.cssText = "margin:4px 0 0;padding-left:20px;";
+
+    const interpretationP = value => {
+      if (value == null || !Number.isFinite(Number(value))) return "not available";
+      const p = Number(value);
+      if (p <= 0) return "< 1e-300";
+      if (p < 0.001) return p.toExponential(3);
+      return p.toFixed(4);
+    };
+
+    comparisons.forEach(item => {
+      const li = document.createElement("li");
+      li.style.marginBottom = "5px";
+      const resultLabel = item.significant
+        ? "statistically significant"
+        : "not statistically significant";
+      li.textContent =
+        `${item.group1} vs ${item.group2}: ${item.direction || "direction not available"}; ` +
+        `adjusted p = ${interpretationP(item.p_adjusted)}; ${resultLabel}.`;
+      interpretationList.appendChild(li);
+    });
+
+    interpretation.appendChild(interpretationList);
+    summary.appendChild(interpretation);
+
+    const table = document.createElement("table");
+    table.style.width = "100%";
+    table.style.borderCollapse = "collapse";
+    table.style.fontSize = "12px";
+
+    const headers = ["Group 1", "Group 2"];
+    if (hasDifference) headers.push("Mean difference (Group 1 − Group 2)");
+    if (isDunn) headers.push("Z statistic");
+    if (hasCI) headers.push("95% CI");
+    if (hasRawP) headers.push("Raw p-value");
+    headers.push("Adjusted p-value", "Direction", "Significance");
+
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+
+    headers.forEach(label => {
+      const th = document.createElement("th");
+      th.textContent = label;
+      th.style.cssText =
+        "text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;";
+      headRow.appendChild(th);
+    });
+
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const formatP = value => {
+      if (value == null || !Number.isFinite(Number(value))) return "—";
+      const p = Number(value);
+      if (p <= 0) return "< 1e-300";
+      if (p < 0.001) return p.toExponential(3);
+      return p.toFixed(4);
+    };
+
+    const formatNumber = value =>
+      value == null || !Number.isFinite(Number(value))
+        ? "—" : Number(value).toFixed(4);
+
+    const tbody = document.createElement("tbody");
+
+    comparisons.forEach(item => {
+      const row = document.createElement("tr");
+      const values = [item.group1, item.group2];
+
+      if (hasDifference) values.push(formatNumber(item.difference));
+      if (isDunn) values.push(formatNumber(item.statistic));
+
+      if (hasCI) {
+        values.push(
+          item.ci_lower == null || item.ci_upper == null
+            ? "Not available"
+            : `${formatNumber(item.ci_lower)} to ${formatNumber(item.ci_upper)}`
+        );
+      }
+
+      if (hasRawP) values.push(formatP(item.p_raw));
+
+      values.push(
+        formatP(item.p_adjusted),
+        item.direction || "—",
+        item.significant ? "Significant" : "Not significant"
+      );
+
+      values.forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = String(value ?? "—");
+        td.style.cssText =
+          "padding:8px;border-bottom:1px solid var(--line);vertical-align:top;";
+        row.appendChild(td);
+      });
+
+      tbody.appendChild(row);
+    });
+
+    table.appendChild(tbody);
+    output.appendChild(table);
+
+    const note = document.createElement("p");
+    note.style.cssText = "font-size:11px;color:var(--muted);line-height:1.6;";
+    note.textContent = isDunn
+      ? "Dunn's test reports rank-based Z statistics. Raw and adjusted p-values are shown. Mean differences and confidence intervals are not calculated by this implementation."
+      : `${methodName} reports adjusted pairwise p-values. A separate unadjusted raw p-value is not supplied by this procedure in this implementation. Confidence intervals are shown where available.`;
+    output.appendChild(note);
+
+    const reportLines = [
+      "GmS Stat — Post-hoc pairwise comparison report",
+      `Method: ${methodName}`,
+      ...(isDunn ? [] : ["Mean difference: Group 1 minus Group 2"]),
+      `Adjustment: ${result.correction}`,
+      `Groups: ${result.n_groups}`,
+      `Observations: ${result.n}`,
+      `Comparisons: ${comparisons.length}`,
+      `Significant comparisons: ${significant}`,
+      `Non-significant comparisons: ${notSignificant}`,
+      `Significance threshold: alpha = ${result.alpha}`,
+      "",
+      "WHY THIS TEST WAS SELECTED",
+      result.method_rationale || "Post-hoc follow-up comparisons after the selected main test.",
+      "",
+      "GROUP DESCRIPTIVE STATISTICS",
+      ...((result.group_summaries || []).map(group =>
+        `${group.group}; n=${group.n}; mean=${formatNumber(group.mean)}; ` +
+        `SD=${formatNumber(group.sd)}; median=${formatNumber(group.median)}`
+      )),
+      `Highest observed mean group(s): ${(result.highest_mean_groups || []).join(", ")}`,
+      `Lowest observed mean group(s): ${(result.lowest_mean_groups || []).join(", ")}`,
+      "",
+      "INTERPRETATION NOTE",
+      isDunn
+        ? "Dunn's test compares mean ranks, not raw means. Descriptive means above are not the test statistic."
+        : "Pairwise mean differences use Group 1 minus Group 2. A confidence interval excluding zero indicates a difference at the corresponding confidence level.",
+      "Statistical significance does not by itself establish biological or clinical importance.",
+      "",
+      ...comparisons.map(item =>
+        `${item.group1} vs ${item.group2}; ` +
+        `${isDunn ? "Z statistic" : "Mean difference (Group 1 − Group 2)"}: ` +
+        `${formatNumber(isDunn ? item.statistic : item.difference)}; ` +
+        `95% CI: ${item.ci_lower != null && item.ci_upper != null ? `${formatNumber(item.ci_lower)} to ${formatNumber(item.ci_upper)}` : "not available"}; ` +
+        `Raw p: ${formatP(item.p_raw)}; ` +
+        `Adjusted p-value: ${formatP(item.p_adjusted)}; ` +
+        `Direction: ${item.direction || "not reported"}; ` +
+        `Result: ${item.significant ? "Significant" : "Not significant"}`
+      )
+    ];
+
+    const reportText = reportLines.join("\n");
+
+    $("copyPosthocReport").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(reportText);
+        status.textContent = "Statistical report copied.";
+      } catch (error) {
+        status.textContent = "Could not copy automatically. Please use the results table.";
+      }
+    };
+
+    $("downloadPosthocCsv").onclick = () => {
+      const csvHeaders = [
+        "Group 1", "Group 2",
+        "Group 1 n", "Group 1 mean", "Group 1 SD", "Group 1 median",
+        "Group 2 n", "Group 2 mean", "Group 2 SD", "Group 2 median",
+        isDunn ? "Z statistic" : "Mean difference (Group 1 - Group 2)",
+        ...(hasCI ? ["95% CI lower", "95% CI upper"] : []),
+        ...(hasRawP ? ["Raw p-value"] : []),
+        "Adjusted p-value", "Direction", "Significance"
+      ];
+
+      const csvRows = comparisons.map(item => [
+        item.group1,
+        item.group2,
+        ...(() => {
+          const groups = result.group_summaries || [];
+          const first = groups.find(group => group.group === item.group1) || {};
+          const second = groups.find(group => group.group === item.group2) || {};
+          return [
+            first.n, first.mean, first.sd, first.median,
+            second.n, second.mean, second.sd, second.median
+          ];
+        })(),
+        isDunn ? item.statistic : item.difference,
+        ...(hasCI ? [item.ci_lower, item.ci_upper] : []),
+        ...(hasRawP ? [item.p_raw] : []),
+        item.p_adjusted,
+        item.direction || "",
+        item.significant ? "Significant" : "Not significant"
+      ]);
+
+      const escapeCsv = value => {
+        const text = value == null ? "" : String(value);
+        return '"' + text.replace(/"/g, '""') + '"';
+      };
+
+      const csv = [csvHeaders, ...csvRows]
+        .map(row => row.map(escapeCsv).join(","))
+        .join("\r\n");
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "GmS_Stat_Posthoc_Results.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    };
+
+    actions.style.display = "flex";
+    status.textContent = "Post-hoc analysis completed.";
+  } catch (error) {
+    status.textContent = "Post-hoc analysis failed: " + error.message;
+  } finally {
+    button.disabled = false;
   }
 };
 
@@ -2403,6 +3857,9 @@ function renderAssumptionBox(report) {
   const help = $ss("ss_method_help");
   const calc = $ss("ss_calculate");
   if (!method || !fields || !calc) return;
+
+  let recommendationReady = false;
+  let buddyScenario = "";
 
   const definitions = {
     one_effect: {
@@ -2497,24 +3954,60 @@ function renderAssumptionBox(report) {
     const isOptional = id === "population_size";
     return `<div style="margin:10px 0;">
       <label for="ss_${id}" style="display:block;font-weight:650;font-size:13px;margin-bottom:5px;">${label}</label>
-      <input id="ss_${id}" ${isText ? 'type="text"' : 'type="number"'} ${isText ? '' : `step="${step}"`} ${isOptional ? 'min="1"' : ''} value="${value}" ${isOptional ? '' : 'required'} style="width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;">
+      <input id="ss_${id}" ${isText ? 'type="text"' : 'type="number"'} ${isText ? '' : `step="${step}"`} ${isOptional ? 'min="1"' : ''} value="" ${isOptional ? '' : 'required'} style="width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;">
     </div>`;
   }
 
   function renderMethod() {
     const d = definitions[method.value];
-    if (!d) return;
+
+    if (!recommendationReady || !d) {
+      fields.innerHTML = "";
+      fields.style.display = "none";
+      help.textContent = "Ask GmS Buddy for a recommendation, or open Advanced to choose a calculation manually.";
+      $ss("ss_common_settings").style.display = "none";
+      $ss("ss_precision_settings").style.display = "none";
+      calc.style.display = "none";
+      $ss("ss_error").textContent = "";
+      $ss("ss_error").style.display = "none";
+      $ss("ss_result").style.display = "none";
+      $ss("ss_empty").style.display = "block";
+      return;
+    }
+
     fields.innerHTML = d.inputs.map(inputHTML).join("");
+    fields.style.display = "block";
     help.textContent = d.description;
     $ss("ss_common_settings").style.display = d.precision ? "none" : "block";
     $ss("ss_precision_settings").style.display = d.precision ? "block" : "none";
+    calc.style.display = "block";
     $ss("ss_error").style.display = "none";
     $ss("ss_result").style.display = "none";
     $ss("ss_empty").style.display = "block";
     calc.textContent = "Calculate required sample size";
   }
 
-  method.addEventListener("change", renderMethod);
+  method.addEventListener("change", () => {
+    buddyScenario = "";
+    renderMethod();
+  });
+
+  const advancedMethod = $ss("ss_advanced_method");
+  advancedMethod?.addEventListener("toggle", () => {
+    if (advancedMethod.open) {
+      recommendationReady = true;
+      buddyScenario = "";
+      renderMethod();
+    }
+  });
+
+  // A fresh visit starts with no calculation selected for the student.
+  if (advancedMethod) advancedMethod.open = false;
+  recommendationReady = false;
+  $ss("ss_error").textContent = "";
+  $ss("ss_error").style.display = "none";
+  $ss("ss_result").style.display = "none";
+  $ss("ss_empty").style.display = "block";
   renderMethod();
 
   function number(id, label, optional=false) {
@@ -2585,7 +4078,255 @@ function renderAssumptionBox(report) {
     container.appendChild(row);
   }
 
+  function validateVariabilityConsistency(key, payload) {
+    const basis = $ss("ss_evidence_basis")?.value || "unknown";
+
+    // A meaningful-difference evidence pathway requires a documented SD.
+    // Other evidence pathways are checked whenever an SD is supplied.
+    const documentedText =
+      ($ss("ss_variability_estimate")?.value || "").trim();
+
+    if (!documentedText) {
+      if (basis === "meaningful") {
+        throw new Error(
+          "Study evidence required: enter a positive, evidence-supported " +
+          "variability/SD estimate."
+        );
+      }
+
+      // Pilot, published, dataset and specialist pathways may leave this
+      // optional documentation field blank.
+      return true;
+    }
+
+    const documented = Number(documentedText);
+
+    if (!Number.isFinite(documented) || documented <= 0) {
+      throw new Error(
+        "Enter a positive, finite, evidence-supported variability/SD estimate."
+      );
+    }
+
+    let calculationSD = null;
+    let description = "";
+
+    switch (key) {
+      case "one_raw":
+        calculationSD = Number(payload.standard_deviation);
+        description = "the one-sample standard deviation";
+        break;
+
+      case "ind_raw": {
+        const sd1 = Number(payload.sd_group_1);
+        const sd2 = Number(payload.sd_group_2);
+        if (
+          !Number.isFinite(sd1) || sd1 <= 0 ||
+          !Number.isFinite(sd2) || sd2 <= 0
+        ) {
+          throw new Error(
+            "Enter valid positive standard deviations for both groups."
+          );
+        }
+
+        // Match the backend exactly: equal-weight pooled SD.
+        // The allocation ratio affects group allocation, not this SD.
+        calculationSD = Math.sqrt(
+          (sd1 * sd1 + sd2 * sd2) / 2
+        );
+        description = "the pooled SD for the two groups";
+        break;
+      }
+
+      case "paired_raw":
+        calculationSD = Number(payload.sd_of_differences);
+        description = "the SD of paired differences";
+        break;
+
+      case "anova_raw":
+        calculationSD = Number(payload.common_standard_deviation);
+        description = "the common within-group SD";
+        break;
+
+      case "mean_precision":
+      case "mean_precision_normal":
+        calculationSD = Number(payload.standard_deviation);
+        description = "the standard deviation used for mean precision";
+        break;
+
+      default:
+        // Effect-size methods and proportion methods do not have
+        // a directly comparable raw SD input in this calculator.
+        return true;
+    }
+
+    if (!Number.isFinite(calculationSD) || calculationSD <= 0) {
+      throw new Error(
+        "The calculator's variability input is missing or invalid. " +
+        "Check the selected method's SD field."
+      );
+    }
+
+    const difference = Math.abs(documented - calculationSD);
+    const tolerance = Math.max(1e-8, Math.abs(calculationSD) * 0.01);
+
+    if (difference > tolerance) {
+      const format = value => Number(value).toPrecision(8);
+
+      const variabilityField = $ss("ss_variability_estimate");
+      if (variabilityField) variabilityField.focus();
+
+      throw new Error(
+        "Variability consistency check failed. The documented estimate " +
+        "(" + format(documented) + ") does not match " + description +
+        " entered in the calculator (" + format(calculationSD) + "). " +
+        "Check that both values use the same measurement units and " +
+        "represent the same variability assumption. The permitted " +
+        "rounding difference is 1%. No sample-size calculation was run."
+      );
+    }
+
+    return true;
+  }
+
+  function validateEvidencePathway() {
+    const pilot = $ss("ss_pilot_status")?.value || "unknown";
+    const basis = $ss("ss_evidence_basis")?.value || "unknown";
+    const source = ($ss("ss_evidence_source")?.value || "").trim();
+    const url = ($ss("ss_evidence_url")?.value || "").trim();
+    const rationale = source;
+    const differenceText =
+      ($ss("ss_meaningful_difference")?.value || "").trim();
+    const difference = Number(differenceText);
+
+    const pathway = $ss("ss_evidence_pathway");
+
+    function reject(message, fieldId) {
+      const field = fieldId ? $ss(fieldId) : null;
+      if (field) field.focus();
+      throw new Error("Study evidence required: " + message);
+    }
+
+    // Evidence documentation is optional for an initial planning scenario.
+    // The result will be clearly labelled as provisional when no evidence
+    // basis has been supplied. Selecting a specific evidence basis still
+    // activates the corresponding checks below.
+    if (basis === "unknown") {
+      return true;
+    }
+
+    if (pathway) pathway.open = true;
+
+    if (basis === "pilot") {
+      if (pilot !== "yes") {
+        reject(
+          "Pilot data are selected as the evidence basis, but pilot-data " +
+          "availability has not been confirmed. Confirm that pilot data " +
+          "exist or select another evidence basis.",
+          "ss_pilot_status"
+        );
+      }
+      if (!source) {
+        reject(
+          "Describe the pilot or preliminary study supporting your " +
+          "assumptions in the source field.",
+          "ss_evidence_source"
+        );
+      }
+    }
+
+    if (
+      basis === "published" ||
+      basis === "dataset" ||
+      basis === "specialist"
+    ) {
+      if (!source && !url) {
+        reject(
+          "Provide a study citation, dataset identifier, adviser " +
+          "description, DOI, or source URL.",
+          "ss_evidence_source"
+        );
+      }
+    }
+
+    if (basis === "meaningful") {
+      if (!rationale) {
+        reject(
+          "Explain why the selected difference or target is scientifically " +
+          "meaningful for your research question and outcome.",
+          "ss_evidence_source"
+        );
+      }
+
+      if (
+        !differenceText ||
+        !Number.isFinite(difference) ||
+        difference === 0
+      ) {
+        reject(
+          "Enter a nonzero, scientifically justified difference or target " +
+          "in the outcome's measurement units.",
+          "ss_meaningful_difference"
+        );
+      }
+
+      // Raw mean-based and mean-precision methods also need
+      // documented evidence supporting their variability/SD assumption.
+      const rawMeanMethods = new Set([
+        "one_raw",
+        "ind_raw",
+        "paired_raw",
+        "anova_raw",
+        "mean_precision",
+        "mean_precision_normal"
+      ]);
+
+      const selectedMethod = method?.value || "";
+      if (rawMeanMethods.has(selectedMethod)) {
+        const variabilityText =
+          ($ss("ss_variability_estimate")?.value || "").trim();
+        const variability = Number(variabilityText);
+
+        if (
+          !variabilityText ||
+          !Number.isFinite(variability) ||
+          variability <= 0
+        ) {
+          reject(
+            "This calculation method requires an evidence-supported, " +
+            "positive expected variability/SD. Enter the justified value " +
+            "in the variability field and document its source.",
+            "ss_variability_estimate"
+          );
+        }
+      }
+    }
+
+    return true;
+  }
+
+  // Keep the pilot-data choice consistent with the researcher's answer.
+  const pilotStatusField = $ss("ss_pilot_status");
+  const evidenceBasisField = $ss("ss_evidence_basis");
+
+  pilotStatusField?.addEventListener("change", () => {
+    if (!pilotStatusField || !evidenceBasisField) return;
+
+    if (
+      pilotStatusField.value !== "yes" &&
+      evidenceBasisField.value === "pilot"
+    ) {
+      evidenceBasisField.value = "unknown";
+    } else if (
+      pilotStatusField.value === "yes" &&
+      evidenceBasisField.value === "unknown"
+    ) {
+      evidenceBasisField.value = "pilot";
+    }
+  });
+
   let lastReport = "";
+  let lastCalculatedKey = null;
+  let lastCalculatedPayload = null;
 
   calc.addEventListener("click", async () => {
     const key = method.value;
@@ -2595,7 +4336,9 @@ function renderAssumptionBox(report) {
     calc.disabled = true;
     calc.textContent = "Calculating…";
     try {
+      validateEvidencePathway();
       const payload = buildPayload(key);
+      validateVariabilityConsistency(key, payload);
       const response = await fetch(API + "/sample-size" + d.endpoint, {
         method: "POST",
         headers: {"Content-Type":"application/json"},
@@ -2617,18 +4360,83 @@ function renderAssumptionBox(report) {
       $ss("ss_analysis_n").textContent = Number(analysis).toLocaleString();
       $ss("ss_recruitment_n").textContent = Number(recruitment).toLocaleString();
 
-      let analysisLabel = "Independent experimental units required for analysis";
-      let recruitmentLabel = "Units to recruit or prepare, allowing for dropout";
-      if (key === "ind_effect" || key === "ind_raw" || key === "two_prop") {
-        analysisLabel = `${data.n_group_1} in Group 1 + ${data.n_group_2} in Group 2`;
-        recruitmentLabel = `${data.recruitment_group_1} in Group 1 + ${data.recruitment_group_2} in Group 2`;
-      } else if (key === "anova_effect" || key === "anova_raw") {
-        analysisLabel = `${data.n_per_group} per group × ${data.n_groups} groups`;
-        recruitmentLabel = `${data.recruitment_per_group} per group; total ${data.recruitment_total_n}`;
-      } else if (key === "paired_effect" || key === "paired_raw") {
-        analysisLabel = `${data.analysis_n_pairs} complete pairs (${data.analysis_total_observations} observations)`;
-        recruitmentLabel = `${data.recruitment_n_pairs} pairs to recruit; each pair has two measurements`;
+      // Describe the calculated sample size using the researcher's
+      // selected experimental unit. This changes labels only, not N.
+      const selectedUnit = ($ss("ss_unit")?.value || "").toLowerCase();
+      const selectedArea = $ss("ss_area")?.value || "other";
+
+      let unitSingular = "independent experimental unit";
+      let unitPlural = "independent experimental units";
+
+      if (selectedUnit.includes("cage")) {
+        unitSingular = "cage";
+        unitPlural = "cages";
+      } else if (selectedUnit.includes("tank") || selectedUnit.includes("aquarium")) {
+        unitSingular = "tank";
+        unitPlural = "tanks";
+      } else if (selectedUnit.includes("pen") || selectedUnit.includes("enclosure")) {
+        unitSingular = "pen/enclosure";
+        unitPlural = "pens/enclosures";
+      } else if (selectedUnit.includes("litter") || selectedUnit.includes("nest")) {
+        unitSingular = "litter/nest";
+        unitPlural = "litters/nests";
+      } else if (selectedUnit.includes("individual animal")) {
+        unitSingular = "animal";
+        unitPlural = "animals";
+      } else if (selectedUnit.includes("patient") || selectedUnit.includes("participant")) {
+        unitSingular = "patient/participant";
+        unitPlural = "patients/participants";
+      } else if (selectedUnit.includes("donor") || selectedUnit.includes("specimen")) {
+        unitSingular = "independent donor/specimen";
+        unitPlural = "independent donors/specimens";
+      } else if (selectedUnit.includes("cell culture")) {
+        unitSingular = "independent cell culture";
+        unitPlural = "independent cell cultures";
+      } else if (selectedUnit.includes("treated well")) {
+        unitSingular = "independently treated well";
+        unitPlural = "independently treated wells";
+      } else if (selectedUnit.includes("flask")) {
+        unitSingular = "independent flask";
+        unitPlural = "independent flasks";
+      } else if (selectedUnit.includes("plant") || selectedUnit.includes("plot")) {
+        unitSingular = "plant/plot experimental unit";
+        unitPlural = "plant/plot experimental units";
+      } else if (selectedUnit.includes("sample")) {
+        unitSingular = "independent sample";
+        unitPlural = "independent samples";
       }
+
+      let analysisLabel =
+        `${Number(analysis).toLocaleString()} ${unitPlural} required for analysis`;
+      let recruitmentLabel =
+        `${Number(recruitment).toLocaleString()} ${unitPlural} to recruit or prepare, allowing for dropout`;
+
+      if (key === "ind_effect" || key === "ind_raw" || key === "two_prop") {
+        analysisLabel =
+          `Group 1: ${data.n_group_1} ${unitPlural}; ` +
+          `Group 2: ${data.n_group_2} ${unitPlural}`;
+
+        recruitmentLabel =
+          `Group 1: ${data.recruitment_group_1} ${unitPlural}; ` +
+          `Group 2: ${data.recruitment_group_2} ${unitPlural}; ` +
+          `total: ${data.recruitment_total_n}`;
+      } else if (key === "anova_effect" || key === "anova_raw") {
+        analysisLabel =
+          `${data.n_per_group} ${unitPlural} per group × ${data.n_groups} groups`;
+
+        recruitmentLabel =
+          `${data.recruitment_per_group} ${unitPlural} per group; ` +
+          `total: ${data.recruitment_total_n}`;
+      } else if (key === "paired_effect" || key === "paired_raw") {
+        analysisLabel =
+          `${data.analysis_n_pairs} complete pairs ` +
+          `(${data.analysis_total_observations} linked observations)`;
+
+        recruitmentLabel =
+          `${data.recruitment_n_pairs} complete pairs to recruit; ` +
+          `each pair contributes two linked measurements`;
+      }
+
       $ss("ss_analysis_label").textContent = analysisLabel;
       $ss("ss_recruitment_label").textContent = recruitmentLabel;
 
@@ -2653,6 +4461,27 @@ function renderAssumptionBox(report) {
       addRow(details,"Calculation method",data.method || "Statistical sample-size method");
 
       const cautions = [];
+
+      if (buddyScenario) {
+        cautions.push(buddyScenario);
+      }
+
+      // Clearly distinguish an unverified planning scenario from an
+      // evidence-supported calculation.
+      const evidenceBasis =
+        $ss("ss_evidence_basis")?.value || "unknown";
+
+      if (evidenceBasis === "unknown") {
+        cautions.push(
+          "PROVISIONAL PLANNING SCENARIO: No pilot data, publication, " +
+          "dataset or other evidence source has been documented for these " +
+          "assumptions. The calculated sample size is conditional on the " +
+          "values entered. Review and justify the expected difference, " +
+          "variability and other assumptions using relevant evidence before " +
+          "finalising your research protocol."
+        );
+      }
+
       if (data.caution) cautions.push(data.caution);
       if (data.assumption) cautions.push(data.assumption);
       if (key === "ind_effect" || key === "ind_raw") {
@@ -2674,9 +4503,23 @@ function renderAssumptionBox(report) {
         cautions.push("For cell experiments, count independent biological cultures or independently treated units. Technical wells from the same biological preparation are not automatically independent replicates.");
       }
       if ($ss("ss_area").value === "animal") {
-        cautions.push("Use the animal as the experimental unit only when each animal is independently assigned and measured. Account for litter, cage or other clustering where applicable.");
+        if (
+          selectedUnit.includes("cage") ||
+          selectedUnit.includes("tank") ||
+          selectedUnit.includes("aquarium") ||
+          selectedUnit.includes("pen") ||
+          selectedUnit.includes("enclosure") ||
+          selectedUnit.includes("litter") ||
+          selectedUnit.includes("nest")
+        ) {
+          cautions.push("The reported unit is the selected cluster (not each animal inside it). This calculation is not cluster-adjusted. Do not interpret the result as the number of animals; obtain a cluster-aware calculation before finalising the design.");
+        } else {
+          cautions.push("Use the animal as the experimental unit only when each animal is independently assigned and measured. Account for litter, cage or other clustering where applicable.");
+        }
       }
       $ss("ss_result_caution").textContent = cautions.join(" ");
+      lastCalculatedKey = key;
+      lastCalculatedPayload = {...payload};
       lastReport = [
         "GmS Stat — Sample Size Calculation",
         "Research area: " + $ss("ss_area").selectedOptions[0].textContent,
@@ -2687,6 +4530,7 @@ function renderAssumptionBox(report) {
         analysisLabel,
         recruitmentLabel,
         ...Array.from(details.children).map(r => r.innerText.replace(/\s+/g," ").trim()),
+        evidenceRecordText(),
         "Notes: " + cautions.join(" ")
       ].join("\n");
     } catch (e) {
@@ -2695,6 +4539,157 @@ function renderAssumptionBox(report) {
     } finally {
       calc.disabled = false;
       calc.textContent = "Calculate required sample size";
+    }
+  });
+
+  function sensitivityPayload(key, originalPayload, multiplier) {
+    const p = {...originalPayload};
+
+    if (Object.prototype.hasOwnProperty.call(p, "effect_size")) {
+      p.effect_size *= multiplier;
+
+    } else if (key === "one_raw") {
+      p.expected_mean =
+        p.null_mean + (p.expected_mean - p.null_mean) * multiplier;
+
+    } else if (key === "ind_raw") {
+      p.mean_group_2 =
+        p.mean_group_1 + (p.mean_group_2 - p.mean_group_1) * multiplier;
+
+    } else if (key === "paired_raw") {
+      p.mean_difference *= multiplier;
+
+    } else if (key === "anova_raw") {
+      const centre =
+        p.group_means.reduce((a, b) => a + b, 0) / p.group_means.length;
+      p.group_means =
+        p.group_means.map(value => centre + (value - centre) * multiplier);
+
+    } else if (key === "two_prop") {
+      p.proportion_group_2 =
+        p.proportion_group_1 +
+        (p.proportion_group_2 - p.proportion_group_1) * multiplier;
+
+      if (p.proportion_group_2 <= 0 || p.proportion_group_2 >= 1) {
+        throw new Error(
+          "This scenario moves the second proportion outside the valid range (0, 1). Choose a smaller multiplier."
+        );
+      }
+
+    } else if (
+      key === "mean_precision" ||
+      key === "mean_precision_normal"
+    ) {
+      p.standard_deviation *= multiplier;
+
+    } else {
+      throw new Error(
+        "Sensitivity analysis is not implemented for this calculation method. The primary result is unchanged."
+      );
+    }
+
+    return p;
+  }
+
+  $ss("ss_run_sensitivity")?.addEventListener("click", async () => {
+    const output = $ss("ss_sensitivity_results");
+    const button = $ss("ss_run_sensitivity");
+    const key = method.value;
+    const definition = definitions[key];
+
+    try {
+      const low = Number($ss("ss_sensitivity_low").value);
+      const high = Number($ss("ss_sensitivity_high").value);
+
+      if (!Number.isFinite(low) || !Number.isFinite(high) ||
+          low <= 0 || high <= 0 || low >= high || high > 5) {
+        throw new Error("Enter two positive multipliers, with the lower scenario smaller than the higher scenario and neither greater than 5.");
+      }
+
+      if (
+        !definition ||
+        !recommendationReady ||
+        lastCalculatedKey !== key ||
+        !lastCalculatedPayload
+      ) {
+        throw new Error(
+          "Calculate the primary sample size for the currently selected method first."
+        );
+      }
+
+      validateEvidencePathway();
+      const base = buildPayload(key);
+      validateVariabilityConsistency(key, base);
+
+      if (JSON.stringify(base) !== JSON.stringify(lastCalculatedPayload)) {
+        throw new Error(
+          "The calculation inputs have changed. Recalculate the primary sample size before running sensitivity scenarios."
+        );
+      }
+      const scenarios = [
+        {label: "Lower scenario", multiplier: low},
+        {label: "Higher scenario", multiplier: high}
+      ];
+
+      button.disabled = true;
+      button.textContent = "Running scenarios...";
+      output.textContent = "";
+
+      const variedAssumption =
+        key === "mean_precision" || key === "mean_precision_normal"
+          ? "Expected standard deviation (SD)"
+          : "Expected effect size or group difference";
+
+      const lines = [
+        "SENSITIVITY ANALYSIS",
+        "Primary calculation: " + definition.title,
+        "Varied assumption: " + variedAssumption,
+        "Multipliers are applied to this assumption, not to the final sample size."
+      ];
+
+      for (const scenario of scenarios) {
+        const payload = sensitivityPayload(key, base, scenario.multiplier);
+        const response = await fetch(API + "/sample-size" + definition.endpoint, {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.detail || "A sensitivity scenario could not be calculated.");
+        }
+
+        const analysis = data.analysis_n ?? data.analysis_n_pairs ?? data.analysis_total_n;
+        const recruitment = data.recruitment_n ?? data.recruitment_n_pairs ?? data.recruitment_total_n;
+
+        if (!Number.isFinite(Number(analysis)) || !Number.isFinite(Number(recruitment))) {
+          throw new Error("The server returned incomplete sensitivity results.");
+        }
+
+        lines.push(
+          scenario.label + " (multiplier " + scenario.multiplier + "): " +
+          "analysis n = " + Number(analysis).toLocaleString() +
+          "; recruitment target = " + Number(recruitment).toLocaleString()
+        );
+      }
+
+      lines.push("These are scenario calculations based on the assumptions you supplied. They are not confidence limits or verified estimates.");
+      const sensitivityReport = lines.join("\n");
+      output.textContent = sensitivityReport;
+
+      if (lastReport) {
+        lastReport = lastReport.replace(
+          /\n\nSENSITIVITY ANALYSIS[\s\S]*$/,
+          ""
+        );
+        lastReport += "\n\n" + sensitivityReport;
+      }
+    } catch (error) {
+      output.textContent = error.message || "Sensitivity analysis failed.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "Run sensitivity scenarios";
     }
   });
 
@@ -2715,39 +4710,461 @@ function renderAssumptionBox(report) {
     }
   });
 
-  $ss("ss_suggest").addEventListener("click", () => {
-    const goal = $ss("ss_goal").value;
-    const relation = $ss("ss_relationship").value;
-    let key, explanation;
-    if (goal === "compare") {
-      if (relation === "paired") {
-        key = "paired_raw";
-        explanation = "Your observations are paired. Use the paired-means method and provide the expected mean difference and SD of paired differences.";
-      } else {
-        key = "ind_raw";
-        explanation = "For two independent groups, use independent means. You will need expected means and SDs for both groups.";
-        if (relation === "unknown") explanation += " Confirm whether observations are truly independent before calculating.";
-      }
-    } else if (goal === "paired") {
-      key = "paired_raw";
-      explanation = "For the same subjects or matched samples, use a paired-means calculation.";
-    } else if (goal === "anova") {
-      key = "anova_raw";
-      explanation = "For three or more independent group means, one-way ANOVA may be suitable. Enter the expected group means and common within-group SD.";
-    } else if (goal === "proportions") {
-      key = "two_prop";
-      explanation = "For two independent percentages or event rates, use the two-proportions calculation.";
-    } else if (goal === "mean") {
-      key = "mean_precision";
-      explanation = "For estimating one population mean to a desired precision, use the t-based mean precision calculation.";
-    } else {
-      key = "prop_precision";
-      explanation = "For estimating prevalence or one population proportion, use Cochran's proportion precision calculation.";
+  const buddyRecommendButton = $ss("ss_buddy_recommend");
+  const buddyRecommendation = $ss("ss_buddy_recommendation");
+
+  // Beginner-friendly explanation linked to the researcher's study choices.
+  const beginnerExplanation = $ss("ss_beginner_explanation");
+  const studyChoicesReviewed = new Set();
+
+  function updateBeginnerExplanation() {
+    if (!beginnerExplanation) return;
+
+    // Unchanged selectors are working defaults, not researcher-confirmed facts.
+    if (studyChoicesReviewed.size < 4) {
+      beginnerExplanation.textContent =
+        "Start by describing your research question to GmS Buddy. The optional " +
+        "study-design settings have starting selections that Buddy can use to " +
+        "make an initial recommendation.\n\n" +
+        "Check the working objective, outcome, group number and relationship " +
+        "shown in Buddy's recommendation. Change any setting that does not " +
+        "match your actual experiment.\n\n" +
+        "Important: count independent experimental units. Repeated readings " +
+        "and technical replicates do not automatically count as independent " +
+        "biological samples.";
+      return;
     }
-    method.value = key;
-    renderMethod();
-    $ss("ss_suggestion").style.display = "block";
-    $ss("ss_suggestion").textContent = explanation + " The calculator has selected this method; review the inputs and assumptions before proceeding.";
+
+    const goal = $ss("ss_buddy_goal")?.value || "compare";
+    const outcome = $ss("ss_buddy_outcome")?.value || "continuous";
+    const groups = $ss("ss_buddy_groups")?.value || "2";
+    const relationship = $ss("ss_buddy_relationship")?.value || "unknown";
+
+    const goalDescriptions = {
+      compare:
+        "Your objective is to compare groups or conditions. A power-based calculation may be appropriate when the research question is about detecting a specified difference. It needs a defensible expected difference and variability, as well as power and alpha.",
+      estimate:
+        "Your objective is to estimate a population value. A precision-based calculation plans the width of a confidence interval. It needs a confidence level, a desired margin of error and an evidence-supported variability or proportion estimate. This is not an 80% or 95% power calculation.",
+      association:
+        "Your objective is to investigate a relationship between variables. The appropriate model and sample-size method depend on the variables, their measurement scales and the study design. The current module does not provide every association calculator.",
+      dose:
+        "Your objective is to investigate a dose or concentration response. The full dose range and response pattern matter. A simple comparison of two group means may not answer this question; a specialised design may be needed.",
+      survival:
+        "Your objective is to study time until an event. Planning usually depends on expected events, follow-up duration, censoring and the model. Do not use an ordinary mean-comparison calculation as a substitute.",
+      diagnostic:
+        "Your objective is diagnostic accuracy. Planning commonly considers sensitivity, specificity, prevalence and the required precision. The current module does not provide a validated diagnostic-accuracy sample-size calculator.",
+      agreement:
+        "Your objective is agreement between measurements or methods, not simply a difference between averages. A suitable agreement measure and its own planning method are required."
+    };
+
+    const outcomeDescriptions = {
+      continuous: "Outcome: a numerical measurement, such as concentration, weight or expression level.",
+      binary: "Outcome: two categories, such as positive/negative or success/failure.",
+      count: "Outcome: a count, such as colonies, events or organisms.",
+      ordinal: "Outcome: an ordered category or score, such as a severity scale.",
+      survival: "Outcome: time until an event.",
+      diagnostic: "Outcome: a diagnostic classification or accuracy measure."
+    };
+
+    const groupDescriptions = {
+      "1": "You selected one group or population.",
+      "2": "You selected two groups or conditions.",
+      "3plus": "You selected three or more groups or conditions."
+    };
+
+    const relationshipDescriptions = {
+      independent:
+        "Design: independent groups. The units in one group are separate from those in the other group. Count independent experimental units in each group.",
+      paired:
+        "Design: paired observations. Each unit has a linked partner or two linked measurements, such as before and after treatment. The calculation needs information about the within-pair differences. Count complete pairs, not individual readings as unrelated samples.",
+      repeated:
+        "Design: repeated measurements. The same units are measured across multiple times or conditions. Measurements from one unit are correlated; a repeated-measures method may be needed and is not interchangeable with ordinary independent-groups ANOVA.",
+      clustered:
+        "Design: clustered observations. Units are grouped within larger clusters, such as cages, schools, farms or centres. Within-cluster similarity affects sample size. The current engine does not calculate cluster-adjusted sample sizes.",
+      unknown:
+        "Design: not yet established. Decide whether observations come from separate units, matched units, repeated measurements or clusters before selecting a calculation."
+    };
+
+    const designWarning =
+      relationship === "clustered" || relationship === "repeated"
+        ? "\n\nImportant: the current Sample Size calculator does not provide a validated calculation for this design. GmS Buddy may explain the appropriate analysis, but it must not substitute an unsupported calculator."
+        : "";
+
+    beginnerExplanation.textContent =
+      (goalDescriptions[goal] || goalDescriptions.compare) +
+      "\n\n" +
+      (outcomeDescriptions[outcome] || outcomeDescriptions.continuous) +
+      "\n" +
+      (groupDescriptions[groups] || groupDescriptions["2"]) +
+      "\n" +
+      (relationshipDescriptions[relationship] || relationshipDescriptions.unknown) +
+      designWarning +
+      "\n\nNext: describe your research question to GmS Buddy. Review its recommendation, identify the independent experimental unit and provide evidence for the assumptions before calculating.";
+  }
+
+  [
+    "ss_buddy_goal",
+    "ss_buddy_outcome",
+    "ss_buddy_groups",
+    "ss_buddy_relationship"
+  ].forEach(id => {
+    $ss(id)?.addEventListener("change", () => {
+      studyChoicesReviewed.add(id);
+
+      // Do not interfere with a researcher who is using Advanced manually.
+      if (!$ss("ss_advanced_method")?.open) {
+        recommendationReady = false;
+        renderMethod();
+
+        if (buddyRecommendation) {
+          buddyRecommendation.textContent =
+            "Your study-design choices have changed. Ask GmS Buddy for a fresh " +
+            "recommendation using the updated choices.";
+          buddyRecommendation.style.display = "block";
+        }
+      }
+
+      updateBeginnerExplanation();
+    });
+  });
+
+  updateBeginnerExplanation();
+
+  function evidenceRecordText() {
+    const pilot = $ss("ss_pilot_status")?.value || "unknown";
+    const basis = $ss("ss_evidence_basis")?.value || "unknown";
+    const sourceText = ($ss("ss_evidence_source")?.value || "").trim();
+    const sourceUrl = ($ss("ss_evidence_url")?.value || "").trim();
+    const difference = ($ss("ss_meaningful_difference")?.value || "").trim();
+    const variability = ($ss("ss_variability_estimate")?.value || "").trim();
+
+    const pilotLabels = {
+      yes: "Pilot or preliminary data available",
+      no: "No pilot data available",
+      unknown: "Pilot-data status not established"
+    };
+
+    const basisLabels = {
+      pilot: "Pilot or preliminary data",
+      published: "Comparable published research",
+      dataset: "Existing or public dataset",
+      meaningful: "Scientifically meaningful target",
+      specialist: "Statistician or subject-specialist advice",
+      unknown: "Evidence source not established"
+    };
+
+    const lines = [
+      "EVIDENCE AND ASSUMPTION RECORD",
+      "Pilot status: " + (pilotLabels[pilot] || pilot),
+      "Evidence basis: " + (basisLabels[basis] || basis),
+      "Source supplied by researcher: " + (sourceText || "Not supplied"),
+      "Source URL / DOI: " + (sourceUrl || "Not supplied"),
+      "Meaningful difference / target: " + (difference || "Not supplied"),
+      "Expected variability / SD: " + (variability || "Not supplied")
+    ];
+
+    if (pilot === "no" && basis === "unknown") {
+      lines.push(
+        "Next step: Identify comparable published research, a suitable public dataset, a scientifically justified target or specialist advice before entering numerical assumptions."
+      );
+    } else if (
+      pilot === "no" &&
+      !sourceText &&
+      !sourceUrl &&
+      basis !== "meaningful"
+    ) {
+      lines.push(
+        "Next step: Record the specific study or dataset supporting your assumptions. The source has not been independently verified by this tool."
+      );
+    }
+
+    lines.push(
+      "Important: GmS Stat does not verify citations in this worksheet and does not treat technical replicates as independent biological experimental units."
+    );
+
+    return lines.join("\n");
+  }
+
+  function showBuddyRecommendation(message) {
+    buddyRecommendation.textContent = message;
+    buddyRecommendation.style.display = "block";
+  }
+
+  buddyRecommendButton?.addEventListener("click", () => {
+    const description = ($ss("ss_buddy_description").value || "").trim();
+    const goal = $ss("ss_buddy_goal").value;
+    const outcome = $ss("ss_buddy_outcome").value;
+    const groups = $ss("ss_buddy_groups").value;
+    const relationship = $ss("ss_buddy_relationship").value;
+    const selectedUnit = ($ss("ss_unit")?.value || "").toLowerCase();
+
+    const clusterUnit =
+      selectedUnit.includes("cage") ||
+      selectedUnit.includes("tank") ||
+      selectedUnit.includes("aquarium") ||
+      selectedUnit.includes("pen") ||
+      selectedUnit.includes("enclosure") ||
+      selectedUnit.includes("litter") ||
+      selectedUnit.includes("nest") ||
+      selectedUnit.includes("cluster");
+
+    if (description.length < 12) {
+      showBuddyRecommendation(
+        "Please tell us a little more about your study. What are you measuring, and what would you like to compare?"
+      );
+      return;
+    }
+
+    let test = "";
+    let key = "";
+    let reason = "";
+    let caution = "";
+
+    if (relationship === "clustered" || clusterUnit) {
+      test = "A cluster-adjusted model or cluster-level analysis";
+      reason = "Your observations are organised in clusters. The sample-size calculation must account for within-cluster similarity and the number and size of clusters.";
+      caution = clusterUnit
+        ? "The selected experimental unit is a cluster (for example, a cage, tank, pen or litter). The current calculator does not adjust for within-cluster similarity, cluster size or the number of clusters. Do not use an individual-animal calculation as a substitute."
+        : "The current Sample Size engine does not calculate cluster-adjusted sample sizes.";
+    } else if (goal === "survival" || outcome === "survival") {
+      test = "Survival analysis, commonly a log-rank test or Cox regression";
+      reason = "The outcome is time until an event. Planning depends on event frequency, follow-up, censoring and the expected effect.";
+      caution = "A validated survival sample-size calculator is not currently available in this module.";
+    } else if (goal === "diagnostic" || outcome === "diagnostic") {
+      test = "Diagnostic accuracy analysis (sensitivity and specificity)";
+      reason = "Diagnostic studies usually plan precision around sensitivity and specificity, including the expected prevalence and numbers of positive and negative cases.";
+      caution = "A diagnostic-accuracy sample-size calculator is not currently available.";
+    } else if (goal === "agreement") {
+      test = "Agreement analysis, such as Bland–Altman limits of agreement or an intraclass correlation";
+      reason = "Agreement between measurement methods is a different objective from testing whether group averages differ.";
+      caution = "A validated agreement sample-size calculator is not currently available.";
+    } else if (goal === "association") {
+      if (outcome === "continuous") {
+        test = "Pearson or Spearman correlation, depending on distribution and measurement assumptions";
+      } else if (outcome === "binary") {
+        test = "Chi-square or Fisher's exact test for categorical association";
+      } else if (outcome === "count") {
+        test = "Poisson or negative-binomial regression, depending on count variability";
+      } else {
+        test = "An association model suited to the outcome scale";
+      }
+      reason = "Your objective is to assess a relationship rather than simply compare group averages.";
+      caution = "The corresponding correlation or association sample-size calculator is not currently available.";
+    } else if (goal === "dose") {
+      test = "Dose–response regression or trend analysis";
+      reason = "A dose or concentration response is usually assessed across the full dose range rather than by treating every dose as an unrelated pairwise comparison.";
+      caution = "A validated dose–response sample-size calculator is not currently available.";
+    } else if (goal === "estimate") {
+      if (outcome === "continuous") {
+        test = "Confidence-interval precision for one population mean";
+        key = "mean_precision";
+        reason = "You want to estimate an average to a chosen margin of error, rather than test a difference between groups.";
+      } else if (outcome === "binary") {
+        test = "Confidence-interval precision for one population proportion";
+        key = "prop_precision";
+        reason = "You want to estimate a percentage or prevalence to a chosen margin of error.";
+      } else {
+        test = "A precision calculation appropriate to the outcome scale";
+        reason = "The outcome is not a simple continuous mean or binary proportion.";
+        caution = "A validated precision calculator for this outcome is not currently available.";
+      }
+    } else if (goal === "compare" && outcome === "continuous") {
+      if (groups === "1") {
+        test = "One-sample t-test";
+        key = "one_effect";
+        reason = "You are comparing one population mean with a specified reference value.";
+      } else if (groups === "2" && relationship === "paired") {
+        test = "Paired t-test";
+        key = "paired_effect";
+        reason = "The two measurements are linked within the same subjects or matched pairs. The calculation needs the expected mean difference and the standard deviation of those differences.";
+      } else if (groups === "2" && relationship === "independent") {
+        test = "Independent-samples t-test";
+        key = "ind_effect";
+        reason = "You are comparing two separate groups. The available calculator uses a pooled-variance planning approximation; check whether that assumption is reasonable.";
+      } else if (groups === "2") {
+        test = "Independent-samples t-test or paired t-test";
+        reason = "The correct test depends on whether the two sets of measurements come from separate subjects or the same/matched subjects.";
+        caution = "Please confirm whether the groups are independent or paired before calculating sample size.";
+      } else if (relationship === "independent") {
+        test = "One-way ANOVA";
+        key = "anova_effect";
+        reason = "You are comparing three or more independent group means. Enter the expected mean for each group and a justified common within-group standard deviation.";
+      } else {
+        test = "Repeated-measures analysis or a specialised multi-group model";
+        reason = "Three or more related or repeated conditions need a calculation that accounts for the within-subject relationship.";
+        caution = "The current calculator supports balanced one-way ANOVA for independent groups, not repeated-measures ANOVA.";
+      }
+    } else if (goal === "compare" && outcome === "binary") {
+      if (groups === "2" && relationship === "independent") {
+        test = "Two-independent-proportions comparison";
+        key = "two_prop";
+        reason = "You are comparing the percentage or event rate in two independent groups.";
+      } else if (groups === "2" && relationship === "paired") {
+        test = "McNemar's test for paired binary outcomes";
+        reason = "The binary outcomes are paired within the same subjects.";
+        caution = "A validated McNemar sample-size calculator is not currently available.";
+      } else {
+        test = "Chi-square test or logistic regression, depending on the design";
+        reason = "Comparing binary outcomes across multiple groups requires a categorical-data model.";
+        caution = "A validated multi-group categorical sample-size calculator is not currently available.";
+      }
+    } else if (goal === "compare" && outcome === "count") {
+      test = "Poisson or negative-binomial regression";
+      reason = "Count outcomes often require a count model, with the choice depending on overdispersion and study design.";
+      caution = "A validated count-outcome sample-size calculator is not currently available.";
+    } else if (goal === "compare" && outcome === "ordinal") {
+      test = groups === "2"
+        ? "Mann–Whitney U test for independent groups or Wilcoxon signed-rank test for paired data"
+        : "Kruskal–Wallis test for independent groups or a repeated-measures alternative for related groups";
+      reason = "Ordered scores may not meet the assumptions of a standard mean comparison.";
+      caution = "A validated ordinal or non-parametric sample-size calculator is not currently available.";
+    } else {
+      test = "A design-specific statistical model";
+      reason = "The combination of objective, outcome and study structure needs further statistical review.";
+      caution = "The current calculator cannot safely select a numerical method for this scenario.";
+    }
+
+    const supported = Boolean(key && definitions[key]);
+
+    // Show the settings used. Unchanged defaults are working assumptions,
+    // not confirmed facts about the researcher's experiment.
+    const designReviewNote = studyChoicesReviewed.size < 4
+      ? "\n\nWORKING STUDY-DESIGN SETTINGS — PLEASE CHECK:\n" +
+        "Objective: " + goal + "\n" +
+        "Outcome type: " + outcome + "\n" +
+        "Number of groups: " + groups + "\n" +
+        "Relationship: " + relationship + "\n\n" +
+        "One or more settings above have not been manually confirmed. " +
+        "Open 'Optional: refine your study design' and correct any setting " +
+        "that does not describe your experiment before relying on this recommendation."
+      : "";
+
+    if (supported) {
+      recommendationReady = true;
+      buddyScenario = "";
+      method.value = key;
+      renderMethod();
+
+      // Offer a conventional, editable starting scenario only for
+      // standardized continuous-outcome comparisons.
+      if (
+        key === "one_effect" ||
+        key === "ind_effect" ||
+        key === "paired_effect" ||
+        key === "anova_effect"
+      ) {
+        const effectField = $ss("ss_effect_size");
+        if (effectField) {
+          effectField.value = key === "anova_effect" ? "0.25" : "0.5";
+        }
+
+        const allocationField = $ss("ss_allocation_ratio");
+        if (allocationField) allocationField.value = "1";
+
+        const groupField = $ss("ss_n_groups");
+        if (groupField) {
+          // The 3+ choice means at least three groups. Use three as
+          // the minimum-group scenario; the researcher can edit it.
+          groupField.value = groups === "3plus" ? "3" : groups;
+        }
+
+        buddyScenario =
+          key === "anova_effect"
+            ? "PROVISIONAL BUDDY SCENARIO: Cohen's f = 0.25 (a conventional medium-effect planning scenario), with three groups as the minimum for the selected '3 or more' design. Both assumptions are editable. This is not an estimate from your data or a published result."
+            : "PROVISIONAL BUDDY SCENARIO: Cohen's d / dz = 0.5 (a conventional medium-effect planning scenario). This is an editable starting assumption, not an estimate from your data or a published result.";
+      }
+
+      if (key === "prop_precision") {
+        const proportionField = $ss("ss_proportion");
+        const marginField = $ss("ss_margin_of_error");
+        if (proportionField) proportionField.value = "0.5";
+        if (marginField) marginField.value = "0.05";
+        buddyScenario =
+          "PROVISIONAL CONSERVATIVE SCENARIO: p = 0.50 is used because it gives the largest variance, and therefore the largest required sample size, for a fixed margin of error. The 0.05 margin is a five-percentage-point planning target. Both are editable and should be reviewed for your study.";
+      }
+
+      const manual = $ss("ss_advanced_method");
+      if (manual) manual.open = false;
+
+      const note =
+        key === "anova_effect"
+          ? " Buddy has used three groups as the minimum for your '3 or more' selection. Change the group count if your study has more than three groups."
+          : key === "two_prop"
+            ? " Enter the expected proportion in each group using pilot data, comparable research or a justified target. Buddy has not invented event rates."
+            : key === "mean_precision"
+              ? " Enter an SD supported by comparable research or preliminary data, and choose a scientifically useful margin of error. Buddy has not invented an SD."
+              : key === "prop_precision"
+                ? " The starting proportion of 0.50 is the conservative maximum-variance assumption when prevalence is unknown. The 0.05 margin of error is a five-percentage-point planning target. Both are editable."
+                : buddyScenario
+                  ? " The suggested effect-size value has been filled in below. You can edit it before calculating."
+                  : " Enter the study assumptions supported by your evidence or research target.";
+
+      showBuddyRecommendation(
+        "GmS BUDDY RECOMMENDATION\n\n" +
+        "Suggested statistical test: " + test + "\n\n" +
+        "Why this fits: " + reason + "\n\n" +
+        "Sample-size calculation: " + definitions[key].title + designReviewNote + "\n\n" +
+        (buddyScenario ? buddyScenario + "\n\n" : "") +
+        "Next step: Review the editable assumptions below, then calculate. " +
+        "Power, significance level and dropout allowance are also planning assumptions and can be changed." +
+        note
+      );
+    } else {
+      recommendationReady = false;
+      buddyScenario = "";
+      renderMethod();
+      showBuddyRecommendation(
+        "GmS BUDDY RECOMMENDATION\n\n" +
+        "Suggested statistical test or analysis: " + test + "\n\n" +
+        "Why this fits: " + reason + designReviewNote + "\n\n" +
+        "Sample-size calculation: Not available as a validated calculator in this version.\n\n" +
+        (caution || "A specialist sample-size method is needed.") +
+        "\n\nGmS Stat will not invent a participant or experimental-unit number. Please confirm the design and use a validated method before finalising the sample size."
+      );
+    }
+  });
+
+  const explainButton = document.getElementById("ss_buddy_explain_button");
+  const explainQuestion = document.getElementById("ss_buddy_explain_question");
+  const explainAnswer = document.getElementById("ss_buddy_explain_answer");
+
+  explainButton?.addEventListener("click", async () => {
+    const question = (explainQuestion?.value || "").trim();
+    if (!question) {
+      explainAnswer.textContent = "Please type your question first.";
+      explainAnswer.style.display = "block";
+      return;
+    }
+
+    explainButton.disabled = true;
+    explainButton.textContent = "Buddy is explaining...";
+    explainAnswer.textContent = "Preparing an explanation using your study context...";
+    explainAnswer.style.display = "block";
+
+    try {
+      const response = await fetch("/buddy/explain", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question,
+          study_description: ($ss("ss_buddy_description")?.value || "").trim(),
+          buddy_recommendation: ($ss("ss_buddy_recommendation")?.innerText || "").trim()
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.detail || "Buddy could not answer this question.");
+      }
+      explainAnswer.textContent = data.answer || "Buddy did not return an explanation.";
+    } catch (error) {
+      explainAnswer.textContent =
+        "I could not reach the local Buddy model. Please check that Ollama is running and try again.\n\n" +
+        (error.message || "");
+    } finally {
+      explainButton.disabled = false;
+      explainButton.textContent = "Ask Buddy";
+    }
   });
 
   $ss("ss_glossary_search").addEventListener("input", event => {
@@ -2759,290 +5176,8 @@ function renderAssumptionBox(report) {
   });
 })();
 
-// GmS Stat Experimental Design Assistant.
-function buildWizardPlan() {
-  const area = $("wiz_area").value;
-  const objective = $("wiz_objective").value;
-  const outcome = $("wiz_outcome").value;
-  const groups = Math.max(1, Math.min(100, parseInt($("wiz_groups").value, 10) || 1));
-  const relation = $("wiz_relation").value;
-  const factors = $("wiz_factor").value;
-  const unit = $("wiz_unit").value;
-  const random = $("wiz_random").value;
-  const blocking = $("wiz_block").value;
-  const batch = $("wiz_batch").value;
-  const bio = Math.max(1, parseInt($("wiz_bio").value, 10) || 1);
-  const tech = Math.max(1, parseInt($("wiz_tech").value, 10) || 1);
-
-  const areaNames = {
-    clinical: "Clinical / human research",
-    animal: "Animal experiment",
-    cell: "Cell culture / cell biology",
-    molecular: "Molecular biology / gene expression",
-    microbiology: "Microbiology",
-    plant: "Plant / agricultural research",
-    ecology: "Ecology / environmental research",
-    diagnostic: "Diagnostic / biomarker research",
-    observational: "Observational / epidemiological research",
-    other: "Other experimental research"
-  };
-
-  const unitNames = {
-    patient: "Patient / participant",
-    animal: "Individual animal",
-    donor: "Independent donor / biological specimen",
-    culture: "Independent cell culture / preparation",
-    well: "Well, if independently treated",
-    flask: "Independent flask / culture vessel",
-    plant: "Individual plant",
-    plot: "Independent plot / field unit",
-    sample: "Independent sample",
-    other: "To be defined"
-  };
-
-  let test = "";
-  let reason = "";
-  let design = "";
-  const warnings = [];
-
-  if (objective === "diagnostic") {
-    test = "Diagnostic accuracy analysis";
-    reason = "Evaluate sensitivity, specificity, predictive values and ROC/AUC where an appropriate reference standard and prediction scores are available. A simple group-comparison test is not sufficient.";
-  } else if (objective === "method") {
-    test = "Method-comparison analysis";
-    reason = "For two measurement methods, consider a Bland–Altman analysis and assess systematic and proportional bias. Correlation alone does not establish agreement.";
-  } else if (objective === "estimate") {
-    test = outcome === "continuous"
-      ? "Mean estimation with a confidence interval"
-      : "Proportion estimation with a confidence interval";
-    reason = "The primary aim is estimation rather than testing a difference. Choose a clinically or scientifically meaningful precision and calculate sample size accordingly.";
-  } else if (objective === "dose") {
-    test = "Dose-response / concentration-response modelling";
-    reason = "Use regression appropriate to the response and dose pattern. Nonlinear models may be needed for sigmoidal responses, EC50 or IC50 estimation. Plan multiple dose levels and biological replication.";
-  } else if (objective === "survival" || outcome === "survival") {
-    test = groups > 1 ? "Kaplan–Meier curves and log-rank test; consider Cox regression" : "Kaplan–Meier estimation; consider Cox regression for covariates";
-    reason = "Time-to-event analysis must account for censoring and define the event, time origin and follow-up period. Check proportional-hazards assumptions before interpreting a Cox model.";
-  } else if (objective === "association") {
-    test = outcome === "continuous"
-      ? "Correlation or regression, depending on the research question"
-      : "Regression model appropriate to the outcome type";
-    reason = "Choose correlation for association between suitable continuous variables; use regression when adjusting for covariates or modelling a defined outcome. Association does not prove causation.";
-  } else if (outcome === "binary" || outcome === "proportion") {
-    if (relation === "paired") {
-      test = "McNemar test for paired binary outcomes";
-      reason = "For two paired binary measurements, McNemar's test evaluates changes in discordant pairs.";
-    } else if (relation === "repeated") {
-      test = "Repeated binary model, such as mixed-effects logistic regression";
-      reason = "Repeated binary observations from the same unit are correlated and should not be analysed as independent records.";
-    } else {
-      test = groups === 2
-        ? "Chi-square test or Fisher's exact test"
-        : "Chi-square test of independence; consider logistic regression";
-      reason = "Compare category counts across independent groups. Use Fisher's exact test for sparse 2×2 tables where appropriate; inspect expected cell counts.";
-    }
-  } else if (outcome === "count") {
-    test = relation === "independent"
-      ? "Poisson or negative-binomial regression"
-      : "Mixed-effects count regression for repeated or clustered counts";
-    reason = "Count data may show overdispersion or clustering. Check the distribution and model assumptions; a negative-binomial model may be preferable when variance exceeds the mean.";
-  } else if (outcome === "ordinal") {
-    test = groups === 2
-      ? "Mann–Whitney U or ordinal logistic regression"
-      : "Kruskal–Wallis or ordinal regression";
-    reason = "Ordinal outcomes have an ordered scale. Select a method that respects the ordering and account for repeated measurements or covariates where relevant.";
-  } else if (outcome === "continuous") {
-    if (relation === "repeated") {
-      test = "Repeated-measures ANOVA or linear mixed-effects model";
-      reason = "Repeated measurements from the same experimental unit are correlated. Mixed-effects models can handle suitable unbalanced or incomplete repeated data.";
-    } else if (relation === "paired") {
-      test = groups === 2
-        ? "Paired t-test or Wilcoxon signed-rank test"
-        : "Repeated-measures model or an appropriate mixed-effects model";
-      reason = "Measurements are matched or taken from the same units. Analyse within-unit differences rather than treating observations as independent.";
-    } else if (groups === 1) {
-      test = "One-sample t-test or one-sample alternative";
-      reason = "Compare a continuous outcome with a prespecified reference value. Check distributional assumptions and whether the reference is scientifically justified.";
-    } else if (groups === 2) {
-      test = "Welch's independent-samples t-test or Mann–Whitney U test";
-      reason = "For two independent groups, Welch's test compares means without assuming equal variances. Mann–Whitney is a rank-based alternative, but does not generally test equality of medians alone.";
-    } else {
-      test = "One-way ANOVA or Kruskal–Wallis test";
-      reason = "For three or more independent groups, consider ANOVA for suitable continuous outcomes and assumptions. Kruskal–Wallis is a rank-based alternative. Plan post-hoc comparisons and multiplicity control.";
-    }
-  }
-
-  if (factors === "2" || factors === "3") {
-    design += "A factorial design may be appropriate because there are multiple experimental factors. Consider main effects and interactions; a one-factor test alone may miss interactions. ";
-    if (outcome === "continuous") {
-      test += " For multiple factors, consider factorial ANOVA or a linear model.";
-    }
-  }
-
-  if (relation === "independent") {
-    design += "Independent-group design: each experimental unit should belong to the assigned group or condition. ";
-  } else if (relation === "paired") {
-    design += "Paired / matched design: define the matching variable or ensure the same unit contributes measurements to both conditions. ";
-  } else {
-    design += "Repeated-measures design: define measurement times or conditions and retain the identity of each repeated unit in the dataset. ";
-  }
-
-  if (random === "no" && area !== "observational") {
-    warnings.push("Treatment allocation is not randomized. Consider randomization to reduce allocation bias, where feasible and ethical.");
-  } else if (random === "unsure") {
-    warnings.push("Decide whether random allocation is possible and document the allocation procedure before starting.");
-  }
-
-  if (blocking === "yes") {
-    design += "Blocking or matching is planned; record block identifiers and include the blocking structure in the analysis. ";
-  } else if (blocking === "unsure") {
-    warnings.push("Consider blocking for important sources of variation such as baseline severity, litter, donor, plate, operator or experimental day.");
-  }
-
-  if (batch === "yes") {
-    warnings.push("Record batch, plate, day, operator and reagent-lot information. Balance treatment groups across batches where possible and account for batch effects in analysis.");
-  } else if (batch === "unsure") {
-    warnings.push("Check whether samples will be processed across multiple plates, days, operators or reagent batches.");
-  }
-
-  const replicateText =
-    `Planned biological replicates per group: ${bio}. ` +
-    `Technical measurements per biological replicate: ${tech}. ` +
-    `Nominal biological units across ${groups} groups: ${bio * groups}. ` +
-    `Potential technical readings: ${bio * groups * tech}. ` +
-    `The technical readings do NOT automatically increase the independent sample size.`;
-
-  if (area === "cell" || area === "molecular") {
-    warnings.push("For cell and molecular experiments, independent biological preparations, donors or independently derived cultures are generally more informative than repeated wells from one preparation.");
-    warnings.push("For qPCR, technical wells are usually averaged or otherwise combined at the biological-sample level before group-level inference. Define the analysis scale, such as ΔCt, before testing.");
-  }
-
-  if (area === "animal") {
-    warnings.push("Confirm the animal is truly the experimental unit. If treatment is assigned by cage, litter or enclosure, the cage, litter or enclosure may be the experimental unit instead.");
-    warnings.push("Plan humane endpoints, welfare monitoring, randomization, blinding where feasible, and required institutional animal ethics approval.");
-  }
-
-  if (area === "clinical") {
-    warnings.push("Define eligibility criteria, primary endpoint, baseline characteristics, allocation concealment where relevant, missing-data handling and follow-up before recruitment. Obtain required ethics approval and informed consent.");
-  }
-
-  if (area === "microbiology") {
-    warnings.push("Distinguish independent biological cultures from repeated plates, colonies or technical assay readings. Define the independent culture or preparation before counting replicates.");
-  }
-
-  if (area === "plant") {
-    warnings.push("Consider whether the experimental unit is an individual plant, pot, plot or field block. Plants sharing a pot or plot may not be independent.");
-  }
-
-  if (area === "ecology") {
-    warnings.push("Consider spatial and temporal clustering, sampling locations and nested observations. Multiple measurements from one site may not be independent replicates.");
-  }
-
-  if (bio < 3) {
-    warnings.push("The planned biological replicate count is very small. Do not assume this is adequate; calculate sample size using the primary outcome, variability, effect of interest and desired power or precision.");
-  }
-
-  if (unit === "well" && area === "cell") {
-    warnings.push("A well is an experimental unit only when treatment is independently assigned to that well. Multiple wells receiving material from the same preparation may be technical or nested replicates.");
-  }
-
-  if (unit === "other") {
-    warnings.push("Define the experimental unit explicitly before data collection. This is essential for avoiding pseudoreplication.");
-  }
-
-  if (outcome === "continuous" && (test.includes("t-test") || test.includes("ANOVA"))) {
-    warnings.push("Check independence, distribution of residuals and variance assumptions. Choose robust or rank-based alternatives when justified by the design and data.");
-  }
-
-  warnings.push("Determine sample size from the primary outcome and the experimental unit, not from the number of technical measurements. Include expected attrition or sample loss.");
-  warnings.push("Prespecify primary and secondary outcomes, exclusion criteria, missing-data handling and multiple-comparison strategy.");
-
-  const plan =
-    "GmS STAT — EXPERIMENT DESIGN SUMMARY\n\n" +
-    "Research field: " + areaNames[area] + "\n" +
-    "Objective: " + objective + "\n" +
-    "Primary outcome: " + outcome + "\n" +
-    "Number of groups / conditions: " + groups + "\n" +
-    "Measurement relationship: " + relation + "\n" +
-    "Experimental unit: " + unitNames[unit] + "\n" +
-    "Biological replicates per group: " + bio + "\n" +
-    "Technical measurements per biological replicate: " + tech + "\n" +
-    "Suggested statistical approach: " + test + "\n\n" +
-    "DESIGN\n" + design + "\n\n" +
-    "REPLICATE GUIDANCE\n" + replicateText + "\n\n" +
-    "CHECKS\n- " + warnings.join("\n- ") +
-    "\n\nEducational planning guidance. Confirm with a qualified supervisor or statistician.";
-
-  $("wiz_test_label").textContent = test;
-  $("wiz_test_reason").textContent = reason;
-  $("wiz_design").textContent = design;
-  $("wiz_replicates").textContent = replicateText;
-
-  const warningList = $("wiz_warnings");
-  warningList.replaceChildren();
-  warnings.forEach(message => {
-    const item = document.createElement("li");
-    item.textContent = message;
-    warningList.appendChild(item);
-  });
-
-  $("wiz_plan").textContent = plan;
-  $("wiz_result").style.display = "block";
-  $("wiz_result").scrollIntoView({behavior: "smooth", block: "start"});
-  window.gmsWizardPlan = plan;
-}
-
-if ($("wiz_run")) {
-  $("wiz_run").addEventListener("click", buildWizardPlan);
-}
-
-if ($("wiz_reset")) {
-  $("wiz_reset").addEventListener("click", () => {
-    $("wiz_area").value = "clinical";
-    $("wiz_objective").value = "difference";
-    $("wiz_outcome").value = "continuous";
-    $("wiz_groups").value = "2";
-    $("wiz_relation").value = "independent";
-    $("wiz_factor").value = "1";
-    $("wiz_unit").value = "patient";
-    $("wiz_random").value = "yes";
-    $("wiz_block").value = "no";
-    $("wiz_batch").value = "no";
-    $("wiz_bio").value = "3";
-    $("wiz_tech").value = "3";
-    $("wiz_result").style.display = "none";
-  });
-}
-
-if ($("wiz_copy")) {
-  $("wiz_copy").addEventListener("click", async () => {
-    const plan = window.gmsWizardPlan || "";
-    if (!plan) return;
-    try {
-      await navigator.clipboard.writeText(plan);
-      $("wiz_copy").textContent = "Copied!";
-      setTimeout(() => $("wiz_copy").textContent = "Copy experiment plan", 1800);
-    } catch (error) {
-      const area = document.createElement("textarea");
-      area.value = plan;
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand("copy");
-      area.remove();
-      $("wiz_copy").textContent = "Copied!";
-      setTimeout(() => $("wiz_copy").textContent = "Copy experiment plan", 1800);
-    }
-  });
-}
-
-if ($("wiz_sample_btn")) {
-  $("wiz_sample_btn").addEventListener("click", () => {
-    const tab = document.querySelector('.tabs button[data-tab="power"]');
-    if (tab) tab.click();
-  });
-}
-
-
 // GmS Stat Lab Calculators
+
 (function initGmsLabCalculators() {
   const getNumber = id => {
     const element = document.getElementById(id);
@@ -3392,7 +5527,7 @@ if ($("wiz_sample_btn")) {
 async function runInspector(file) {
   const form = new FormData();
   form.append("file", file);
-  
+
   $("inspectorPanel").style.display = "block";
   $("inspectSummary").textContent = "Scanning columns...";
   $("columnPreview").innerHTML = "";
@@ -3401,13 +5536,13 @@ async function runInspector(file) {
   try {
     const res = await fetch(API + "/inspect", { method: "POST", body: form });
     const data = await res.json();
-    
+
     $("inspectSummary").innerHTML = `<b>${data.rows}</b> rows detected. I found <b>${data.columns.length}</b> columns.`;
-    
+
     data.columns.forEach(col => {
       let html = `<div style="min-width:150px; background:#fff; border:1px solid var(--line); padding:10px; border-radius:8px;">`;
       html += `<b>${col.name}</b><br>`;
-      
+
       if (col.type === "numeric") {
         html += `<span style="font-size:11px; color:var(--muted);">Numeric (${col.min} to ${col.max})</span>`;
         html += `<div style="height:30px; display:flex; align-items:flex-end; gap:2px; margin-top:5px;">`;
@@ -3416,8 +5551,24 @@ async function runInspector(file) {
           html += `<div style="flex:1; background:var(--accent); height:${h}px; border-radius:2px;"></div>`;
         });
         html += `</div>`;
+      } else if (col.type === "identifier") {
+        const identifierCount = Number.isFinite(Number(col.unique_count))
+          ? Number(col.unique_count)
+          : "unknown";
+
+        html += `<span style="font-size:11px; color:var(--muted);">Identifier (${identifierCount} unique values)</span>`;
+
+        const identifierValues = Array.isArray(col.values) ? col.values : [];
+        if (identifierValues.length) {
+          html += `<div style="font-size:10px; color:var(--muted); margin-top:5px; overflow-wrap:anywhere;">Examples: ${identifierValues.slice(0, 5).map(value => String(value)).join(", ")}</div>`;
+        }
       } else {
-        html += `<span style="font-size:11px; color:var(--muted);">Categorical (${col.unique.join(", ")})</span>`;
+        const uniqueValues = Array.isArray(col.unique) ? col.unique : [];
+        const categoryText = uniqueValues.length
+          ? uniqueValues.map(value => String(value)).join(", ")
+          : "No category values available";
+
+        html += `<span style="font-size:11px; color:var(--muted);">Categorical (${categoryText})</span>`;
       }
       html += `</div>`;
       $("columnPreview").innerHTML += html;
@@ -3837,6 +5988,369 @@ async function runInspector(file) {
       if (tracked) hide();
     }
   };
+})();
+</script>
+
+
+
+
+<script>
+/* GMS_BUDDY_RESEARCH_DESIGN_CONNECTION_V1 */
+(function () {
+  "use strict";
+
+  const byId = (id) => document.getElementById(id);
+
+  const generateButton = byId("buddyGenerateDesign");
+  const copyButton = byId("buddyCopyDesign");
+  const status = byId("buddyDesignStatus");
+  const results = byId("buddyDesignResults");
+  const output = byId("buddyDesignPlan");
+
+  if (!generateButton || !status || !results || !output) {
+    console.warn("GmS Buddy research-design interface elements were not found.");
+    return;
+  }
+
+  let latestResearchPlan = null;
+
+  function makeElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined && text !== null) {
+      element.textContent = String(text);
+    }
+    return element;
+  }
+
+  function addSection(parent, heading, content) {
+    if (content === undefined || content === null || content === "") return;
+
+    const section = makeElement("section");
+    section.style.cssText =
+      "margin:14px 0;padding:14px;border:1px solid var(--border,#dce2ea);" +
+      "border-radius:9px;background:var(--card-bg,transparent);";
+
+    section.appendChild(makeElement("h3", "", heading));
+
+    if (Array.isArray(content)) {
+      const list = makeElement("ul");
+      list.style.cssText = "padding-left:22px;margin-bottom:0;";
+
+      content.forEach((item) => {
+        const li = makeElement("li");
+        li.style.cssText = "margin:8px 0;";
+
+        if (item && typeof item === "object") {
+          const name = item.name || item.title || "Recommendation";
+          const priority = item.priority ? " [" + item.priority + "]" : "";
+          li.appendChild(makeElement("strong", "", name + priority));
+
+          if (item.reason) {
+            li.appendChild(makeElement("div", "", item.reason));
+          }
+          if (item.description) {
+            li.appendChild(makeElement("div", "", item.description));
+          }
+        } else {
+          li.textContent = String(item);
+        }
+
+        list.appendChild(li);
+      });
+
+      section.appendChild(list);
+    } else if (typeof content === "object") {
+      const table = makeElement("div");
+      table.style.cssText = "display:grid;gap:8px;";
+
+      Object.entries(content).forEach(([key, value]) => {
+        const row = makeElement("div");
+        row.style.cssText = "overflow-wrap:anywhere;";
+
+        row.appendChild(makeElement("strong", "", key.replaceAll("_", " ") + ": "));
+
+        const valueText =
+          typeof value === "object" ? JSON.stringify(value, null, 2) : String(value);
+
+        row.appendChild(makeElement("span", "", valueText));
+        table.appendChild(row);
+      });
+
+      section.appendChild(table);
+    } else {
+      const paragraph = makeElement("p", "", content);
+      paragraph.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;";
+      section.appendChild(paragraph);
+    }
+
+    parent.appendChild(section);
+  }
+
+  function renderPlan(plan) {
+    output.replaceChildren();
+
+    const heading = makeElement(
+      "h2",
+      "",
+      plan.title || "GmS Buddy Research Design"
+    );
+    output.appendChild(heading);
+
+    addSection(output, "Research area", plan.domain_title || plan.domain);
+    addSection(output, "Research question", plan.research_question);
+    addSection(output, "Research focus", plan.research_focus);
+    addSection(output, "Details supplied", plan.provided_details);
+    addSection(output, "Proposed study design", plan.proposed_design);
+    addSection(output, "Suggested study groups and controls", plan.suggested_groups);
+    addSection(output, "Primary and secondary outcomes", plan.primary_and_secondary_endpoints);
+    addSection(output, "Additional experiments and assays", plan.additional_experiments);
+    addSection(output, "Sampling and data collection", plan.sampling_and_data_collection);
+    addSection(output, "Recommended statistical analysis", plan.statistical_analysis);
+
+    if (plan.sample_size_planning) {
+      addSection(output, "Sample-size planning", plan.sample_size_planning);
+    }
+
+    addSection(output, "Questions to clarify your study", plan.clarifying_questions);
+
+    if (plan.scenario_specific_recommendations) {
+      const extra = plan.scenario_specific_recommendations;
+
+      addSection(output, "Scenario-specific design recommendations", extra.design_details);
+      addSection(output, "Scenario-specific group recommendations", extra.group_details);
+      addSection(output, "Scenario-specific endpoints", extra.endpoints);
+      addSection(output, "Scenario-specific experiments", extra.additional_experiments);
+      addSection(output, "Scenario-specific sampling", extra.sampling_details);
+      addSection(output, "Scenario-specific analysis", extra.analysis_details);
+      addSection(output, "Scenario-specific cautions", extra.cautions);
+    }
+
+    addSection(output, "Important warnings and review points", plan.important_warnings);
+
+    const review = makeElement(
+      "p",
+      "",
+      "Research plan generated as guidance. Review the design, methods, ethics, safety and assumptions before starting the study."
+    );
+    review.style.cssText =
+      "margin-top:16px;padding:12px;border-left:4px solid var(--accent,#4778bd);" +
+      "background:var(--card-bg,transparent);";
+    output.appendChild(review);
+
+    results.style.display = "block";
+  }
+
+  generateButton.addEventListener("click", async function () {
+    const scenario = (byId("buddyDesignScenario")?.value || "").trim();
+
+    if (scenario.length < 12) {
+      status.textContent =
+        "Please describe your research question in a little more detail.";
+      results.style.display = "none";
+      return;
+    }
+
+    const payload = {
+      scenario: scenario,
+      domain: byId("buddyDesignDomain")?.value || "auto",
+      model: (byId("buddyDesignModel")?.value || "").trim(),
+      intervention: (byId("buddyDesignIntervention")?.value || "").trim(),
+      primary_outcome: (byId("buddyDesignOutcome")?.value || "").trim(),
+      study_setting: (byId("buddyDesignSetting")?.value || "").trim(),
+      additional_context: (byId("buddyDesignContext")?.value || "").trim()
+    };
+
+    generateButton.disabled = true;
+    generateButton.textContent = "Generating research plan...";
+    status.textContent = "GmS Buddy is analysing your research scenario...";
+    results.style.display = "none";
+    output.replaceChildren();
+    latestResearchPlan = null;
+
+    try {
+      const response = await fetch("/buddy/design", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      let data;
+      try {
+        data = await response.json();
+      } catch (_) {
+        throw new Error("The server returned an unreadable response.");
+      }
+
+      if (!response.ok) {
+        const detail = data && data.detail
+          ? data.detail
+          : "The research-design request failed.";
+        throw new Error(
+          typeof detail === "string" ? detail : JSON.stringify(detail)
+        );
+      }
+
+      if (!data || typeof data !== "object" || !data.domain) {
+        throw new Error("The server response did not contain a valid research plan.");
+      }
+
+      latestResearchPlan = data;
+      renderPlan(data);
+      status.textContent =
+        "Research plan generated successfully. Please review the recommendations and questions.";
+    } catch (error) {
+      status.textContent =
+        "Unable to generate the research plan: " +
+        (error && error.message ? error.message : String(error));
+      results.style.display = "none";
+      console.error("GmS Buddy research-design error:", error);
+    } finally {
+      generateButton.disabled = false;
+      generateButton.textContent = "Generate my research design";
+    }
+  });
+
+  if (copyButton) {
+    copyButton.addEventListener("click", async function () {
+      if (!latestResearchPlan) {
+        status.textContent = "Generate a research plan before copying it.";
+        return;
+      }
+
+      const completeText = JSON.stringify(latestResearchPlan, null, 2);
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(completeText);
+        } else {
+          const temporary = document.createElement("textarea");
+          temporary.value = completeText;
+          temporary.style.position = "fixed";
+          temporary.style.opacity = "0";
+          document.body.appendChild(temporary);
+          temporary.select();
+
+          const copied = document.execCommand("copy");
+          temporary.remove();
+
+          if (!copied) throw new Error("Clipboard copy was not available.");
+        }
+
+        status.textContent = "Complete research plan copied successfully.";
+      } catch (error) {
+        status.textContent =
+          "Could not copy automatically. You can still select and copy the displayed plan.";
+        console.error("GmS Buddy copy error:", error);
+      }
+    });
+  }
+})();
+</script>
+
+
+<script id="gms-design-wizard-sample-size-connection">
+(function () {
+  "use strict";
+
+  function initialiseDesignSampleSizeConnection() {
+    var powerPanel = document.getElementById("panel-power");
+    var buddyGuide = document.getElementById("ss_buddy_guide");
+    var calculationLayout = powerPanel
+      ? powerPanel.querySelector(".two")
+      : null;
+
+    // Keep the Sample Size Buddy guidance above the existing calculator.
+    if (powerPanel && buddyGuide && calculationLayout) {
+      powerPanel.insertBefore(buddyGuide, calculationLayout);
+    }
+
+    var useButton = document.getElementById("buddyUseInSampleSize");
+    if (!useButton || useButton.dataset.gmsSampleSizeConnected === "1") {
+      return;
+    }
+
+    useButton.dataset.gmsSampleSizeConnected = "1";
+
+    function fieldValue(id) {
+      var element = document.getElementById(id);
+      return element ? String(element.value || "").trim() : "";
+    }
+
+    function selectedLabel(id) {
+      var element = document.getElementById(id);
+      if (!element || element.selectedIndex < 0) return "";
+      return String(element.options[element.selectedIndex].text || "").trim();
+    }
+
+    useButton.addEventListener("click", function () {
+      var description = [
+        ["Research question or study description", fieldValue("buddyDesignScenario")],
+        ["Research area", selectedLabel("buddyDesignDomain")],
+        ["Study model", fieldValue("buddyDesignModel")],
+        ["Intervention or exposure", fieldValue("buddyDesignIntervention")],
+        ["Primary outcome", fieldValue("buddyDesignOutcome")],
+        ["Study setting", fieldValue("buddyDesignSetting")],
+        ["Additional details", fieldValue("buddyDesignContext")]
+      ]
+        .filter(function (item) { return item[1]; })
+        .map(function (item) { return item[0] + ": " + item[1]; });
+
+      var report = document.getElementById("buddyDesignPlan");
+      var reportText = report && report.innerText
+        ? report.innerText.trim()
+        : "";
+
+      if (reportText) {
+        description.push(
+          "Generated research design and recommendations:\n" + reportText
+        );
+      }
+
+      if (!description.length) {
+        window.alert("Please describe your study before transferring it to Sample Size.");
+        return;
+      }
+
+      var target = document.getElementById("ss_buddy_description");
+      if (!target) {
+        window.alert("The Sample Size study-description field could not be found.");
+        return;
+      }
+
+      target.value = description.join("\n\n");
+      target.dispatchEvent(new Event("input", { bubbles: true }));
+      target.dispatchEvent(new Event("change", { bubbles: true }));
+
+      // Do not guess or overwrite the objective, outcome type, group count,
+      // relationship, study unit, or statistical assumptions.
+      // The researcher can review those settings on the Sample Size page.
+      var sampleSizeTab = document.querySelector(
+        '.tabs button[data-tab="power"]'
+      );
+
+      if (sampleSizeTab) {
+        sampleSizeTab.click();
+      } else {
+        window.alert(
+          "The study details were transferred, but the Sample Size tab could not be opened."
+        );
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initialiseDesignSampleSizeConnection,
+      { once: true }
+    );
+  } else {
+    initialiseDesignSampleSizeConnection();
+  }
 })();
 </script>
 

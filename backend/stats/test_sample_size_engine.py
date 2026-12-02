@@ -260,3 +260,40 @@ def test_reject_infinite_standard_deviation():
             standard_deviation=float("inf"),
             margin_of_error=1,
         )
+
+
+@pytest.mark.parametrize(
+    "confidence",
+    [0, 0.3, 0.5, 1, float("nan"), float("inf")],
+)
+def test_mean_precision_rejects_invalid_confidence(confidence):
+    with pytest.raises(ValueError):
+        estimate_one_mean(
+            standard_deviation=10,
+            margin_of_error=2,
+            confidence=confidence,
+        )
+
+
+@pytest.mark.parametrize(
+    "confidence",
+    [0, 0.3, 0.5, 1, float("nan"), float("inf")],
+)
+def test_proportion_precision_rejects_invalid_confidence(confidence):
+    with pytest.raises(ValueError):
+        estimate_one_proportion(confidence=confidence)
+
+
+@pytest.mark.parametrize(
+    "confidence",
+    [0, 0.3, 0.5, 1, float("nan"), float("inf")],
+)
+def test_t_mean_precision_rejects_invalid_confidence(confidence):
+    from backend.stats.sample_size_engine import estimate_one_mean_t
+
+    with pytest.raises(ValueError):
+        estimate_one_mean_t(
+            standard_deviation=10,
+            margin_of_error=2,
+            confidence=confidence,
+        )

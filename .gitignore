@@ -52,3 +52,12 @@ build/
 *.spec
 .DS_Store
 Thumbs.db
+
+# Local patch backups and inspection notes
+*.backup*
+*.bak*
+GMS_*_SOURCE*.txt
+GMS_*_INSPECTION*.txt
+
+# Local runtime state
+run/

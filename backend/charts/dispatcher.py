@@ -15,9 +15,12 @@ from charts.temp_store import CHART_DIR, register_chart
 
 
 def dispatch_chart(df, outcome_col, group_col, plot_type, p_value,
-                   n_groups, style=None):
+                   n_groups, style=None, error_bar=None):
     style = style or DEFAULT_STYLE
     resolved = style.chart_type if style.chart_type != "auto" else plot_type
+    # This recommendation uses the existing mean + individual-points renderer.
+    if resolved == "grouped_bar_scatter":
+        resolved = "column_scatter"
     apply_gms_style()
     path = CHART_DIR / f"{uuid.uuid4().hex[:12]}.{style.fmt}"
 
@@ -68,7 +71,9 @@ def dispatch_chart(df, outcome_col, group_col, plot_type, p_value,
         if not groups_data:
             raise ValueError("No valid numeric observations were found in the selected outcome.")
 
-        error = style.error_bar if style.error_bar not in ("auto", "none") else "sem"
+        error = (error_bar if error_bar in {"sd", "sem", "95ci", "iqr"}
+                 else style.error_bar if style.error_bar not in ("auto", "none")
+                 else "sem")
         common = dict(dpi=style.dpi, fmt=style.fmt, p_display=style.p_display,
                       palette=style.palette, title=style.title,
                       xlabel=style.xlabel or group_col)

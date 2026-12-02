@@ -1,10 +1,13 @@
 import json
+import re
 import uuid
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import matplotlib.pyplot as plt
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException
+from stats.contingency_counts import analyze_contingency_data
 
 from core.file_reader import read_any
 from charts.style_spec import StyleSpec
@@ -12,6 +15,8 @@ from charts.plot_scatter_fit import plot_scatter_fit
 from charts.plot_kaplan_meier import plot_kaplan_meier
 from charts.plot_histogram import plot_histogram
 from stats.tests_regression import linear_regression, logistic_regression
+from stats.tests_correlation import correlation_matrix
+from charts.plot_correlation_heatmap import plot_correlation_heatmap
 from stats.tests_survival import survival_analysis
 
 router = APIRouter()
@@ -84,12 +89,60 @@ async def regression(
     if missing:
         raise HTTPException(400, f"Missing columns: {missing}")
 
+    identifier_pattern = re.compile(
+        r"(^id$|(^|[_\\s-])id($|[_\\s-])|"
+        r"^(patient|subject|sample|record|case|participant|accession)"
+        r"([_\\s-]?(id|no|number))?$|barcode)",
+        re.IGNORECASE
+    )
+    if any(identifier_pattern.search(str(col)) for col in required):
+        raise HTTPException(
+            400,
+            "Identifier columns cannot be used as regression measurements."
+        )
+
+    if not predictors or len(set(predictors)) != len(predictors):
+        raise HTTPException(400, "Select one or more distinct predictor columns.")
+    if y_col in predictors:
+        raise HTTPException(400, "The outcome cannot also be a predictor.")
+
     try:
+        analysis_df = df.copy()
+        for col in required:
+            analysis_df[col] = pd.to_numeric(analysis_df[col], errors="coerce")
+            analysis_df[col] = analysis_df[col].replace([np.inf, -np.inf], np.nan)
+
+        complete = analysis_df[required].dropna()
+        if len(complete) <= len(predictors) + 1:
+            raise HTTPException(
+                400,
+                "Insufficient complete observations for this regression model."
+            )
+
+        if method.lower() != "logistic":
+            for col in required:
+                if complete[col].nunique() < 2:
+                    raise HTTPException(
+                        400,
+                        f"Column '{col}' has no variation and cannot be used."
+                    )
+
+            design = np.column_stack([
+                np.ones(len(complete)),
+                complete[predictors].to_numpy(dtype=float)
+            ])
+            if np.linalg.matrix_rank(design) < design.shape[1]:
+                raise HTTPException(
+                    400,
+                    "The selected predictors are perfectly collinear. "
+                    "Remove redundant predictors and try again."
+                )
+
         if method.lower() == "logistic":
-            result = logistic_regression(df, y_col, predictors)
+            result = logistic_regression(analysis_df, y_col, predictors)
             chart = None
         else:
-            result = linear_regression(df, y_col, predictors)
+            result = linear_regression(analysis_df, y_col, predictors)
             chart = None
 
             if len(predictors) == 1:
@@ -328,3 +381,176 @@ async def heatmap(
         raise
     except Exception as e:
         raise HTTPException(400, f"Heatmap generation failed: {e}")
+
+
+@router.post("/contingency")
+async def contingency(
+    file: UploadFile = File(...),
+    test_override: str = Form("auto"),
+    style_json: str = Form("")
+):
+    """Analyze raw categorical observations or summarized contingency counts."""
+    df = read_uploaded(file)
+    style = load_style(style_json)
+
+    try:
+        result = analyze_contingency_data(df, test_override)
+
+        # Draw a stacked count chart from the analyzed contingency table.
+        chart_df = pd.DataFrame(
+            result["table"],
+            index=result["row_labels"],
+            columns=result["col_labels"]
+        )
+        fig, ax = plt.subplots(figsize=(8, 5))
+        chart_df.plot(kind="bar", stacked=True, ax=ax)
+        ax.set_xlabel(style.xlabel or "Row category")
+        ax.set_ylabel(style.ylabel or "Count")
+        ax.set_title(style.title or "Contingency table")
+        ax.legend(title=style.ylabel or "Column category", bbox_to_anchor=(1.02, 1), loc="upper left")
+        ax.tick_params(axis="x", rotation=0)
+        fig.tight_layout()
+
+        path = save_name(style)
+        fig.savefig(path, dpi=style.dpi, format=style.fmt, bbox_inches="tight")
+        plt.close(fig)
+
+        recommendation = {
+            "label": result["test_label"],
+            "reason": (
+                "The contingency table was analyzed using "
+                + result["test_label"]
+                + ". The table contains "
+                + str(result["n"])
+                + " observations/counts."
+            )
+        }
+
+        result["warnings"] = result.get("warnings", [])
+        return {
+            "test_label": result["test_label"],
+            "recommendation": recommendation,
+            "result": result,
+            "p_value": result["p_value"],
+            "effect_size": result["effect_size"],
+            "n": result["n"],
+            "assumption_report": (
+                {
+                    "status": "caution",
+                    "warnings": result["warnings"]
+                }
+                if result["warnings"] else
+                {
+                    "status": "ok",
+                    "warnings": []
+                }
+            ),
+            "chart_url": chart_url(path)
+        }
+
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    except Exception as exc:
+        raise HTTPException(400, f"Contingency analysis failed: {exc}")
+
+
+
+@router.post("/correlation")
+async def subject_level_correlation(
+    file: UploadFile = File(...),
+    columns_json: str = Form(...),
+    method: str = Form("pearson"),
+    style_json: str = Form("")
+):
+    """Correlation analysis on explicitly selected measurement columns."""
+    df = read_uploaded(file)
+    style = load_style(style_json)
+
+    try:
+        columns = json.loads(columns_json)
+    except Exception:
+        raise HTTPException(400, "Invalid measurement-column selection.")
+
+    if not isinstance(columns, list) or len(columns) < 2:
+        raise HTTPException(400, "Select at least two measurement columns.")
+
+    if len(set(columns)) != len(columns):
+        raise HTTPException(400, "Duplicate measurement columns are not allowed.")
+
+    identifier_pattern = re.compile(
+        r"(^id$|(^|[_\s-])id($|[_\s-])|"
+        r"^(patient|subject|sample|record|case|participant|accession)"
+        r"([_\s-]?(id|no|number))?$|barcode)",
+        re.IGNORECASE
+    )
+    if any(identifier_pattern.search(str(col)) for col in columns):
+        raise HTTPException(
+            400, "Identifier columns cannot be included in correlation analysis."
+        )
+
+    missing = [col for col in columns if col not in df.columns]
+    if missing:
+        raise HTTPException(400, f"Missing measurement columns: {missing}")
+
+    method = method.strip().lower()
+    if method not in ("pearson", "spearman"):
+        raise HTTPException(400, "Correlation method must be Pearson or Spearman.")
+
+    try:
+        selected = df[columns].copy()
+        for col in columns:
+            selected[col] = pd.to_numeric(selected[col], errors="coerce")
+            selected[col] = selected[col].replace([np.inf, -np.inf], np.nan)
+
+        usable = [
+            col for col in columns
+            if selected[col].notna().sum() >= 3 and selected[col].nunique() >= 2
+        ]
+        if len(usable) < 2:
+            raise HTTPException(
+                400,
+                "At least two selected measurements need three or more "
+                "observations and non-constant values."
+            )
+
+        selected = selected[usable]
+        result = correlation_matrix(selected, method=method)
+
+        # Pairwise complete observation counts are reported separately.
+        n_matrix = []
+        for col_a in usable:
+            row = []
+            for col_b in usable:
+                row.append(int(selected[[col_a, col_b]].dropna().shape[0]))
+            n_matrix.append(row)
+        result["pairwise_n"] = n_matrix
+
+        path = save_name(style)
+        plot_correlation_heatmap(
+            matrix=result["matrix"],
+            columns=result["columns"],
+            p_values=result["p_values"],
+            title=style.title or f"{method.title()} correlation matrix",
+            save_path=str(path),
+            dpi=style.dpi,
+            fmt=style.fmt
+        )
+
+        return {
+            "test_label": f"{method.title()} correlation",
+            "recommendation": {
+                "label": f"{method.title()} correlation analysis",
+                "reason": (
+                    "Pairwise correlations were calculated using the selected "
+                    "measurement columns. Identifier columns were excluded."
+                )
+            },
+            "result": make_json_safe(result),
+            "n": int(len(selected)),
+            "chart_url": chart_url(path)
+        }
+
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(400, f"Correlation analysis failed: {exc}")

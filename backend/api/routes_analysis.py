@@ -19,10 +19,67 @@ from core.auto_detect import detect_design, check_assumptions
 from core.file_reader import read_any
 from stats.tests_continuous import run_continuous_test
 from stats.tests_categorical import run_categorical_test
+from stats.posthoc import run_posthoc
 from charts.style import apply_gms_style
 from charts.style_spec import StyleSpec
 from charts.dispatcher import dispatch_chart
 router = APIRouter()
+
+
+
+def _identifier_columns(df):
+    """Return columns whose names strongly indicate record/sample identifiers."""
+    import re
+    pattern = re.compile(
+        r"(^id$|(^|[_\\s-])id($|[_\\s-])|"
+        r"^(patient|subject|sample|record|case|participant|accession)"
+        r"([_\\s-]?(id|no|number))?$|barcode)",
+        re.IGNORECASE
+    )
+    return [col for col in df.columns if pattern.search(str(col))]
+
+
+
+def _subject_level_wide_profile(df):
+    """
+    Detect a subject-level wide table: one row per subject, an identifier,
+    and at least two numeric measurement columns, without a categorical
+    grouping column. Do not mistake independent group columns for this layout.
+    """
+    if df is None or df.empty:
+        return None
+
+    identifiers = _identifier_columns(df)
+    if not identifiers:
+        return None
+
+    measurements = []
+    categorical = []
+
+    for col in df.columns:
+        if col in identifiers:
+            continue
+
+        converted = pd.to_numeric(df[col], errors="coerce")
+        non_missing = df[col].notna().sum()
+
+        if non_missing and converted.notna().sum() / non_missing >= 0.80:
+            measurements.append(str(col))
+        elif df[col].nunique(dropna=True) >= 2:
+            categorical.append(str(col))
+
+    # A genuine categorical grouping column should remain eligible for
+    # ordinary group-comparison recommendations.
+    if categorical or len(measurements) < 2:
+        return None
+
+    return {
+        "structure": "subject_level_wide",
+        "identifier_columns": [str(c) for c in identifiers],
+        "measurement_columns": measurements,
+        "n_subjects": int(len(df)),
+        "n_measurements": int(len(measurements)),
+    }
 
 
 def _to_bool(v) -> bool:
@@ -41,6 +98,7 @@ def _make_chart(df, outcome_col, group_col, error_bar, p_value, n_groups,
         p_value=p_value,
         n_groups=n_groups,
         style=style,
+        error_bar=error_bar,
     )
 
 
@@ -81,6 +139,19 @@ async def analyze(
             raise HTTPException(400, f"Column '{col}' not in {list(df.columns)}")
 
     n = len(df)
+    # Derive the actual number of usable groups from the uploaded data.
+    # Do not trust the frontend's n_groups value for statistical decisions.
+    valid_rows = df[group_col].notna()
+    if data_type == "binary":
+        valid_rows &= df[outcome_col].notna()
+    else:
+        valid_rows &= pd.to_numeric(df[outcome_col], errors="coerce").notna()
+    n_groups_i = int(df.loc[valid_rows, group_col].nunique(dropna=True))
+    if n_groups_i < 2:
+        raise HTTPException(
+            400,
+            "At least two groups with usable outcome values are required."
+        )
 
     if test_override != "auto":
         decision = TestDecision(
@@ -123,6 +194,36 @@ async def analyze(
 # ══════════════════════════════════════════════════════════════
 # /inspect — Data Inspector
 # ══════════════════════════════════════════════════════════════
+
+
+@router.post("/posthoc")
+async def posthoc_analysis(
+    file: UploadFile = File(...),
+    outcome_col: str = Form(...),
+    group_col: str = Form(...),
+    main_test: str = Form(...),
+    method: str = Form("auto"),
+    correction: str = Form("holm"),
+):
+    """Run justified pairwise post-hoc comparisons on the uploaded dataset."""
+    try:
+        raw = file.file.read()
+        df = read_any(raw, file.filename or "upload.csv")
+        result = run_posthoc(
+            df=df,
+            outcome=outcome_col,
+            group=group_col,
+            main_test=main_test,
+            method=method,
+            correction=correction,
+        )
+        return {"result": result}
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    except Exception as exc:
+        raise HTTPException(500, f"Post-hoc analysis failed: {exc}")
+
+
 @router.post("/inspect")
 async def inspect_data(file: UploadFile = File(...)):
     try:
@@ -130,11 +231,23 @@ async def inspect_data(file: UploadFile = File(...)):
         df = read_any(raw, file.filename or "upload.csv")
 
         columns = []
+        identifier_cols = set(_identifier_columns(df))
         for col in df.columns:
             numeric_series = pd.to_numeric(df[col], errors='coerce')
-            is_numeric = numeric_series.notna().sum() > (len(df) * 0.8)
+            is_identifier = col in identifier_cols
+            is_numeric = (
+                not is_identifier
+                and numeric_series.notna().sum() > (len(df) * 0.8)
+            )
 
-            if is_numeric:
+            if is_identifier:
+                vals = df[col].dropna().astype(str).tolist()
+                columns.append({
+                    "name": col, "type": "identifier",
+                    "unique_count": int(df[col].nunique(dropna=True)),
+                    "values": vals[:20]
+                })
+            elif is_numeric:
                 vals = numeric_series.dropna().tolist()
                 columns.append({
                     "name": col, "type": "numeric",
@@ -152,9 +265,29 @@ async def inspect_data(file: UploadFile = File(...)):
 
         numeric_cols = [c["name"] for c in columns if c["type"] == "numeric"]
         cat_cols = [c["name"] for c in columns if c["type"] == "categorical"]
+        subject_profile = _subject_level_wide_profile(df)
 
         recommendations = []
-        if len(numeric_cols) == 2:
+        if subject_profile and len(numeric_cols) >= 2:
+            recommendations = [
+                {
+                    "id": "correlation",
+                    "label": "Correlation analysis",
+                    "reason": (
+                        "Explore relationships between separate numeric "
+                        "measurements using Pearson or Spearman correlation."
+                    )
+                },
+                {
+                    "id": "regression",
+                    "label": "Multiple linear regression",
+                    "reason": (
+                        "Model a selected continuous outcome using other "
+                        "measurements as predictors."
+                    )
+                }
+            ]
+        elif len(numeric_cols) == 2:
             if df[numeric_cols[0]].nunique() < 10 or df[numeric_cols[1]].nunique() < 10:
                 recommendations = [
                     {"id": "box", "label": "Box & Whisker Plot", "reason": "Best for comparing numeric data across groups."},
@@ -171,9 +304,23 @@ async def inspect_data(file: UploadFile = File(...)):
             recommendations = [{"id": "histogram", "label": "Histogram", "reason": "Shows the distribution of a single numeric column."}]
 
         return {
-            "rows": len(df), "columns": columns, "recommendations": recommendations,
+            "rows": len(df),
+            "columns": columns,
+            "recommendations": recommendations,
             "auto_group_col": cat_cols[0] if cat_cols else None,
-            "auto_value_col": numeric_cols[0] if numeric_cols else None
+            "auto_value_col": numeric_cols[0] if numeric_cols else None,
+            "dataset_structure": (
+                subject_profile["structure"] if subject_profile
+                else "group_columns_or_other"
+            ),
+            "identifier_columns": (
+                subject_profile["identifier_columns"] if subject_profile
+                else [str(c) for c in identifier_cols]
+            ),
+            "measurement_columns": (
+                subject_profile["measurement_columns"] if subject_profile
+                else numeric_cols
+            )
         }
     except Exception as e:
         raise HTTPException(400, str(e))
@@ -213,19 +360,71 @@ async def suggest(
             "all_tests": [{"id": "forest", "label": "Forest Plot"}]
         }
 
-    # --- 2. Identify and exclude identifier columns ---
+    # --- 2. Detect subject-level wide data before any group inference ---
+    subject_profile = _subject_level_wide_profile(df)
+    if subject_profile:
+        measurements = subject_profile["measurement_columns"]
+        identifiers = subject_profile["identifier_columns"]
+        measurement_text = ", ".join(measurements)
+        identifier_text = ", ".join(identifiers)
+
+        return {
+            "recommended": {
+                "label": "No group-comparison test: patient-level multivariable data",
+                "test": "none",
+                "reason": (
+                    f"I identified {subject_profile['n_subjects']} rows "
+                    "with one or more identifier columns "
+                    f"({identifier_text}) and separate numeric measurements "
+                    f"({measurement_text}). The identifier is not an outcome. "
+                    "These measurements are different variables recorded "
+                    "for the same subjects, not independent experimental "
+                    "groups. No categorical grouping variable was detected, "
+                    "so ANOVA, t-tests, and post-hoc comparisons are not "
+                    "justified by this table. Consider descriptive statistics, "
+                    "Pearson/Spearman correlation, or multiple linear "
+                    "regression after selecting an outcome and predictors."
+                ),
+                "methods_text": (
+                    "The dataset was recognized as a subject-level wide "
+                    "table. Identifier columns were excluded from measured "
+                    "variables. No group-comparison test was selected because "
+                    "no categorical grouping variable was detected. "
+                    "Descriptive, correlation, or regression analyses may "
+                    "be appropriate depending on the research question."
+                )
+            },
+            "all_tests": [],
+            "dataset_structure": "subject_level_wide",
+            "identifier_columns": identifiers,
+            "measurement_columns": measurements,
+            "n_subjects": subject_profile["n_subjects"],
+            "analysis_suggestions": [
+                {
+                    "id": "descriptive",
+                    "label": "Descriptive statistics",
+                    "detail": "Summarize each measurement separately."
+                },
+                {
+                    "id": "correlation",
+                    "label": "Pearson or Spearman correlation",
+                    "detail": "Explore relationships between two measurements."
+                },
+                {
+                    "id": "multiple_regression",
+                    "label": "Multiple linear regression",
+                    "detail": (
+                        "Choose a continuous outcome and one or more "
+                        "predictor variables."
+                    )
+                }
+            ]
+        }
+
+    # --- 3. Identify and exclude identifier columns ---
     import re
 
-    identifier_pattern = re.compile(
-        r"(^id$|(^|[_\s-])id($|[_\s-])|patient|subject|sample|"
-        r"record|case|participant|accession|barcode)",
-        re.IGNORECASE
-    )
-
-    identifier_cols = {
-        col for col in df.columns
-        if identifier_pattern.search(str(col))
-    }
+    identifier_cols = set(_identifier_columns(df))
 
     # Numeric outcomes must not be patient/sample identifiers.
     numeric_cols = [

@@ -43,6 +43,19 @@ def _validate_probability(value, name):
         raise ValueError(f"{name} must be a finite number between 0 and 1.")
 
 
+
+def _validate_confidence(value, name="Confidence level"):
+    """Require a finite confidence level strictly between 0.5 and 1."""
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        or not 0.5 < value < 1
+    ):
+        raise ValueError(
+            f"{name} must be greater than 0.5 and less than 1."
+        )
+
 def _validate_positive(value, name):
     if (
         isinstance(value, bool)
@@ -373,7 +386,7 @@ def estimate_one_mean(
 
     _validate_positive(standard_deviation, "Standard deviation")
     _validate_positive(margin_of_error, "Margin of error")
-    _validate_probability(confidence, "Confidence level")
+    _validate_confidence(confidence, "Confidence level")
 
     z = norm.ppf(1 - (1 - confidence) / 2)
 
@@ -410,7 +423,7 @@ def estimate_one_proportion(
         raise ValueError("Proportion must be between 0 and 1.")
 
     _validate_positive(margin_of_error, "Margin of error")
-    _validate_probability(confidence, "Confidence level")
+    _validate_confidence(confidence, "Confidence level")
 
     if margin_of_error >= 1:
         raise ValueError("Margin of error must be less than 1.")
@@ -730,7 +743,7 @@ def estimate_one_mean_t(
     """Iterative t-based sample size for a confidence interval around one mean."""
     _validate_positive(standard_deviation, "Standard deviation")
     _validate_positive(margin_of_error, "Margin of error")
-    _validate_probability(confidence, "Confidence level")
+    _validate_confidence(confidence, "Confidence level")
     _validate_max_n(max_n)
     _validate_nonnegative(dropout_rate, "Dropout rate")
     if dropout_rate >= 1:
