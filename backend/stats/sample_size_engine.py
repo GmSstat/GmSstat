@@ -323,8 +323,8 @@ def solve_one_way_anova(
     _validate_probability(power, "Power")
     _validate_probability(alpha, "Alpha")
 
-    if not isinstance(n_groups, int) or n_groups < 3:
-        raise ValueError("One-way ANOVA requires at least 3 groups.")
+    if isinstance(n_groups, bool) or not isinstance(n_groups, int) or not 2 <= n_groups <= 30:
+        raise ValueError("One-way ANOVA requires between 2 and 30 groups.")
 
     solver = FTestAnovaPower()
 
@@ -604,8 +604,8 @@ def solve_one_way_anova_from_raw(
     max_n=100000,
 ):
     """Balanced one-way ANOVA from group means and common within-group SD."""
-    if not isinstance(group_means, list) or len(group_means) < 3:
-        raise ValueError("At least three group means are required.")
+    if not isinstance(group_means, list) or not 2 <= len(group_means) <= 30:
+        raise ValueError("Enter between 2 and 30 group means.")
 
     for index, value in enumerate(group_means, start=1):
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):

@@ -47,7 +47,7 @@ class IndependentMeansRequest(MeanTestRequest):
 
 class AnovaRequest(BaseModel):
     effect_size: float = Field(gt=0)
-    n_groups: int = Field(ge=3)
+    n_groups: int = Field(ge=2, le=30)
     power: float = Field(default=0.80, gt=0, lt=1)
     alpha: float = Field(default=0.05, gt=0, lt=1)
     dropout_rate: float = Field(default=0.0, ge=0, lt=1)
@@ -203,7 +203,7 @@ class RawPairedMeansRequest(BaseModel):
 
 
 class RawAnovaRequest(BaseModel):
-    group_means: list[float] = Field(min_length=3, max_length=30)
+    group_means: list[float] = Field(min_length=2, max_length=30)
     common_standard_deviation: float = Field(gt=0)
     power: float = Field(default=0.80, gt=0, lt=1)
     alpha: float = Field(default=0.05, gt=0, lt=1)

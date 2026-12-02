@@ -121,12 +121,28 @@ def test_anova_power():
     )
 
 
-def test_anova_requires_three_groups():
-    with pytest.raises(ValueError):
-        solve_one_way_anova(
-            effect_size=0.25,
-            n_groups=2,
-        )
+def test_anova_accepts_two_groups():
+    result = solve_one_way_anova(
+        effect_size=0.5,
+        n_groups=2,
+        power=0.80,
+        alpha=0.05,
+    )
+
+    assert result["design"] == "one_way_anova"
+    assert result["n_groups"] == 2
+    assert result["analysis_total_n"] == 2 * result["n_per_group"]
+    assert result["achieved_power"] >= 0.80
+
+
+def test_anova_rejects_fewer_than_two_groups():
+    with pytest.raises(ValueError, match="2 and 30"):
+        solve_one_way_anova(effect_size=0.5, n_groups=1)
+
+
+def test_anova_rejects_more_than_thirty_groups():
+    with pytest.raises(ValueError, match="2 and 30"):
+        solve_one_way_anova(effect_size=0.5, n_groups=31)
 
 
 def test_invalid_proportion():
@@ -231,6 +247,22 @@ def test_raw_anova():
     assert result["effect_size"] > 0
     assert result["n_groups"] == 3
     assert result["achieved_power"] >= 0.80
+
+
+def test_raw_anova_accepts_two_groups():
+    from backend.stats.sample_size_engine import solve_one_way_anova_from_raw
+
+    result = solve_one_way_anova_from_raw(
+        group_means=[10.0, 13.0],
+        common_standard_deviation=5.0,
+        power=0.80,
+        alpha=0.05,
+    )
+
+    assert result["design"] == "one_way_anova"
+    assert result["n_groups"] == 2
+    assert result["effect_size"] > 0
+    assert result["analysis_total_n"] == 2 * result["n_per_group"]
 
 
 def test_t_based_mean_precision():

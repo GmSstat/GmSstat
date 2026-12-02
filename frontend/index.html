@@ -3907,14 +3907,14 @@ function renderAssumptionBox(report) {
     anova_effect: {
       endpoint: "/one-way-anova",
       title: "One-way ANOVA — Cohen's f",
-      description: "Compare at least three independent group means. Cohen's f represents between-group variation relative to within-group variation.",
-      inputs: [["effect_size","Cohen's f","0.25","0.01"],["n_groups","Number of groups (3–30)","3","1"]],
+      description: "Compare two or more independent group means. With two groups, one-way ANOVA is mathematically equivalent to the pooled-variance independent-samples t-test. Cohen's f represents between-group variation relative to within-group variation.",
+      inputs: [["effect_size","Cohen's f","0.25","0.01"],["n_groups","Number of groups (2–30)","","1"]],
       precision: false
     },
     anova_raw: {
       endpoint: "/one-way-anova-raw",
       title: "One-way ANOVA — raw values",
-      description: "Enter at least three expected group means and one common within-group SD. Separate group means with commas.",
+      description: "Enter two or more expected group means and one common within-group SD. Separate group means with commas.",
       inputs: [["group_means","Expected group means (comma separated)","10,13,16","text"],["common_standard_deviation","Common within-group SD","5","0.01"]],
       precision: false
     },
@@ -3952,9 +3952,12 @@ function renderAssumptionBox(report) {
     const [id,label,value,step] = item;
     const isText = step === "text";
     const isOptional = id === "population_size";
+    const groupCount = id === "n_groups";
+    const constraints = groupCount ? 'min="2" max="30"' : (isOptional ? 'min="1"' : '');
+    const placeholder = groupCount ? 'placeholder="Enter actual number of groups (2–30)"' : "";
     return `<div style="margin:10px 0;">
       <label for="ss_${id}" style="display:block;font-weight:650;font-size:13px;margin-bottom:5px;">${label}</label>
-      <input id="ss_${id}" ${isText ? 'type="text"' : 'type="number"'} ${isText ? '' : `step="${step}"`} ${isOptional ? 'min="1"' : ''} value="" ${isOptional ? '' : 'required'} style="width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;">
+      <input id="ss_${id}" ${isText ? 'type="text"' : 'type="number"'} ${isText ? '' : `step="${step}"`} ${constraints} ${placeholder} value="" ${isOptional ? '' : 'required'} style="width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;">
     </div>`;
   }
 
@@ -3976,8 +3979,47 @@ function renderAssumptionBox(report) {
     }
 
     fields.innerHTML = d.inputs.map(inputHTML).join("");
+
+    // Editable illustrative planning values.
+    // These are not study results or evidence-derived estimates.
+    // Raw means and standard deviations remain blank.
+    const planningDefaults = {
+      one_effect: {
+        effect_size: "0.5"
+      },
+      ind_effect: {
+        effect_size: "0.5",
+        allocation_ratio: "1"
+      },
+      ind_raw: {
+        allocation_ratio: "1"
+      },
+      paired_effect: {
+        effect_size: "0.5"
+      },
+      anova_effect: {
+        effect_size: "0.25"
+      },
+      two_prop: {
+        proportion_group_1: "0.50",
+        proportion_group_2: "0.7397",
+        allocation_ratio: "1"
+      },
+      prop_precision: {
+        proportion: "0.50",
+        margin_of_error: "0.05"
+      }
+    };
+
+    const defaults = planningDefaults[method.value] || {};
+    Object.entries(defaults).forEach(([id, value]) => {
+      const field = $ss("ss_" + id);
+      if (field) field.value = value;
+    });
+
     fields.style.display = "block";
-    help.textContent = d.description;
+    help.textContent = d.description +
+      " Suggested planning values are editable starting assumptions, not estimates from your study. Enter raw means, standard deviations and other study-specific values using defensible evidence; these are not invented automatically.";
     $ss("ss_common_settings").style.display = d.precision ? "none" : "block";
     $ss("ss_precision_settings").style.display = d.precision ? "block" : "none";
     calc.style.display = "block";
@@ -4038,14 +4080,19 @@ function renderAssumptionBox(report) {
     const d = definitions[key];
     const p = {};
     d.inputs.forEach(([id,label,,step]) => {
-      if (id === "group_means") {
+      if (id === "n_groups" && !$ss("ss_n_groups")?.value.trim()) {
+        throw new Error(
+          "Enter the actual number of groups in your study (2–30). " +
+          "GmS Buddy will not assume that your study has only three groups."
+        );
+      } else if (id === "group_means") {
         const raw = $ss("ss_group_means").value.trim();
         const vals = raw.split(",").map(x => Number(x.trim()));
         if (!raw || vals.some(x => !Number.isFinite(x))) {
           throw new Error("Enter valid group means separated by commas.");
         }
-        if (vals.length < 3 || vals.length > 30) {
-          throw new Error("Enter between 3 and 30 group means.");
+        if (vals.length < 2 || vals.length > 30) {
+          throw new Error("Enter between 2 and 30 group means.");
         }
         p.group_means = vals;
       } else if (id === "population_size") {
@@ -4056,8 +4103,8 @@ function renderAssumptionBox(report) {
       }
     });
     validateCommon(p, d.precision);
-    if (key === "anova_effect" && (!Number.isInteger(p.n_groups) || p.n_groups < 3 || p.n_groups > 30)) {
-      throw new Error("One-way ANOVA requires 3 to 30 groups.");
+    if (key === "anova_effect" && (!Number.isInteger(p.n_groups) || p.n_groups < 2 || p.n_groups > 30)) {
+      throw new Error("Enter an actual group count from 2 to 30 for one-way ANOVA.");
     }
     if (key === "prop_precision" && p.margin_of_error >= 1) {
       throw new Error("Proportion margin of error must be less than 1.");
@@ -5026,18 +5073,20 @@ function renderAssumptionBox(report) {
 
     const supported = Boolean(key && definitions[key]);
 
-    // Show the settings used. Unchanged defaults are working assumptions,
-    // not confirmed facts about the researcher's experiment.
-    const designReviewNote = studyChoicesReviewed.size < 4
-      ? "\n\nWORKING STUDY-DESIGN SETTINGS — PLEASE CHECK:\n" +
-        "Objective: " + goal + "\n" +
-        "Outcome type: " + outcome + "\n" +
-        "Number of groups: " + groups + "\n" +
-        "Relationship: " + relationship + "\n\n" +
-        "One or more settings above have not been manually confirmed. " +
-        "Open 'Optional: refine your study design' and correct any setting " +
-        "that does not describe your experiment before relying on this recommendation."
-      : "";
+    // Show working settings without requiring manual confirmation.
+    // The researcher can change any setting that does not match the study.
+    const groupSettingLabel = groups === "3plus"
+      ? "Three or more groups (enter the exact number below)"
+      : groups === "1" ? "One group" : "Two groups";
+
+    const designReviewNote =
+      "\n\nSTUDY SETTINGS USED FOR THIS RECOMMENDATION:\n" +
+      "Objective: " + goal + "\n" +
+      "Outcome type: " + outcome + "\n" +
+      "Number of groups: " + groupSettingLabel + "\n" +
+      "Relationship: " + relationship + "\n\n" +
+      "These are starting settings. Change them under " +
+      "'Change study settings (optional)' if they do not match your research.";
 
     if (supported) {
       recommendationReady = true;
@@ -5062,15 +5111,13 @@ function renderAssumptionBox(report) {
         if (allocationField) allocationField.value = "1";
 
         const groupField = $ss("ss_n_groups");
-        if (groupField) {
-          // The 3+ choice means at least three groups. Use three as
-          // the minimum-group scenario; the researcher can edit it.
-          groupField.value = groups === "3plus" ? "3" : groups;
+        if (groupField && key !== "anova_effect") {
+          groupField.value = groups;
         }
 
         buddyScenario =
           key === "anova_effect"
-            ? "PROVISIONAL BUDDY SCENARIO: Cohen's f = 0.25 (a conventional medium-effect planning scenario), with three groups as the minimum for the selected '3 or more' design. Both assumptions are editable. This is not an estimate from your data or a published result."
+            ? "PROVISIONAL BUDDY SCENARIO: Cohen's f = 0.25 is a conventional medium-effect planning scenario, not an estimate from your study or a published result. Enter the actual number of groups in your experiment below; Buddy will not assume three."
             : "PROVISIONAL BUDDY SCENARIO: Cohen's d / dz = 0.5 (a conventional medium-effect planning scenario). This is an editable starting assumption, not an estimate from your data or a published result.";
       }
 
@@ -5083,14 +5130,30 @@ function renderAssumptionBox(report) {
           "PROVISIONAL CONSERVATIVE SCENARIO: p = 0.50 is used because it gives the largest variance, and therefore the largest required sample size, for a fixed margin of error. The 0.05 margin is a five-percentage-point planning target. Both are editable and should be reviewed for your study.";
       }
 
+      if (key === "two_prop") {
+        const group1Field = $ss("ss_proportion_group_1");
+        const group2Field = $ss("ss_proportion_group_2");
+        const allocationField = $ss("ss_allocation_ratio");
+
+        // Cohen's h = 0.50 illustrative planning scenario:
+        // p1 = 0.50 and p2 is derived from the corresponding arcsine effect.
+        // These are not predicted or evidence-derived study event rates.
+        if (group1Field) group1Field.value = "0.50";
+        if (group2Field) group2Field.value = "0.7397";
+        if (allocationField) allocationField.value = "1";
+
+        buddyScenario =
+          "PROVISIONAL ILLUSTRATIVE SCENARIO: Cohen's h = 0.50, represented here by 50% in Group 1 and approximately 74% in Group 2, with equal group allocation. This is a conventional medium-effect planning example, NOT a prediction, pilot result or published event rate for your study. All three values are editable. Replace them with suitable evidence or a scientifically justified target before treating the result as your study's sample size.";
+      }
+
       const manual = $ss("ss_advanced_method");
       if (manual) manual.open = false;
 
       const note =
         key === "anova_effect"
-          ? " Buddy has used three groups as the minimum for your '3 or more' selection. Change the group count if your study has more than three groups."
+          ? " Enter the actual number of independent groups (3–30) before calculating."
           : key === "two_prop"
-            ? " Enter the expected proportion in each group using pilot data, comparable research or a justified target. Buddy has not invented event rates."
+            ? " Buddy has filled an illustrative Cohen's h = 0.50 scenario (50% versus approximately 74%). These are not your study's known event rates. Review and replace them using pilot data, comparable research or a justified target before finalising the sample size."
             : key === "mean_precision"
               ? " Enter an SD supported by comparable research or preliminary data, and choose a scientifically useful margin of error. Buddy has not invented an SD."
               : key === "prop_precision"
@@ -6100,7 +6163,7 @@ async function runInspector(file) {
     addSection(output, "Research area", plan.domain_title || plan.domain);
     addSection(output, "Research question", plan.research_question);
     addSection(output, "Research focus", plan.research_focus);
-    addSection(output, "Details supplied", plan.provided_details);
+    addSection(output, "Study details identified (confirm inferred details)", plan.provided_details);
     addSection(output, "Proposed study design", plan.proposed_design);
     addSection(output, "Suggested study groups and controls", plan.suggested_groups);
     addSection(output, "Primary and secondary outcomes", plan.primary_and_secondary_endpoints);
@@ -6113,18 +6176,6 @@ async function runInspector(file) {
     }
 
     addSection(output, "Questions to clarify your study", plan.clarifying_questions);
-
-    if (plan.scenario_specific_recommendations) {
-      const extra = plan.scenario_specific_recommendations;
-
-      addSection(output, "Scenario-specific design recommendations", extra.design_details);
-      addSection(output, "Scenario-specific group recommendations", extra.group_details);
-      addSection(output, "Scenario-specific endpoints", extra.endpoints);
-      addSection(output, "Scenario-specific experiments", extra.additional_experiments);
-      addSection(output, "Scenario-specific sampling", extra.sampling_details);
-      addSection(output, "Scenario-specific analysis", extra.analysis_details);
-      addSection(output, "Scenario-specific cautions", extra.cautions);
-    }
 
     addSection(output, "Important warnings and review points", plan.important_warnings);
 
@@ -6306,7 +6357,9 @@ async function runInspector(file) {
 
       if (reportText) {
         description.push(
-          "Generated research design and recommendations:\n" + reportText
+          "Research design report (contains recommendations and items "
+          "that may still need confirmation; do not treat suggestions as "
+          "confirmed study inputs):\n" + reportText
         );
       }
 
@@ -6320,6 +6373,14 @@ async function runInspector(file) {
         window.alert("The Sample Size study-description field could not be found.");
         return;
       }
+
+      description.push(
+        "Sample-size handoff instruction: use only details explicitly "
+        "confirmed by the researcher as study inputs. Treat suggested groups, "
+        "assays, outcomes and statistical methods as recommendations until "
+        "confirmed. Do not infer an animal count, treatment effect, standard "
+        "deviation, dose or allocation from the research-plan suggestions."
+      );
 
       target.value = description.join("\n\n");
       target.dispatchEvent(new Event("input", { bubbles: true }));

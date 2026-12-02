@@ -2215,6 +2215,86 @@ def build_design(payload):
     plan["domain"] = "mouse"
     plan["domain_title"] = "Mouse cancer-treatment experiment"
     plan["domain_detection"] = "scenario_supported_mouse_oncology"
+
+    # Identify obvious details from the research description without
+    # pretending that unspecified experimental details are known.
+    details = plan.get("provided_details", {})
+    if not isinstance(details, dict):
+        details = {}
+
+    if not str(details.get("model", "")).strip():
+        details["model"] = (
+            "Inferred from description: mouse. "
+            "Mouse strain and specific cancer model are not provided."
+        )
+
+    if not str(details.get("intervention", "")).strip():
+        if "nanoparticle" in scenario or "nano particle" in scenario:
+            details["intervention"] = (
+                "Inferred from description: nanoparticle treatment. "
+                "Composition, coating, formulation and dose are not provided."
+            )
+        else:
+            details["intervention"] = (
+                "Not provided — confirm the treatment or exposure."
+            )
+
+    if not str(details.get("primary_outcome", "")).strip():
+        details["primary_outcome"] = (
+            "Not specified — choose one primary outcome, such as "
+            "tumour volume over time, final tumour weight or survival."
+        )
+
+    if not str(details.get("study_setting", "")).strip():
+        details["study_setting"] = (
+            "Not provided — confirm the study facility and experimental setting."
+        )
+
+    if not str(details.get("additional_context", "")).strip():
+        details["additional_context"] = "No additional details provided."
+
+    plan["provided_details"] = details
+
+    nanoparticle_text = (
+        scenario + " " + str(details.get("intervention", ""))
+    ).lower()
+    nanoparticle_study = any(
+        term in nanoparticle_text
+        for term in (
+            "nanoparticle", "nano particle", "nanomaterial",
+            "nanocomposite"
+        )
+    )
+
+    if nanoparticle_study:
+        extra_experiments = plan.setdefault("additional_experiments", [])
+        extra_experiments.extend([
+            _experiment(
+                "recommended",
+                "Nanoparticle formulation and characterisation",
+                "Confirm and report the nanoparticle composition, coating, "
+                "formulation, particle size and distribution, and relevant "
+                "stability or characterisation data. The actual formulation "
+                "and measured values must come from the study."
+            ),
+            _experiment(
+                "recommended",
+                "Treatment and vehicle documentation",
+                "Specify the administered dose, dose units, route, frequency, "
+                "treatment duration and vehicle. Include a vehicle control "
+                "when the formulation or administration procedure requires it. "
+                "Buddy does not infer a dose or schedule."
+            ),
+            _experiment(
+                "consider",
+                "Biocompatibility and toxicity assessment",
+                "Consider suitable animal-welfare observations, body-weight "
+                "monitoring, clinical signs and relevant organ or laboratory "
+                "assessments according to the nanoparticle, route and approved "
+                "study protocol."
+            )
+        ])
+
     plan["research_focus"] = (
         "Evaluate the effect of a cancer treatment in an in-vivo mouse model."
     )
@@ -2245,7 +2325,32 @@ def build_design(payload):
         "Histopathology or molecular markers as secondary outcomes when they address the mechanism."
     ]
 
-    if repeated_outcome:
+    survival_text = (
+        scenario + " " +
+        str(details.get("primary_outcome", ""))
+    ).lower()
+
+    survival_outcome = any(
+        term in survival_text
+        for term in (
+            "survival", "time to event", "time-to-event",
+            "time to humane endpoint", "time-to-humane-endpoint",
+            "overall survival", "progression-free survival"
+        )
+    )
+
+    if survival_outcome:
+        statistical = (
+            "For a survival or time-to-event primary outcome, define the "
+            "event clearly, the time origin, follow-up period and censoring "
+            "rules. Kaplan–Meier curves and a log-rank test may be suitable "
+            "for an appropriate unadjusted group comparison. Cox regression "
+            "may be considered when its assumptions and event numbers support "
+            "it. Ordinary one-way ANOVA is not appropriate for survival time "
+            "with censoring. A validated survival sample-size method is "
+            "required; the current Sample Size calculator does not provide it."
+        )
+    elif repeated_outcome:
         statistical = (
             "If tumour volume or another continuous outcome is measured "
             "repeatedly in the same mice, consider a longitudinal mixed-effects "
@@ -2288,18 +2393,30 @@ def build_design(payload):
             "measurements or technical replicates as extra animals."
         ),
         "required_inputs": [
-            "Primary outcome and measurement schedule",
-            "Expected treatment difference to detect",
+            "Confirmed primary outcome and measurement schedule",
+            "Experimental unit: individual mouse, cage or another assigned unit",
+            "Number of groups, treatment conditions and allocation",
+            "Expected treatment difference from relevant evidence or a justified target",
             "Expected variability from relevant evidence or pilot data",
-            "Number of groups and allocation",
-            "Power, significance level and justified allowance for exclusions"
+            "Power and significance level",
+            "Justified allowance for exclusions or unusable observations",
+            "Whether measurements are repeated, clustered or time-to-event"
         ]
     }
 
     plan["clarifying_questions"] = [
+        "Which mouse cancer model or tumour type will you use? Please provide the mouse strain and model if known.",
         "What is the primary outcome: tumour volume over time, final tumour weight, survival or another measurement?",
+        "How many treatment groups or dose conditions are planned, and what does each group receive?",
         "Will the same mice be measured repeatedly, or will each mouse have one final measurement?"
     ]
+
+    if nanoparticle_study:
+        plan["clarifying_questions"].append(
+            "What is the nanoparticle composition or formulation, dose, "
+            "administration route and treatment schedule? If these are not "
+            "decided yet, leave them unconfirmed."
+        )
 
     # Retain only the cautions that are directly relevant to this design.
     plan["important_warnings"] = [
