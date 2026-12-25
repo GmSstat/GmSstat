@@ -36,19 +36,26 @@ def plot_simple_bar(groups, ylabel="", error_type="sem", p_value=None,
         ax.set_xlabel(xlabel)
     ax.set_title(title or f"Mean ± {error_type.upper()}", fontsize=11, pad=12)
 
-    lows = [m-e for m,e in zip(means,errs) if np.isfinite(m)]
-    highs = [m+e for m,e in zip(means,errs) if np.isfinite(m)]
-    raw = np.concatenate([v for v in values if len(v)]) if any(len(v) for v in values) else np.array([0.0])
-    low = min(float(np.min(raw)), min(lows, default=0))
-    high = max(float(np.max(raw)), max(highs, default=0))
-    span = max(high-low, abs(high)*0.1, 1.0)
-    lower = ymin if ymin is not None else low - span*0.08
-    upper = ymax if ymax is not None else high + span*0.12
+    lows = [m - e for m, e in zip(means, errs) if np.isfinite(m)]
+    highs = [m + e for m, e in zip(means, errs) if np.isfinite(m)]
+    raw = (np.concatenate([v for v in values if len(v)])
+           if any(len(v) for v in values) else np.array([0.0]))
+    data_low = min(float(np.min(raw)), min(lows, default=0.0))
+    data_high = max(float(np.max(raw)), max(highs, default=0.0))
+    span = max(data_high - data_low, abs(data_high) * 0.1, 1.0)
+
+    lower = data_low - span * 0.08
+    upper = data_high + span * 0.12
+    if ymin is not None:
+        lower = min(float(ymin), lower)
+    if ymax is not None:
+        upper = max(float(ymax), upper)
 
     if p_value is not None and len(labels) == 2 and p_display != "none":
-        y = high + span*0.08
-        tick = span*0.025
-        ax.plot([0,0,1,1],[y,y+tick,y+tick,y], color="black", linewidth=1.2)
+        y = data_high + span * 0.08
+        tick = span * 0.025
+        ax.plot([0, 0, 1, 1], [y, y + tick, y + tick, y],
+                color="black", linewidth=1.2)
         if p_display == "stars":
             lab = _stars(p_value)
         elif p_display == "exact":
@@ -57,13 +64,10 @@ def plot_simple_bar(groups, ylabel="", error_type="sem", p_value=None,
             lab = ("p < 0.001" if p_value < 0.001 else f"p = {p_value:.3f}")
             if p_display == "both":
                 lab += "  " + _stars(p_value)
-        ax.text(0.5, y+tick*1.2, lab, ha="center", va="bottom", fontsize=10)
-        upper = max(upper, y + tick*3)
+        ax.text(0.5, y + tick * 1.2, lab, ha="center", va="bottom", fontsize=10)
+        upper = max(upper, y + tick * 3)
 
-    if ymin is None or ymax is None:
-        ax.set_ylim(lower, upper)
-    else:
-        ax.set_ylim(ymin, ymax)
+    ax.set_ylim(lower, upper)
     ax.spines["top"].set_visible(True)
     ax.spines["right"].set_visible(True)
     fig.tight_layout()
@@ -73,8 +77,12 @@ def plot_simple_bar(groups, ylabel="", error_type="sem", p_value=None,
 
 
 def _stars(p):
-    if p is None: return ""
-    if p < 0.001: return "***"
-    if p < 0.01: return "**"
-    if p < 0.05: return "*"
+    if p is None:
+        return ""
+    if p < 0.001:
+        return "***"
+    if p < 0.01:
+        return "**"
+    if p < 0.05:
+        return "*"
     return "ns"
