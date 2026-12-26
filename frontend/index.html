@@ -1817,7 +1817,7 @@ LPS,Negative,2</pre>
 <script>
 const API = "";
 const $ = id => document.getElementById(id);
-let state = { file: null, type: null };
+let state = { file: null, type: "column" };
 
 let gridCols = [];
 let gridRowsCount = 8;
@@ -1920,14 +1920,16 @@ $("copyScientificSymbolBtn")?.addEventListener("click", async () => {
 });
 
 $("copyGridBtn")?.addEventListener("click", async () => {
+  const TAB = String.fromCharCode(9);
+  const NL = String.fromCharCode(10);
   const rows = [gridCols.map(v => String(v ?? ""))];
   gridData.forEach(row => {
     const values = gridCols.map((_, c) => String(row[c] ?? ""));
     if (values.some(v => v !== "")) rows.push(values);
   });
-  const tsv = rows.map(row => row.join("\\t")).join("\\n");
+  const tsv = rows.map(row => row.join(TAB)).join(NL);
   const ok = await copyTextToClipboard(tsv);
-  $("status").textContent = ok ? "Grid copied as tab-delimited data." : "Could not access the clipboard.";
+  $("status").textContent = ok ? "Grid copied as tab-delimited data. Paste into Excel or a text editor." : "Could not access the clipboard.";
 });
 
 const GRID_PAGE_SIZE = 50;
@@ -2515,51 +2517,28 @@ function isSubjectLevelWideGrid() {
 function buildCSV() {
   ensureGridSize();
 
-  const headers = gridCols.map(value => String(value).trim());
-  const output = [];
+  const headers = gridCols.map((value, index) => {
+    const name = String(value ?? "").trim();
+    return name || `Group ${index + 1}`;
+  });
 
-  if (state.type === "xy") {
-    output.push(["X", "Y"]);
-    gridData.forEach(row => {
-      const values = [row[0] ?? "", row[1] ?? ""];
-      if (values.some(v => v !== "")) output.push(values);
+  const output = [["group", "value"]];
+
+  gridData.forEach(row => {
+    headers.forEach((header, c) => {
+      const value = String(row[c] ?? "").trim();
+      if (value !== "") output.push([header, value]);
     });
-  } else if (state.type === "survival") {
-    output.push(["Time", "Event", "Group"]);
-    gridData.forEach(row => {
-      const values = [row[0] ?? "", row[1] ?? "", row[2] ?? ""];
-      if (values.some(v => v !== "")) output.push(values);
-    });
-  } else if (state.type === "ungrouped") {
-    output.push(["Value"]);
-    gridData.forEach(row => {
-      if ((row[0] ?? "") !== "") output.push([row[0]]);
-    });
-  } else if (state.type === "contingency") {
-    const rawFormat = gridCols.length === 2;
-    output.push(rawFormat ? headers.slice(0, 2) : ["Row", "Column", "Count"]);
-    gridData.forEach(row => {
-      const values = rawFormat
-        ? [row[0] ?? "", row[1] ?? ""]
-        : [row[0] ?? "", row[1] ?? "", row[2] ?? ""];
-      if (values.some(v => v !== "")) output.push(values);
-    });
-  } else {
-    output.push(["group", "value"]);
-    gridData.forEach(row => {
-      headers.forEach((header, c) => {
-        const value = row[c] ?? "";
-        if (value !== "") output.push([header, value]);
-      });
-    });
-  }
+  });
 
   if (output.length <= 1) {
-    alert("Please enter data in the grid first.");
     return null;
   }
 
-  const csv = output.map(row => row.map(csvEscape).join(",")).join("\r\n") + "\r\n";
+  const csv = output
+    .map(row => row.map(csvEscape).join(","))
+    .join("\r\n") + "\r\n";
+
   return new File(
     [new Blob([csv], {type: "text/csv;charset=utf-8"})],
     "grid_data.csv",
@@ -2952,7 +2931,12 @@ $("runBtn").onclick = async () => {
   }
 
   const form = new FormData();
-  form.append("file", fileToSend);
+  const suggestFile = buildCSV();
+  if (!suggestFile) {
+    $("status").textContent = "Failed. Please enter data in the grid first.";
+    return;
+  }
+  form.append("file", suggestFile);
   form.append("outcome_col", "value");
   form.append("group_col", "group");
 
@@ -3153,6 +3137,7 @@ $("generateGraphBtn").onclick = async () => {
     form.append("n_groups", "2");
     form.append("paired", "false");
     form.append("test_override", $("manualTestChoice").value);
+    form.append("error_bar", $("o_error").value);
   }
 
   form.append("style_json", JSON.stringify({

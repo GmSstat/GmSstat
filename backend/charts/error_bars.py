@@ -17,13 +17,13 @@ def compute_error(values: np.ndarray, error_type: str) -> float:
         return 0.0
 
     if error_type == "sd":
-        if n < 3:
+        if n < 4:
             return float(stats.sem(values))
         return float(np.std(values, ddof=1))
     elif error_type == "sem":
         return float(stats.sem(values))
     elif error_type == "95ci":
-        if n < 3:
+        if n < 4:
             return float(stats.sem(values))
         se = stats.sem(values)
         t_crit = stats.t.ppf(0.975, df=n - 1)
@@ -40,13 +40,13 @@ def compute_error_from_summary(mean, std, n, error_type: str) -> float:
     if n < 2:
         return 0.0
     if error_type == "sd":
-        if n < 3:
+        if n < 4:
             return float(std / np.sqrt(n))
         return float(std)
     elif error_type == "sem":
         return float(std / np.sqrt(n))
     elif error_type == "95ci":
-        if n < 3:
+        if n < 4:
             return float(std / np.sqrt(n))
         t_crit = stats.t.ppf(0.975, df=n - 1)
         return float((std / np.sqrt(n)) * t_crit)

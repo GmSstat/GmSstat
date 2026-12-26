@@ -82,6 +82,18 @@ def _subject_level_wide_profile(df):
     }
 
 
+
+def _coerce_numeric_columns(df):
+    """Convert object columns that look numeric into numeric dtype."""
+    import pandas as pd
+    for c in df.columns:
+        if df[c].dtype == "object":
+            coerced = pd.to_numeric(df[c], errors="coerce")
+            if coerced.notna().sum() >= 0.8 * len(df):
+                df[c] = coerced
+    return df
+
+
 def _to_bool(v) -> bool:
     if isinstance(v, bool):
         return v
@@ -162,6 +174,13 @@ async def analyze(
     else:
         decision = select_test(data_type, n_groups_i, paired_b, n)
 
+    if not decision.test or decision.test == "none":
+        raise HTTPException(
+            400,
+            "Could not detect a valid statistical test from the current data. "
+            "Please check that the grid has at least two named groups with numeric values."
+        )
+
     try:
         if data_type == "binary":
             result = run_categorical_test(df, group_col, outcome_col, decision.test)
@@ -170,12 +189,22 @@ async def analyze(
     except Exception as e:
         raise HTTPException(500, f"Analysis failed: {e}")
 
-    chosen_eb = error_bar if error_bar in {"sd", "sem", "95ci", "iqr"} else decision.error_bar
+    eb_form = (error_bar or "").strip().lower()
+    eb_style = (getattr(style, "error_bar", "") or "").strip().lower()
+    if eb_form in {"sd", "sem", "95ci", "iqr"}:
+        chosen_eb = eb_form
+    elif eb_style in {"sd", "sem", "95ci", "iqr"}:
+        chosen_eb = eb_style
+    else:
+        chosen_eb = decision.error_bar
 
     try:
+        plot_type = decision.plot
+        if style is not None and getattr(style, "chart_type", "auto") not in ("auto", None):
+            plot_type = style.chart_type
         chart_url = _make_chart(df, outcome_col, group_col, chosen_eb,
                                 result["p_value"], n_groups_i,
-                                decision.plot, style)
+                                plot_type, style)
     except Exception as e:
         raise HTTPException(500, f"CHART CRASH: {e}")
 
@@ -342,227 +371,95 @@ async def suggest(
     except Exception as e:
         raise HTTPException(400, f"File parse error: {e}")
 
-    cols_lower = [c.lower() for c in df.columns]
+    import pandas as pd
 
-    # --- 1. FOREST PLOT DETECTION (Must be first) ---
-    has_effect = any("effect" in c for c in cols_lower)
-    has_ci_low = any("ci low" in c or "ci_low" in c or "lower" in c for c in cols_lower)
-    has_ci_high = any("ci high" in c or "ci_high" in c or "upper" in c for c in cols_lower)
+    # Normalize column names
+    df.columns = [str(c).strip() for c in df.columns]
+    col_map = {c.lower(): c for c in df.columns}
 
-    if has_effect and has_ci_low and has_ci_high:
+    # Coerce numeric-looking strings to numeric
+    for c in df.columns:
+        if df[c].dtype == "object":
+            coerced = pd.to_numeric(df[c], errors="coerce")
+            if coerced.notna().sum() >= 0.8 * len(df):
+                df[c] = coerced
+
+    # If the table is wide (e.g. Group A / Group B columns), convert to long format
+    if "group" not in col_map or "value" not in col_map:
+        if len(df.columns) == 2:
+            c1, c2 = df.columns[0], df.columns[1]
+            n1 = pd.to_numeric(df[c1], errors="coerce").notna().sum()
+            n2 = pd.to_numeric(df[c2], errors="coerce").notna().sum()
+            if n1 > 0 and n2 > 0:
+                rows = []
+                for _, r in df.iterrows():
+                    v1 = pd.to_numeric(r[c1], errors="coerce")
+                    v2 = pd.to_numeric(r[c2], errors="coerce")
+                    if pd.notna(v1):
+                        rows.append({"group": str(c1), "value": float(v1)})
+                    if pd.notna(v2):
+                        rows.append({"group": str(c2), "value": float(v2)})
+                df = pd.DataFrame(rows)
+                col_map = {"group": "group", "value": "value"}
+
+    # Find the actual group and value column names
+    gcol = col_map.get(group_col.lower(), group_col)
+    vcol = col_map.get(outcome_col.lower(), outcome_col)
+
+    if gcol not in df.columns or vcol not in df.columns:
         return {
             "recommended": {
-                "label": "Forest Plot", 
-                "test": "forest", 
-                "reason": "I detected columns for Effect Size and Confidence Intervals. This is meta-analysis data, so a Forest Plot is the correct visual.", 
-                "methods_text": "A forest plot was generated to visualize the pooled effect sizes and 95% confidence intervals across studies."
-            },
-            "all_tests": [{"id": "forest", "label": "Forest Plot"}]
-        }
-
-    # --- 2. Detect subject-level wide data before any group inference ---
-    subject_profile = _subject_level_wide_profile(df)
-    if subject_profile:
-        measurements = subject_profile["measurement_columns"]
-        identifiers = subject_profile["identifier_columns"]
-        measurement_text = ", ".join(measurements)
-        identifier_text = ", ".join(identifiers)
-
-        return {
-            "recommended": {
-                "label": "No group-comparison test: patient-level multivariable data",
+                "label": "Descriptive Statistics",
                 "test": "none",
-                "reason": (
-                    f"I identified {subject_profile['n_subjects']} rows "
-                    "with one or more identifier columns "
-                    f"({identifier_text}) and separate numeric measurements "
-                    f"({measurement_text}). The identifier is not an outcome. "
-                    "These measurements are different variables recorded "
-                    "for the same subjects, not independent experimental "
-                    "groups. No categorical grouping variable was detected, "
-                    "so ANOVA, t-tests, and post-hoc comparisons are not "
-                    "justified by this table. Consider descriptive statistics, "
-                    "Pearson/Spearman correlation, or multiple linear "
-                    "regression after selecting an outcome and predictors."
-                ),
-                "methods_text": (
-                    "The dataset was recognized as a subject-level wide "
-                    "table. Identifier columns were excluded from measured "
-                    "variables. No group-comparison test was selected because "
-                    "no categorical grouping variable was detected. "
-                    "Descriptive, correlation, or regression analyses may "
-                    "be appropriate depending on the research question."
-                )
+                "reason": "Could not find group and value columns in the data.",
+                "methods_text": "",
             },
             "all_tests": [],
-            "dataset_structure": "subject_level_wide",
-            "identifier_columns": identifiers,
-            "measurement_columns": measurements,
-            "n_subjects": subject_profile["n_subjects"],
-            "analysis_suggestions": [
-                {
-                    "id": "descriptive",
-                    "label": "Descriptive statistics",
-                    "detail": "Summarize each measurement separately."
-                },
-                {
-                    "id": "correlation",
-                    "label": "Pearson or Spearman correlation",
-                    "detail": "Explore relationships between two measurements."
-                },
-                {
-                    "id": "multiple_regression",
-                    "label": "Multiple linear regression",
-                    "detail": (
-                        "Choose a continuous outcome and one or more "
-                        "predictor variables."
-                    )
-                }
-            ]
         }
 
-    # --- 3. Identify and exclude identifier columns ---
-    import re
+    # Count distinct groups
+    groups = df[gcol].dropna().astype(str).unique()
+    n_groups = len(groups)
 
-    identifier_cols = set(_identifier_columns(df))
-
-    # Numeric outcomes must not be patient/sample identifiers.
-    numeric_cols = [
-        c for c in df.select_dtypes(include="number").columns
-        if c not in identifier_cols
-    ]
-
-    # Categorical variables with a manageable number of levels.
-    categorical_cols = [
-        c for c in df.columns
-        if (
-            c not in identifier_cols
-            and df[c].dtype == "object"
-            and 2 <= df[c].nunique(dropna=True) <= 20
-            and df[c].nunique(dropna=True) / max(len(df), 1) < 0.80
-        )
-    ]
-
-    # --- 3. Numeric outcome compared across categorical groups ---
-    group_cols = [
-        c for c in categorical_cols
-        if 2 <= df[c].nunique(dropna=True) <= 10
-    ]
-
-    if numeric_cols and group_cols:
-        outcome_col = numeric_cols[0]
-        group_col = group_cols[0]
-        n_groups = df[group_col].nunique(dropna=True)
-
-        normal = True
-        for group in df[group_col].dropna().unique():
-            vals = pd.to_numeric(
-                df.loc[df[group_col] == group, outcome_col],
-                errors="coerce"
-            ).dropna()
-
-            if len(vals) >= 3:
-                from scipy import stats as _st
-                try:
-                    _, p = _st.shapiro(vals)
-                    if p < 0.05:
-                        normal = False
-                        break
-                except Exception:
-                    normal = False
-                    break
-
-        if n_groups == 2:
-            if normal:
-                return {
-                    "recommended": {
-                        "label": "Welch's t-test",
-                        "test": "welch_ttest",
-                        "reason": (
-                            f"I identified '{outcome_col}' as a numeric "
-                            f"outcome and '{group_col}' as a two-group "
-                            "categorical variable. Welch's t-test compares "
-                            "the group means without assuming equal variances."
-                        ),
-                        "methods_text": (
-                            "An independent-samples Welch's t-test was used "
-                            "to compare the numeric outcome between two "
-                            "independent groups."
-                        )
-                    },
-                    "all_tests": [
-                        {"id": "welch_ttest", "label": "Welch's t-test"},
-                        {"id": "mann_whitney", "label": "Mann-Whitney U"}
-                    ]
-                }
-            return {
-                "recommended": {
-                    "label": "Mann-Whitney U test",
-                    "test": "mann_whitney",
-                    "reason": (
-                        f"I identified '{outcome_col}' as a numeric outcome "
-                        "with two independent groups. The observed values "
-                        "did not meet the normality check; Mann-Whitney U "
-                        "is a rank-based alternative."
-                    ),
-                    "methods_text": (
-                        "A Mann-Whitney U test was used to compare the "
-                        "numeric outcome between two independent groups."
-                    )
-                },
-                "all_tests": [
-                    {"id": "mann_whitney", "label": "Mann-Whitney U"},
-                    {"id": "welch_ttest", "label": "Welch's t-test"}
-                ]
-            }
-
-        if n_groups >= 3:
-            return {
-                "recommended": {
-                    "label": "One-way ANOVA",
-                    "test": "one_way_anova",
-                    "reason": (
-                        f"I identified '{outcome_col}' as a numeric outcome "
-                        f"and '{group_col}' as a grouping variable with "
-                        f"{n_groups} groups."
-                    ),
-                    "methods_text": (
-                        "A one-way analysis of variance (ANOVA) was used "
-                        "to compare the numeric outcome across independent "
-                        "groups. Appropriate post-hoc comparisons should "
-                        "be considered if the overall test is significant."
-                    )
-                },
-                "all_tests": [
-                    {"id": "one_way_anova", "label": "One-way ANOVA"},
-                    {"id": "kruskal_wallis", "label": "Kruskal-Wallis"}
-                ]
-            }
-
-    # --- 4. Two categorical variables: association analysis ---
-    if len(categorical_cols) >= 2:
-        first, second = categorical_cols[:2]
+    if n_groups < 2:
         return {
             "recommended": {
-                "label": "Chi-square test of independence",
-                "test": "chi_square",
-                "reason": (
-                    f"I identified '{first}' and '{second}' as categorical "
-                    "variables. A Chi-square test can assess whether they "
-                    "are associated. Check expected cell counts; Fisher's "
-                    "exact test is preferable for a sparse 2×2 table."
-                ),
-                "methods_text": (
-                    "An association between the two categorical variables "
-                    "was assessed using Pearson's chi-square test of "
-                    "independence. Fisher's exact test was considered for "
-                    "a sparse 2×2 contingency table."
-                )
+                "label": "Descriptive Statistics",
+                "test": "none",
+                "reason": "I could not detect distinct groups. Please make sure the group column has at least two different labels.",
+                "methods_text": "",
             },
-            "all_tests": [
-                {"id": "chi_square", "label": "Chi-square"},
-                {"id": "fisher_exact", "label": "Fisher's Exact"}
-            ]
+            "all_tests": [],
         }
 
-    return {"recommended": {"label": "Descriptive Statistics", "test": "none", "reason": "I could not detect distinct groups.", "methods_text": ""}, "all_tests": []}
+    # Welch's t-test for 2 groups
+    if n_groups == 2:
+        return {
+            "recommended": {
+                "label": "Welch's t-test",
+                "test": "welch_ttest",
+                "reason": "You have two independent groups with continuous data. Welch's t-test compares the group means without assuming equal variances.",
+                "methods_text": "An independent-samples Welch's t-test was used to compare the numeric outcome between two independent groups.",
+            },
+            "all_tests": [
+                {"id": "welch_ttest", "label": "Welch's t-test"},
+                {"id": "student_ttest", "label": "Student's t-test"},
+                {"id": "mann_whitney", "label": "Mann–Whitney U test"},
+            ],
+        }
+
+    # 3+ groups
+    return {
+        "recommended": {
+            "label": "One-way ANOVA",
+            "test": "one_way_anova",
+            "reason": "You have three or more independent groups with continuous data. One-way ANOVA compares the group means.",
+            "methods_text": "A one-way analysis of variance (ANOVA) was used to compare the numeric outcome across independent groups.",
+        },
+        "all_tests": [
+            {"id": "one_way_anova", "label": "One-way ANOVA"},
+            {"id": "kruskal_wallis", "label": "Kruskal–Wallis test"},
+        ],
+    }
+
+

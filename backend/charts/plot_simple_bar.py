@@ -50,6 +50,9 @@ def plot_simple_bar(groups, ylabel="", error_type="sem", p_value=None,
         lower = min(float(ymin), lower)
     if ymax is not None:
         upper = max(float(ymax), upper)
+    all_positive = all(float(np.min(v)) >= 0 for v in values if len(v))
+    if all_positive and lower < 0:
+        lower = 0.0
 
     if p_value is not None and len(labels) == 2 and p_display != "none":
         y = data_high + span * 0.08
