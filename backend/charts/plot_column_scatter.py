@@ -8,7 +8,7 @@ from charts.palettes import get_color
 
 def plot_column_scatter(groups, ylabel, error_bar="95ci", p_value=None,
                         save_path="column_scatter.png", dpi=300, fmt="png",
-                        p_display="both", palette="gms", title="", xlabel=""):
+                        p_display="both", palette="gms", yscale="linear", title="", xlabel=""):
     names = list(groups.keys())
     if not names:
         raise ValueError("No groups are available to plot.")
@@ -25,6 +25,16 @@ def plot_column_scatter(groups, ylabel, error_bar="95ci", p_value=None,
 
     width = min(20, max(5.5, 0.62 * len(names) + 2.5))
     fig, ax = plt.subplots(figsize=(width, 5))
+
+    # Y-scale handling
+    _yscale_mode = (yscale or "linear").strip().lower()
+    if _yscale_mode == "log":
+        ax.set_yscale("log")
+    elif _yscale_mode == "normalize":
+        # normalize all group values to 0-100%
+        _max_all = max((max(g) if g else 0) for g in groups_data.values()) if groups_data else 1
+        if _max_all > 0:
+            groups_data = {k: [v / _max_all * 100 for v in vals] for k, vals in groups_data.items()}
     x = np.arange(len(names))
     for i, vals in enumerate(data):
         if not len(vals):

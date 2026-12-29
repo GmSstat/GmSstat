@@ -1,3 +1,6 @@
+import warnings
+warnings.filterwarnings("ignore", category=RuntimeWarning)
+warnings.filterwarnings("ignore", message="One or more sample arguments is too small")
 """
 Complete continuous test engine — every test the rule engine can request.
 """

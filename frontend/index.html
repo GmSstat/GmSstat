@@ -16,7 +16,7 @@ header .tagline{font-size:12.5px;color:#9fb0c9;margin-left:auto}
 .tabs button.active{color:var(--accent);border-bottom-color:var(--accent)}
 main{max-width:1320px;margin:24px auto;padding:0 24px}
 .panel{display:none}.panel.active{display:block}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.two{display:grid;grid-template-columns:0.85fr 1.35fr;gap:22px}
 @media(max-width:960px){.two{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(16,24,40,.04)}
 .card h2{margin:0 0 2px;font-size:15px;font-weight:700}
@@ -39,7 +39,7 @@ button.secondary:hover{border-color:var(--accent);color:var(--accent)}
 .kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
 .kv:last-child{border:0}.kv .k{color:var(--muted)}.kv .v{font-weight:700}
 .chart-wrap{margin-top:14px;text-align:center}
-.chart-wrap img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+.chart-wrap img{max-width:100%;width:100%;border-radius:8px;border:1px solid var(--line)}
 .err{margin-top:12px;padding:11px 14px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:var(--err);font-size:12.5px}
 .empty{color:var(--muted);font-size:13.5px;padding:30px 0;text-align:center}
 .grid-wrap{margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:240px;background:#fff}
@@ -765,6 +765,7 @@ table.grid td input:focus {
       <button class="menu-btn" onclick="selectTableType('survival')"><b>Survival</b><span>Kaplan-Meier</span></button>
       <button class="menu-btn" onclick="selectTableType('contingency')"><b>Contingency</b><span>Fisher's, Chi-square</span></button>
       <button class="menu-btn" onclick="selectTableType('ungrouped')"><b>Ungrouped</b><span>Histogram, descriptive</span></button>
+      <button class="menu-btn" onclick="selectTableType('grouped')"><b>Grouped</b><span>GmS interleaved bars (Control, 5%, 10%...)</span></button>
     </div>
   </div>
 
@@ -823,6 +824,9 @@ LPS,Negative,2</pre>
           <button class="secondary" id="removeColBtn">- Col</button>
           <button class="secondary" id="clearBtn">Clear</button>
           <button class="secondary" type="button" id="copyGridBtn">Copy Grid</button>
+          <button class="secondary" type="button" id="loadGroupedDemoBtn">Load Grouped Demo</button>
+          <input type="number" id="replicatesInput" min="1" max="100" value="3" title="Replicates per group" style="width:62px;padding:4px;border:1px solid var(--line);border-radius:6px;font-size:11.5px;">
+          <button class="secondary" type="button" id="expandReplicatesBtn">Set Replicates</button>
         </div>
       </div>
 
@@ -925,10 +929,22 @@ LPS,Negative,2</pre>
         </div>
 
         <div class="opts">
+          <div><label>Graph Family</label>
+            <select id="o_graph_family" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;">
+              <option value="standard">Standard (Column / Bar / Box / Violin)</option>
+              <option value="grouped">Grouped (Interleaved Bars)</option>
+            </select>
+          </div>
+          <div id="o_grouped_wrap" style="display:none;"><label>Grouped Graph Type</label>
+            <select id="o_grouped_type" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;">
+              <option value="grouped_bar">Interleaved bars (multi-variable)</option>
+            </select>
+          </div>
           <div><label>Chart Type</label>
             <select id="o_chart" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;">
               <option value="simple_bar">Bar Chart (Means)</option>
               <option value="grouped_bar_scatter">Grouped Mean + Individual Points</option>
+              <option value="grouped_bar">Grouped Interleaved Bars</option>
               <option value="box">Box & Whisker</option>
               <option value="violin">Violin Plot</option>
               <option value="histogram">Histogram</option>
@@ -944,7 +960,19 @@ LPS,Negative,2</pre>
               <option value="95ci">95% CI</option>
             </select>
           </div>
+          <div><label>Y Scale</label>
+            <select id="o_yscale" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;">
+              <option value="linear">Linear</option>
+              <option value="log">Log (wide range)</option>
+              <option value="normalize">Normalize (% of max)</option>
+            </select>
+          </div>
+          
+          
           <div><label>Y-axis Label</label><input type="text" id="o_ylabel" placeholder="Auto" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;"></div>
+          <div><label>Y min (blank = auto)</label><input type="number" id="o_ymin" placeholder="Auto" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;"></div>
+          <div><label>Y max (blank = auto)</label><input type="number" id="o_ymax" placeholder="Auto" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;"></div>
+          <div><label>Y tick interval (blank = auto)</label><input type="number" id="o_ytick" placeholder="Auto" min="0" step="any" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;"></div>
           <div><label>X-axis Label</label><input type="text" id="o_xlabel" placeholder="Auto" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;"></div>
           <div><label>Graph Title</label><input type="text" id="o_title" placeholder="Optional" style="width:100%; padding:7px; border:1px solid var(--line); border-radius:6px;"></div>
           <div><label>Color Palette</label>
@@ -967,7 +995,20 @@ LPS,Negative,2</pre>
           <p style="font-size:11px;color:var(--muted);margin-top:6px;">All detected numeric columns are selected initially. Hold Ctrl (or Cmd) to change multiple selections. Missing values remain missing; categorical-only data cannot produce a numeric heatmap.</p>
         </div>
 
-<button class="primary" id="generateGraphBtn" style="margin-top:16px; background:var(--accent-2); font-size:15px;">📈 Run & Plot Graph</button>
+
+                <div id="groupedVarPanel" style="display:none; margin-top:12px; padding:12px; border:1px solid var(--accent); border-radius:8px; background:#fff8fb;">
+          <div style="font-weight:700;font-size:12px;margin-bottom:8px;">Grouped Bar — Variable selection (supports 100+ variables)</div>
+          <label for="groupedXCol">X-axis label column</label>
+          <select id="groupedXCol" style="width:100%;padding:7px;margin:4px 0 10px;border:1px solid var(--line);border-radius:6px;"></select>
+          <label>Variables to plot (bars)</label>
+          <div id="groupedVarList" style="max-height:180px;overflow-y:auto;border:1px solid var(--line);border-radius:6px;padding:8px;background:#fff;margin-top:4px;"></div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <button type="button" class="secondary" id="groupedSelectAll">Select all</button>
+            <button type="button" class="secondary" id="groupedClearAll">Clear all</button>
+          </div>
+        </div>
+
+        <button class="primary" id="generateGraphBtn" style="margin-top:16px; background:var(--accent-2); font-size:15px;">📈 Run & Plot Graph</button>
       </div>
     </div>
 
@@ -1997,7 +2038,8 @@ window.selectTableType = function(type) {
     xy: ["XY Table", "Enter X and Y values.", ["X", "Y"]],
     survival: ["Survival Table", "Enter Time, Event (1/0), Group.", ["Time", "Event", "Group"]],
     contingency: ["Contingency", "Enter Row, Column, Count.", ["Row", "Column", "Count"]],
-    ungrouped: ["Ungrouped Data", "Enter a single column of numbers.", ["Value"]]
+    ungrouped: ["Ungrouped Data", "Enter a single column of numbers.", ["Value"]],
+    grouped: ["Grouped Table", "First column = X labels (Wk -1, Wk 0...). Other columns = variables (Control, 5%, 10%...).", ["X", "Control", "5%", "10%", "15%", "20%"]]
   };
 
   const def = definitions[type] || definitions.column;
@@ -2010,6 +2052,23 @@ window.selectTableType = function(type) {
   gridData = makeEmptyRows(8, gridCols.length);
   gridPage = 0;
   buildGrid();
+
+  // If Grouped type is chosen, auto-select grouped_bar and show variable panel
+  if (type === "grouped") {
+    const gf = $("o_graph_family");
+    if (gf) gf.value = "grouped";
+    const oc = $("o_chart");
+    if (oc) {
+      if (![...oc.options].some(o => o.value === "grouped_bar")) {
+        const opt = document.createElement("option");
+        opt.value = "grouped_bar";
+        opt.textContent = "Grouped Interleaved Bars";
+        oc.appendChild(opt);
+      }
+      oc.value = "grouped_bar";
+    }
+    if (typeof refreshGroupedVariablePanel === "function") refreshGroupedVariablePanel();
+  }
 };
 
 window.resetApp = function() {
@@ -2336,6 +2395,91 @@ document.addEventListener("keydown", e => {
   }
 });
 
+
+
+$("expandReplicatesBtn")?.addEventListener("click", () => {
+  const n = Math.max(1, Math.min(100, Number($("replicatesInput")?.value || 3)));
+  ensureGridSize();
+  if (!gridData.length) return;
+
+  // Expand each unique X-label row into n replicate rows
+  const xIdx = 0;
+  const expanded = [];
+  gridData.forEach(row => {
+    const xval = String(row[xIdx] ?? "").trim();
+    if (!xval) return;
+    for (let i = 0; i < n; i++) {
+      expanded.push([...row]);
+    }
+  });
+
+  gridData = expanded;
+  gridRowsCount = gridData.length;
+  gridPage = 0;
+  buildGrid();
+  if (typeof refreshGroupedVariablePanel === "function") refreshGroupedVariablePanel();
+  $("status").textContent = `Expanded each group to ${n} replicate rows (${gridRowsCount} total rows).`;
+});
+
+$("loadGroupedDemoBtn")?.addEventListener("click", () => {
+  state.type = "grouped";
+  gridCols = ["X", "Control", "5%", "10%", "15%", "20%"];
+  const base = [
+    ["Wk -1", 700, 13.0, 675, 9.0, 5.0],
+    ["Wk 0",  810, 8.25, 575, 6.0, 4.2],
+    ["Wk 1",  475, 4.0,  350, 3.5, 3.1],
+    ["Wk 2",  400, 3.75, 350, 3.0, 2.6],
+    ["Wk 3",  300, 3.0,  285, 2.5, 2.0],
+    ["Wk 4",  350, 2.0,  250, 1.25, 1.4],
+    ["Wk 5",  400, 1.75, 275, 1.2, 1.1],
+    ["Wk 6",  375, 1.75, 200, 1.1, 0.9],
+    ["Wk 7",  275, 1.25, 100, 1.35, 0.7],
+    ["Wk 8",  215, 1.75, 50, 0.75, 0.5],
+    ["Wk 9",  175, 0.75, 35, 0.25, 0.3],
+    ["Wk 10", 120, 0.125, 20, 0.02, 0.1],
+    ["Wk 11", 70, 0.325, 25, 0.025, 0.08],
+    ["Wk 12", 80, 0.300, 10, 0.05, 0.06]
+  ];
+  // Create 3 replicate rows per week with slight variation so SD > 0 and points spread
+  const reps = 3;
+  gridData = [];
+  base.forEach(row => {
+    for (let i = 0; i < reps; i++) {
+      const f = 1 + (i - 1) * 0.05; // -5%, 0%, +5% around mean
+      gridData.push([
+        row[0],
+        (row[1] * f).toFixed(2),
+        (row[2] * f).toFixed(3),
+        (row[3] * f).toFixed(2),
+        (row[4] * f).toFixed(3),
+        (row[5] * f).toFixed(3)
+      ]);
+    }
+  });
+  gridRowsCount = gridData.length;
+  gridPage = 0;
+  buildGrid();
+
+  const gf = $("o_graph_family");
+  if (gf) gf.value = "grouped";
+  const oc = $("o_chart");
+  if (oc) {
+    if (![...oc.options].some(o => o.value === "grouped_bar")) {
+      const opt = document.createElement("option");
+      opt.value = "grouped_bar";
+      opt.textContent = "Grouped Interleaved Bars";
+      oc.appendChild(opt);
+    }
+    oc.value = "grouped_bar";
+  }
+  const oe = $("o_error");
+  if (oe) oe.value = "sd";
+
+  if (typeof refreshGroupedVariablePanel === "function") refreshGroupedVariablePanel();
+  $("status").textContent = "Loaded grouped demo with 3 replicate rows per week. Click Run & Plot Graph.";
+});
+
+
 $("addRowBtn").onclick = () => {
   if (gridRowsCount >= GRID_MAX_ROWS) {
     alert("Maximum supported row count is 1,000.");
@@ -2359,6 +2503,24 @@ $("clearBtn").onclick = () => {
   gridData = makeEmptyRows(8, gridCols.length);
   gridPage = 0;
   buildGrid();
+
+  // Pre-fill sample data for Column table
+  if (type === "column") {
+    gridCols = ["Group A", "Group B"];
+    gridData = [
+      ["60", "70"],
+      ["65", "80"],
+      ["62", "75"],
+      ["", ""],
+      ["", ""],
+      ["", ""],
+      ["", ""],
+      ["", ""]
+    ];
+    gridRowsCount = 8;
+    buildGrid();
+    $("status").textContent = "Loaded sample data. Click Suggest Test.";
+  }
 };
 
 $("addColBtn").onclick = () => {
@@ -2427,6 +2589,7 @@ fileInput.onchange = async e => {
     }
 
     loadGridRows(rows, file.name);
+    if (typeof refreshGroupedVariablePanel === "function") refreshGroupedVariablePanel();
     runInspector(buildRawGridFile());
   } catch (error) {
     $("status").style.color = "var(--err)";
@@ -2937,8 +3100,14 @@ $("runBtn").onclick = async () => {
     return;
   }
   form.append("file", suggestFile);
-  form.append("outcome_col", "value");
-  form.append("group_col", "group");
+  const isGroupedBar = $("o_chart").value === "grouped_bar";
+  if (isGroupedBar) {
+    form.append("outcome_col", gridCols[1] || "value");
+    form.append("group_col", gridCols[0] || "group");
+  } else {
+    form.append("outcome_col", "value");
+    form.append("group_col", "group");
+  }
 
   try {
     const res = await fetch(API + "/suggest", { method: "POST", body: form });
@@ -3056,13 +3225,227 @@ function refreshHeatmapControls() {
   });
 }
 
+$("o_graph_family")?.addEventListener("change", () => {
+  const isGrouped = $("o_graph_family").value === "grouped";
+  if (isGrouped) {
+    const oc = $("o_chart");
+    if (oc) {
+      if (![...oc.options].some(o => o.value === "grouped_bar")) {
+        const opt = document.createElement("option");
+        opt.value = "grouped_bar";
+        opt.textContent = "Grouped Interleaved Bars";
+        oc.appendChild(opt);
+      }
+      oc.value = "grouped_bar";
+    }
+  } else {
+    const oc = $("o_chart");
+    if (oc && oc.value === "grouped_bar") oc.value = "simple_bar";
+  }
+  if (typeof refreshGroupedVariablePanel === "function") refreshGroupedVariablePanel();
+});
+$("o_grouped_type")?.addEventListener("change", () => {
+  if ($("o_graph_family")?.value === "grouped") {
+    $("o_chart").value = $("o_grouped_type").value;
+  }
+});
+
 $("o_chart")?.addEventListener("change", () => {
   const show = $("o_chart").value === "heatmap";
   $("heatmapOptions").style.display = show ? "block" : "none";
   if (show) refreshHeatmapControls();
 });
 
+
+function refreshGroupedVariablePanel() {
+  const panel = $("groupedVarPanel");
+  if (!panel) return;
+  const isGrouped = ($("o_chart")?.value === "grouped_bar" || $("o_graph_family")?.value === "grouped");
+  panel.style.display = isGrouped ? "block" : "none";
+  if (!isGrouped) return;
+
+  const xSel = $("groupedXCol");
+  const varList = $("groupedVarList");
+  xSel.replaceChildren();
+  varList.replaceChildren();
+
+  gridCols.forEach((col, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = String(col || `Column ${idx + 1}`);
+    xSel.appendChild(opt);
+  });
+  xSel.value = "0";
+
+  // Preserve previous checkbox state if list already exists with same column count
+  const prevChecked = {};
+  if (varList.children.length) {
+    varList.querySelectorAll(".grouped-var-cb").forEach(cb => {
+      prevChecked[Number(cb.value)] = cb.checked;
+    });
+  }
+
+  gridCols.forEach((col, idx) => {
+    if (idx === 0) return;
+    const lbl = document.createElement("label");
+    lbl.style.cssText = "display:flex;align-items:center;gap:6px;padding:3px 0;font-size:12px;";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.value = idx;
+    cb.checked = (idx in prevChecked) ? prevChecked[idx] : true;
+    cb.className = "grouped-var-cb";
+    cb.addEventListener("change", () => {
+      if ($("o_chart")?.value === "grouped_bar" || $("o_graph_family")?.value === "grouped") {
+        $("generateGraphBtn")?.click();
+      }
+    });
+    lbl.appendChild(cb);
+    lbl.appendChild(document.createTextNode(String(col || `Column ${idx + 1}`)));
+    varList.appendChild(lbl);
+  });
+}
+
+$("groupedSelectAll")?.addEventListener("click", () => {
+  document.querySelectorAll(".grouped-var-cb").forEach(cb => cb.checked = true);
+});
+$("groupedClearAll")?.addEventListener("click", () => {
+  document.querySelectorAll(".grouped-var-cb").forEach(cb => cb.checked = false);
+});
+
 $("generateGraphBtn").onclick = async () => {
+  const isGroupedBar = ($("o_chart")?.value === "grouped_bar" || $("o_graph_family")?.value === "grouped");
+
+  if (isGroupedBar) {
+    ensureGridSize();
+
+    // Make sure variable panel is populated
+    if (!$("groupedVarList")?.children.length && typeof refreshGroupedVariablePanel === "function") {
+      refreshGroupedVariablePanel();
+    }
+
+    const xIdx = Number($("groupedXCol")?.value || 0);
+    const selected = Array.from(document.querySelectorAll(".grouped-var-cb:checked"))
+      .map(cb => Number(cb.value));
+
+    if (!selected.length) {
+      alert("Please select at least one variable to plot.");
+      return;
+    }
+
+    const headers = [String(gridCols[xIdx] || "X")]
+      .concat(selected.map(i => String(gridCols[i] || `Var${i}`)));
+
+    const rows = [headers];
+    gridData.forEach(row => {
+      const vals = [String(row[xIdx] ?? "")]
+        .concat(selected.map(i => String(row[i] ?? "")));
+      if (vals.some(v => v.trim() !== "")) rows.push(vals);
+    });
+
+    const csv = rows.map(r => r.map(csvEscape).join(",")).join("\r\n") + "\r\n";
+    const groupedFile = new File([csv], "grouped_data.csv", { type: "text/csv" });
+
+    const form = new FormData();
+    form.append("file", groupedFile);
+    form.append("outcome_col", headers[1] || "value");
+    form.append("group_col", headers[0] || "X");
+    form.append("data_type", "continuous");
+    form.append("n_groups", String(headers.length - 1));
+    form.append("paired", "false");
+    form.append("test_override", "auto");
+    form.append("error_bar", $("o_error") ? $("o_error").value : "sem");
+    form.append("style_json", JSON.stringify({
+      chart_type: "grouped_bar",
+      error_bar: $("o_error")?.value || "sd",
+      ylabel: $("o_ylabel").value || "",
+      xlabel: $("o_xlabel").value || "",
+      title: $("o_title").value || "",
+      fmt: "png",
+      yscale: $("o_yscale")?.value || "linear",
+      palette: $("o_palette") ? $("o_palette").value : "gray",
+      ymin: $("o_ymin")?.value ? Number($("o_ymin").value) : null,
+      ymax: $("o_ymax")?.value ? Number($("o_ymax").value) : null,
+      ytick: $("o_ytick")?.value ? Number($("o_ytick").value) : null,
+      log_scale: ($("o_logscale")?.value || "linear") === "log"
+    }));
+
+    $("generateGraphBtn").disabled = true;
+    $("status").textContent = "Rendering grouped bars…";
+    $("err").style.display = "none";
+
+    try {
+      const res = await fetch(API + "/analyze", { method: "POST", body: form });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Grouped chart failed");
+
+      $("emptyState").style.display = "none";
+      $("resultBlock").style.display = "block";
+      $("badge").textContent = "Grouped Interleaved Bars";
+      $("banner").textContent = "Grouped multi-variable bar chart.";
+      $("pValue").textContent = data.result?.p_value != null ? Number(data.result.p_value).toPrecision(4) : "—";
+      $("effectSize").textContent = data.result?.effect_size != null ? Number(data.result.effect_size).toFixed(3) : "—";
+      $("effectSizeLabel").textContent = "F statistic:";
+      $("sampleSize").textContent = String(gridData.filter(r => r.some(v => String(v).trim() !== "")).length);
+      $("posthocPanel").style.display = "none";
+      $("chartWrap").style.display = "block";
+      $("actions").style.display = "flex";
+      $("chartImg").src = API + data.chart_url + "?t=" + Date.now();
+      
+      // ---- Per-variable summary table for grouped chart ----
+      if (data.result && Array.isArray(data.result.per_variable) && data.result.per_variable.length) {
+        let old = document.getElementById("groupedStatsTable");
+        if (old) old.remove();
+        const tbl = document.createElement("table");
+        tbl.id = "groupedStatsTable";
+        tbl.style.cssText = "width:100%;border-collapse:collapse;font-size:12px;margin-top:12px;";
+        const thead = document.createElement("thead");
+        const htr = document.createElement("tr");
+        ["Variable", "n", "Mean", "SD", "SEM", "Min", "Max"].forEach(h => {
+          const th = document.createElement("th");
+          th.textContent = h;
+          th.style.cssText = "text-align:left;padding:6px;border-bottom:1px solid var(--line);background:#f8fafc;";
+          htr.appendChild(th);
+        });
+        thead.appendChild(htr);
+        tbl.appendChild(thead);
+        const tbody = document.createElement("tbody");
+        data.result.per_variable.forEach(v => {
+          const tr = document.createElement("tr");
+          [v.variable, v.n, v.mean.toFixed(3), v.sd.toFixed(3),
+           v.sem.toFixed(3), v.min.toFixed(3), v.max.toFixed(3)].forEach(val => {
+            const td = document.createElement("td");
+            td.textContent = val;
+            td.style.cssText = "padding:6px;border-bottom:1px solid var(--line);";
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        const wrap = document.createElement("div");
+        wrap.id = "groupedStatsWrap";
+        wrap.style.marginTop = "12px";
+        const title = document.createElement("div");
+        title.style.cssText = "font-weight:700;font-size:13px;margin-bottom:6px;";
+        title.textContent = "Per-variable summary" + (data.result.anova_variable ? " — ANOVA across X for " + data.result.anova_variable : "");
+        wrap.appendChild(title);
+        wrap.appendChild(tbl);
+        $("chartWrap").parentElement.appendChild(wrap);
+      }
+$("status").textContent = "Done.";
+    } catch (e) {
+      $("err").style.display = "block";
+      $("err").textContent = e.message;
+    } finally {
+      $("generateGraphBtn").disabled = false;
+    }
+    return;
+  }
+
+  // Non-grouped charts fall through to the original handler below
+  return originalGenerateGraph();
+};
+
+async function originalGenerateGraph() {
   $("generateGraphBtn").disabled = true;
   $("status").textContent = $("o_chart").value === "heatmap"
     ? "Rendering heatmap without running a statistical test…"
@@ -3136,8 +3519,12 @@ $("generateGraphBtn").onclick = async () => {
     form.append("data_type", "continuous");
     form.append("n_groups", "2");
     form.append("paired", "false");
+    if ($("o_chart").value === "grouped_bar") {
+    form.append("test_override", "auto");
+  } else {
     form.append("test_override", $("manualTestChoice").value);
-    form.append("error_bar", $("o_error").value);
+  }
+    form.append("error_bar", $("o_error") ? $("o_error").value : "sem");
   }
 
   form.append("style_json", JSON.stringify({
@@ -3147,7 +3534,8 @@ $("generateGraphBtn").onclick = async () => {
     xlabel: $("o_xlabel").value,
     title: $("o_title").value,
     fmt: "png",
-    palette: $("o_palette") ? $("o_palette").value : "gms"
+    palette: $("o_palette") ? $("o_palette").value : "gms",
+    yscale: $("o_yscale")?.value || "linear"
   }));
 
   try {
@@ -3340,7 +3728,7 @@ $("generateGraphBtn").onclick = async () => {
   } finally {
     $("generateGraphBtn").disabled = false;
   }
-};
+}
 
 function updatePosthocOptions() {
   const recommended = {

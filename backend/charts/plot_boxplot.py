@@ -1,64 +1,133 @@
-"""Boxplot with individual observations and adaptive layout."""
+"""Box & whisker plot with p-value and optional ymin/ymax/ytick/yscale."""
 import numpy as np
 import matplotlib.pyplot as plt
-from charts.style import LINE_WEIGHT, MARKER_SIZE
+from matplotlib.ticker import MultipleLocator
+
+from charts.style import LINE_WEIGHT
 from charts.palettes import get_color
 
 
 def plot_boxplot(groups, ylabel="", p_value=None, save_path="boxplot.png",
-                dpi=300, fmt="png", p_display="both", palette="gms",
-                title="", xlabel=""):
+                 dpi=300, fmt="png", p_display="both", palette="gms",
+                 title="", xlabel="", ymin=None, ymax=None, ytick=None,
+                 yscale="linear"):
     names = list(groups.keys())
+    if not names:
+        raise ValueError("No groups are available to plot.")
+
     data = [np.asarray(groups[n], dtype=float) for n in names]
     data = [v[np.isfinite(v)] for v in data]
-    if not names or any(len(v) == 0 for v in data):
-        raise ValueError("Each boxplot group must contain at least one numeric value.")
-    fig, ax = plt.subplots(figsize=(min(20, max(5, .65*len(names)+2)), 4.8))
-    bp = ax.boxplot(data, positions=range(len(names)), widths=.55,
-                    patch_artist=True, showfliers=False,
-                    medianprops=dict(color="black", linewidth=LINE_WEIGHT),
-                    boxprops=dict(linewidth=LINE_WEIGHT),
-                    whiskerprops=dict(linewidth=LINE_WEIGHT),
-                    capprops=dict(linewidth=LINE_WEIGHT))
+
+    fig, ax = plt.subplots(figsize=(max(6.0, 0.9 * len(names) + 3.5), 5.6))
+
+    bp = ax.boxplot(
+        [d if len(d) else [0] for d in data],
+        patch_artist=True,
+        widths=0.55,
+        boxprops=dict(linewidth=LINE_WEIGHT),
+        whiskerprops=dict(linewidth=LINE_WEIGHT),
+        capprops=dict(linewidth=LINE_WEIGHT),
+        medianprops=dict(color="black", linewidth=1.4),
+    )
+
     for i, patch in enumerate(bp["boxes"]):
         patch.set_facecolor(get_color(palette, i))
-        patch.set_alpha(.35)
-    rng = np.random.default_rng(42)
-    for i, vals in enumerate(data):
-        jitter = rng.uniform(-.13, .13, size=len(vals))
-        ax.scatter(np.full(len(vals), i)+jitter, vals,
-                   color=get_color(palette, i), s=MARKER_SIZE**2,
-                   alpha=.75, edgecolor="black", linewidth=.3, zorder=3)
-    ax.set_xticks(range(len(names)))
-    ax.set_xticklabels(names, rotation=35 if len(names)>6 else 0,
-                       ha="right" if len(names)>6 else "center")
+        patch.set_edgecolor("black")
+        patch.set_alpha(0.75)
+
+    ax.set_xticks(range(1, len(names) + 1))
+    ax.set_xticklabels(names, rotation=35 if len(names) > 6 else 0,
+                       ha="right" if len(names) > 6 else "center")
     ax.set_ylabel(ylabel or "")
-    if xlabel: ax.set_xlabel(xlabel)
-    ax.set_title(title or "Box and whisker plot (median and IQR)", fontsize=11, pad=12)
-    low = min(float(v.min()) for v in data)
-    high = max(float(v.max()) for v in data)
-    span = max(high-low, abs(high)*.1, 1.0)
-    upper = high + span*.10
-    if p_value is not None and len(names)==2 and p_display != "none":
-        y=high+span*.08; tick=span*.025
-        ax.plot([0,0,1,1],[y,y+tick,y+tick,y],color="black",linewidth=LINE_WEIGHT)
-        label = "p < 0.001" if p_value<.001 else f"p = {p_value:.3f}"
-        if p_display=="stars":
-            label = _stars(p_value)
-        elif p_display=="both":
-            label += "  " + _stars(p_value)
-        ax.text(.5,y+tick*1.2,label,ha="center",va="bottom",fontsize=10)
-        upper = y+tick*3
-    ax.set_ylim(low-span*.08, upper)
+    if xlabel:
+        ax.set_xlabel(xlabel)
+    ax.set_title(title or "Box & Whisker", fontsize=13, pad=14)
+
+    # ---- Y-scale ----
+    yscale_mode = (yscale or "linear").strip().lower()
+
+    if yscale_mode == "normalize":
+        all_vals = np.concatenate([d for d in data if len(d)]) if any(len(d) for d in data) else np.array([0.0])
+        mx = np.nanmax(np.abs(all_vals))
+        if not np.isfinite(mx) or mx == 0:
+            mx = 1.0
+        ax.set_ylim(0, 100)
+        yscale_mode = "linear"
+    elif yscale_mode == "log":
+        ax.set_yscale("log")
+
+    # ---- Y-axis: force 0 for positive data + honor ymin/ymax/ytick ----
+    all_vals = []
+    for d in data:
+        all_vals.extend(d.tolist())
+    all_pos = bool(all_vals) and all(v >= 0 for v in all_vals)
+
+    if yscale_mode == "log":
+        positive = [v for v in all_vals if v > 0]
+        if positive:
+            lo = max(min(positive) * 0.5, 0.0001)
+            hi = max(positive) * 2.0
+            if ymin is not None:
+                lo = float(ymin)
+            if ymax is not None:
+                hi = float(ymax)
+            ax.set_ylim(lo, hi)
+    else:
+        lo, hi = ax.get_ylim()
+        if all_pos:
+            lo = 0.0
+        if ymin is not None:
+            lo = float(ymin)
+        if ymax is not None:
+            hi = float(ymax)
+        elif all_pos:
+            hi = hi * 1.12
+        ax.set_ylim(lo, hi)
+
+    if ytick is not None and float(ytick) > 0:
+        ax.yaxis.set_major_locator(MultipleLocator(float(ytick)))
+
+    # ---- p-value bracket ----
+    if p_value is not None and len(names) == 2 and p_display != "none":
+        y_lo, y_hi = ax.get_ylim()
+        vis_span = y_hi - y_lo
+        top_val = max([max(d) for d in data if len(d)] or [0])
+        if yscale_mode == "log":
+            y_base = top_val * 1.2
+        else:
+            y_base = top_val + vis_span * 0.06
+            y_base = min(y_base, y_lo + vis_span * 0.86)
+        tick = vis_span * 0.025
+        bracket_top = y_base + tick
+
+        ax.plot([1, 1, 2, 2], [y_base, bracket_top, bracket_top, y_base],
+                color="black", linewidth=1.2)
+
+        if p_display == "stars":
+            lab = _stars(p_value)
+        elif p_display == "exact":
+            lab = "p < 0.001" if p_value < 0.001 else f"p = {p_value:.3f}"
+        else:
+            lab = ("p < 0.001" if p_value < 0.001 else f"p = {p_value:.3f}")
+            if p_display == "both":
+                lab += "  " + _stars(p_value)
+
+        ax.text(1.5, bracket_top + vis_span * 0.015, lab,
+                ha="center", va="bottom", fontsize=12)
+
     fig.tight_layout()
-    fig.savefig(save_path,dpi=dpi,format=fmt,bbox_inches="tight",pad_inches=.18)
+    fig.savefig(save_path, dpi=dpi, format=fmt, bbox_inches="tight", pad_inches=0.18)
     plt.close(fig)
     return save_path
 
 
 def _stars(p):
-    if p is None: return ""
-    if p<.001: return "***"
-    if p<.01: return "**"
-    if p<.05: return "*"
+    if p is None:
+        return ""
+    if p < 0.001:
+        return "***"
+    if p < 0.01:
+        return "**"
+    if p < 0.05:
+        return "*"
     return "ns"

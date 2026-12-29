@@ -10,7 +10,9 @@ from typing import Literal
 class StyleSpec(BaseModel):
     # Chart type — "auto" means trust the rule engine
     chart_type: Literal[
-        "auto", "column_scatter", "grouped_bar_scatter", "box", "paired_line", "grouped_bar", "violin", "simple_bar", "line", "obs_vs_exp", "kaplan_meier", "forest", "heatmap", "histogram"
+        "auto", "column_scatter", "grouped_bar_scatter", "box", "paired_line",
+        "grouped_bar", "violin", "simple_bar", "line", "obs_vs_exp",
+        "kaplan_meier", "forest", "heatmap", "histogram"
     ] = "auto"
 
     # Error bars
@@ -42,6 +44,13 @@ class StyleSpec(BaseModel):
     title: str = ""
     xlabel: str = ""
     ylabel: str = ""
+    yscale: Literal["linear", "log", "normalize"] = "linear"
+    ymin: float | None = None
+    ymax: float | None = None
+    ytick: float | None = None
+
+    # Y-axis scale (for grouped multi-variable charts with different scales)
+    log_scale: bool = False
 
 
 DEFAULT_STYLE = StyleSpec()
